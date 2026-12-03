@@ -3650,6 +3650,43 @@
         body.lg-light .tb-btn.ghost { color: #334155; }
         body.lg-light .rc-head { background: #cbd5e1; color: #1e293b; }
     </style>
+<style id="adm-fit">
+#admBg { background: rgba(3,6,16,.78); backdrop-filter: blur(8px); }
+#admBg .pop.wide { width: min(1120px, 96vw); max-width: 96vw; background: #0f1528; color: #e8ebf5; border: 1px solid rgba(255,255,255,.09); border-radius: 20px; box-shadow: 0 30px 90px rgba(0,0,0,.6); }
+#admBg .pop-hdr { background: linear-gradient(110deg,#1d2144,#14192f 65%); padding: 18px 22px; border-bottom: 1px solid rgba(212,175,90,.35); }
+#admBg .pop-body { background: transparent; color: #e8ebf5; padding: 20px 22px; max-height: calc(92vh - 150px) !important; }
+#admBg .pop-foot { background: #0c1122; border-top: 1px solid rgba(255,255,255,.07); }
+#admBg .adm-sec { background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.07); border-radius: 14px; padding: 16px; }
+#admBg .adm-sec h4 { color: #f3f4fa; border-color: rgba(255,255,255,.07); }
+#admBg .adm-in { background: #0a0f1f; color: #eef0f8; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; }
+#admBg .adm-in:focus { border-color: #8b7cf6; box-shadow: 0 0 0 3px rgba(139,124,246,.18); }
+#admBg .um-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap: 14px; }
+#admBg .um-card { --c: #94a3b8; display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 16px; border-radius: 16px; background: linear-gradient(160deg,#1a2138,#131929); border: 1px solid rgba(255,255,255,.08); border-top: 2px solid var(--c); transition: transform .15s, box-shadow .15s; }
+#admBg .um-card:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(0,0,0,.4); }
+#admBg .um-coder { --c: #a78bfa; } #admBg .um-admin { --c: #d9b45b; } #admBg .um-editor { --c: #f08a4b; } #admBg .um-viewer { --c: #4fc3d9; }
+#admBg .um-card.off { opacity: .65; }
+#admBg .um-top { display: flex; align-items: center; gap: 12px; }
+#admBg .um-av { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; font-weight: 700; color: var(--c); border: 2px solid var(--c); background: rgba(255,255,255,.04); }
+#admBg .um-id { flex: 1; min-width: 0; }
+#admBg .um-name { font-size: 15px; font-weight: 700; color: #fff; overflow-wrap: anywhere; }
+#admBg .um-mail { font-size: 12px; color: #9aa3bd; overflow-wrap: anywhere; }
+#admBg .um-st { flex: none; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; color: #fca5a5; background: rgba(239,68,68,.12); }
+#admBg .um-st.on { color: #6ee7a8; background: rgba(34,197,94,.12); }
+#admBg .um-mid { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+#admBg .um-sel { background: #0a0f1f; color: #fff; border: 1px solid var(--c); border-radius: 9px; padding: 6px 10px; font: 600 12px "Hind Siliguri", sans-serif; }
+#admBg .um-last { font-size: 11px; color: #8790aa; }
+#admBg .um-perms { display: flex; flex-wrap: wrap; gap: 5px; }
+#admBg .um-chip { font-size: 11px; padding: 2px 9px; border-radius: 20px; color: #7d86a0; border: 1px solid rgba(255,255,255,.08); }
+#admBg .um-chip.on { color: #bdf3d2; border-color: rgba(52,211,153,.35); background: rgba(52,211,153,.1); }
+#admBg .um-acts { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.07); }
+#admBg .um-btn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 9px; cursor: pointer; color: #dfe3f0; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); font: 600 12px "Hind Siliguri", sans-serif; }
+#admBg .um-btn:hover { background: rgba(255,255,255,.12); }
+#admBg .um-btn.key { color: #f5d98b; border-color: rgba(217,180,91,.45); }
+#admBg .um-btn.go { color: #86efac; border-color: rgba(34,197,94,.4); }
+#admBg .um-btn.warn { color: #fdba8c; border-color: rgba(240,138,75,.35); }
+#admBg .um-btn.danger { color: #fca5a5; border-color: rgba(239,68,68,.4); margin-left: auto; }
+#admBg .um-empty { padding: 24px; text-align: center; color: #8790aa; }
+</style>
 </head>
 
 <body class="md-disabled">
@@ -5797,36 +5834,44 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             var q = (document.getElementById("gmSearch").value || "").trim().toLowerCase();
             var keys = Object.keys(_gmCache).filter(function (e) { var d = _gmCache[e]; return !q || e.indexOf(q) >= 0 || String(d.displayName || "").toLowerCase().indexOf(q) >= 0; }).sort();
             document.getElementById("gmCount").textContent = "(" + keys.length + "/" + Object.keys(_gmCache).length + ")";
-            if (!keys.length) { document.getElementById("gmList").innerHTML = '<div style="font-size:12px;color:#94a3b8;padding:10px">কোনো Gmail নেই</div>'; return; }
-            var h = '<table class="ltbl"><thead><tr><th>Gmail</th><th>নাম</th><th>Role</th><th>Status</th><th>শেষ লগইন</th><th>একশন</th></tr></thead><tbody>';
+            if (!keys.length) { document.getElementById("gmList").innerHTML = '<div class="um-empty">কোনো Gmail নেই</div>'; return; }
+            var rank = { coder: 0, admin: 1, editor: 2, viewer: 3 };
+            keys.sort(function (a, b) { return (rank[normRole(_gmCache[a].role)] - rank[normRole(_gmCache[b].role)]) || a.localeCompare(b); });
+            var h = "";
             keys.forEach(function (e) {
-                var d = _gmCache[e], em = escAttr(e), nr = normRole(d.role), mg = canManage(d);
-                var role;
-                if (mg && can("actRole")) {
-                    role = '<select data-act="rolesel" data-e="' + em + '" style="font-size:11px;padding:3px 4px;border-radius:6px;border:1px solid #475569;background:#1e293b;color:#e2e8f0">' +
-                        allowedRoles().map(function (r) { return '<option value="' + r + '"' + (r === nr ? " selected" : "") + '>' + ROLE_LABEL[r] + '</option>'; }).join("") + '</select>';
-                } else role = roleBadge(nr);
+                var d = _gmCache[e], em = escAttr(e), nr = normRole(d.role), mg = canManage(d), on = d.status === "active";
+                var name = d.displayName || e.split("@")[0];
+                var chip = function (ok, t) { return '<span class="um-chip' + (ok ? " on" : "") + '">' + (ok ? "✓ " : "✕ ") + t + '</span>'; };
+                var role = (mg && can("actRole"))
+                    ? '<select class="um-sel" data-act="rolesel" data-e="' + em + '">' + allowedRoles().map(function (r) { return '<option value="' + r + '"' + (r === nr ? " selected" : "") + '>' + ROLE_LABEL[r] + '</option>'; }).join("") + '</select>'
+                    : roleBadge(nr);
+                var perms = "";
                 if (nr === "admin" && isCoderUser()) {
-                    var p = d.perms || {}, chip = function (on, t) { return '<span style="display:inline-block;margin:1px 2px 0 0;padding:1px 6px;border-radius:8px;font-size:10px;background:' + (on ? "rgba(22,163,74,.18);color:#4ade80" : "rgba(100,116,139,.18);color:#94a3b8;text-decoration:line-through") + '">' + t + '</span>'; };
-                    role += '<div style="margin-top:3px;max-width:230px;white-space:normal">' + chip(p.addAdmin, "👑") + chip(p.addEditor, "✏️") + chip(p.addViewer, "💎") + ' ' + chip(p.actAdd, "➕") + chip(p.actToggle, "⏸") + chip(p.actLogout, "🚪") + chip(p.actRemove, "🗑") + chip(p.actSess, "🖥") + chip(p.actRole, "🔄") + '</div>';
+                    var p = d.perms || {};
+                    perms = chip(p.addAdmin, "Admin দেওয়া") + chip(p.addEditor, "Editor দেওয়া") + chip(p.addViewer, "Management দেওয়া") + chip(p.actAdd, "যোগ") + chip(p.actToggle, "চালু/বন্ধ") + chip(p.actLogout, "Logout") + chip(p.actRemove, "মোছা") + chip(p.actSess, "সেশন") + chip(p.actRole, "Role বদল");
                 }
-                if (nr === "editor") { var gg = d.grants || {}, gc = function (on, t) { return '<span style="display:inline-block;margin:1px 2px 0 0;padding:1px 6px;border-radius:8px;font-size:10px;background:' + (on ? "rgba(99,102,241,.2);color:#a5b4fc" : "rgba(100,116,139,.18);color:#94a3b8;text-decoration:line-through") + '">' + t + '</span>'; }; role += '<div style="margin-top:3px">' + gc(gg.approve, "✔️ Approve") + gc(gg.edit, "✏️ Edit") + '</div>'; }
-                if (isCoderUser() && mg) role += '<div style="font-size:10px;margin-top:3px;color:' + (canReport({ role: nr, rpt: d.rpt }) ? "#4ade80" : "#f87171") + '">🖨 রিপোর্ট: ' + (canReport({ role: nr, rpt: d.rpt }) ? "চালু" : "🔒 বন্ধ") + '</div>';
-                var st = d.status === "active" ? '<span style="color:#16a34a;font-weight:700">🟢 Active</span>' : '<span style="color:#dc2626;font-weight:700">⛔ Inactive</span>';
+                if (nr === "editor") { var g = d.grants || {}; perms = chip(g.approve, "Approve") + chip(g.edit, "Edit"); }
+                if (isCoderUser() && mg) perms += chip(canReport({ role: nr, rpt: d.rpt }), "রিপোর্ট প্রিন্ট");
+                var btn = function (act, cls, icon, text) { return '<button type="button" class="um-btn ' + cls + '" data-act="' + act + '" data-e="' + em + '"><span>' + icon + '</span>' + text + '</button>'; };
                 var btns = "";
-                if (can("actSess")) btns += '<button class="abtn" style="background:#6366f1" data-act="sess" data-e="' + em + '" title="লগইন ইতিহাস / ডিভাইস">🖥</button>';
-                if (nr === "editor" && isPrivileged()) btns += '<button class="abtn" style="background:#7c3aed" data-act="grant" data-e="' + em + '" title="Editor-কে Approve / Edit অ্যাক্সেস দিন">🔓</button>';
+                if (can("actSess")) btns += btn("sess", "", "🖥", "ডিভাইস");
+                if (nr === "editor" && isPrivileged()) btns += btn("grant", "", "🔓", "অ্যাক্সেস");
                 if (mg) {
-                    if (can("actToggle")) btns += '<button class="abtn ' + (d.status === "active" ? "no" : "ok") + '" data-act="toggle" data-e="' + em + '">' + (d.status === "active" ? "⏸" : "▶") + '</button>';
-                    if (isCoderUser()) { var rOn = canReport({ role: nr, rpt: d.rpt }); btns += '<button class="abtn" style="background:' + (rOn ? "#16a34a" : "#dc2626") + '" data-act="rpt" data-e="' + em + '" title="' + (rOn ? "রিপোর্ট প্রিন্ট চালু আছে, চাপলে বন্ধ হবে" : "রিপোর্ট প্রিন্ট বন্ধ আছে, চাপলে চালু হবে") + '">' + (rOn ? "🖨" : "🔒") + '</button>'; }
-                    if (nr === "admin" && isCoderUser()) btns += '<button class="abtn" style="background:#0d9488" data-act="perm" data-e="' + em + '" title="Admin-এর অনুমতি ON/OFF">🔑</button>';
-                    if (can("actLogout")) btns += '<button class="abtn" style="background:#ea580c" data-act="logout" data-e="' + em + '" title="সব ডিভাইস থেকে Logout">🚪</button>';
-                    if (can("actRemove")) btns += '<button class="abtn d" data-act="remove" data-e="' + em + '">🗑️</button>';
+                    if (nr === "admin" && isCoderUser()) btns += btn("perm", "key", "🔑", "অনুমতি");
+                    if (isCoderUser()) btns += btn("rpt", "", "🖨", canReport({ role: nr, rpt: d.rpt }) ? "রিপোর্ট বন্ধ করুন" : "রিপোর্ট চালু করুন");
+                    if (can("actToggle")) btns += btn("toggle", on ? "" : "go", on ? "⏸" : "▶", on ? "নিষ্ক্রিয়" : "সক্রিয়");
+                    if (can("actLogout")) btns += btn("logout", "warn", "🚪", "Logout");
+                    if (can("actRemove")) btns += btn("remove", "danger", "🗑", "মুছুন");
                 }
-                if (!btns) btns = '<span style="font-size:11px;color:#94a3b8;margin-left:4px">🔒</span>';
-                h += '<tr><td style="font-family:\'JetBrains Mono\',monospace;font-size:11px">' + escHtml(e) + '</td><td>' + escHtml(d.displayName || "—") + '</td><td>' + role + '</td><td>' + st + '</td><td style="font-size:11px;white-space:nowrap">' + fmtTs(d.lastLogin) + '</td><td style="white-space:nowrap">' + btns + '</td></tr>';
+                h += '<div class="um-card um-' + escAttr(nr) + (on ? "" : " off") + '">' +
+                    '<div class="um-top"><div class="um-av">' + escHtml(name.charAt(0).toUpperCase()) + '</div>' +
+                    '<div class="um-id"><div class="um-name">' + escHtml(name) + '</div><div class="um-mail">' + escHtml(e) + '</div></div>' +
+                    '<span class="um-st' + (on ? " on" : "") + '">' + (on ? "● Active" : "● Inactive") + '</span></div>' +
+                    '<div class="um-mid">' + role + '<span class="um-last">শেষ লগইন: ' + fmtTs(d.lastLogin) + '</span></div>' +
+                    (perms ? '<div class="um-perms">' + perms + '</div>' : '') +
+                    '<div class="um-acts">' + (btns || '<span class="um-last">🔒 পরিবর্তনযোগ্য নয়</span>') + '</div></div>';
             });
-            document.getElementById("gmList").innerHTML = h + '</tbody></table>';
+            document.getElementById("gmList").innerHTML = '<div class="um-grid">' + h + '</div>';
         }
         function gmClick(ev) {
             var b = ev.target.closest("button[data-act]"); if (!b) return;
