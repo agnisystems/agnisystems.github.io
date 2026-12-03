@@ -147,6 +147,9 @@
             padding: 16px;
         }
 
+        #loginScreen.resuming > * { visibility: hidden; }
+        #loginScreen.resuming::after { content: "⏳ লোড হচ্ছে..."; position: absolute; color: #8b5cf6; font-size: 16px; font-weight: 700; }
+
         #loginScreen .grid-bg {
             position: absolute;
             inset: 0;
@@ -3659,6 +3662,7 @@
     <div id="sbOverlay" onclick="closeSidebar()"></div>
 
     <div id="loginScreen">
+        <script>try { if (localStorage.getItem("agni_sid")) { var _ls = document.getElementById("loginScreen"); _ls.classList.add("resuming"); setTimeout(function () { _ls.classList.remove("resuming"); }, 10000); } } catch (e) { }</script>
         <div class="grid-bg"></div>
         <div class="glow-top"></div>
         <div class="glow-bl"></div>
@@ -4826,6 +4830,7 @@
 
         // ─── LOGIN ───
         function loginFail(msg) {
+            document.getElementById("loginScreen").classList.remove("resuming");
             var err = document.getElementById("lerr");
             if (msg) { err.textContent = "❌ " + msg; err.style.display = "block"; }
             var btn = document.getElementById("lbtn");
@@ -6504,6 +6509,7 @@ function buildRevenueList(arr) {
             localStorage.removeItem("agni_session");
             localStorage.removeItem("agni_page");
             localStorage.removeItem("agni_cur_id");
+            document.getElementById("loginScreen").classList.remove("resuming");
             document.getElementById("loginScreen").style.display = "flex";
             document.getElementById("sidebar").style.display = "none";
             document.getElementById("appWrap").style.display = "none";
@@ -7108,7 +7114,7 @@ window.addEventListener("load", function () {
             ["pkgList", "wardList", "areaList"].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener("click", groupClick); });
             var gl = document.getElementById("gmList"); if (gl) { gl.addEventListener("click", gmClick); gl.addEventListener("change", gmChange); }
             // আগে লগইন করা থাকলে Firebase নিজেই session ফিরিয়ে আনে, তারপর অনুমোদন যাচাই হয়
-            fbAuth.onAuthStateChanged(function (user) { if (user) handleAuthUser(user); });
+            fbAuth.onAuthStateChanged(function (user) { if (user) handleAuthUser(user); else document.getElementById("loginScreen").classList.remove("resuming"); });
             document.addEventListener("visibilitychange", function () { if (!document.hidden) beat(); });
         });
 
