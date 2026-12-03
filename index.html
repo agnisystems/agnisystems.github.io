@@ -4560,6 +4560,7 @@
                 <div class="perm-row"><div><b>⏸ Active / Inactive</b><small>ব্যবহারকারী চালু বা বন্ধ করা</small></div><label class="tgl"><input type="checkbox" id="pmToggle"><span></span></label></div>
                 <div class="perm-row"><div><b>🚪 Force Logout</b><small>সব ডিভাইস থেকে Logout করানো</small></div><label class="tgl"><input type="checkbox" id="pmLogout"><span></span></label></div>
                 <div class="perm-row"><div><b>🗑️ মুছে ফেলা</b><small>তালিকা থেকে ব্যবহারকারী মোছা</small></div><label class="tgl"><input type="checkbox" id="pmRemove"><span></span></label></div>
+                <div class="perm-row"><div><b>🔄 Role বদলানো</b><small>অনুমোদিত Role-এর ব্যবহারকারীর Role পরিবর্তন</small></div><label class="tgl"><input type="checkbox" id="pmRole"><span></span></label></div>
                 <div class="perm-row"><div><b>🖥 সেশন ও লগইন ইতিহাস</b><small>Active Sessions ও ডিভাইস দেখা</small></div><label class="tgl"><input type="checkbox" id="pmSess"><span></span></label></div>
                 <div class="perm-row"><div><b>🖨 রিপোর্ট প্রিন্ট</b><small>ON = রিপোর্ট দেখা ও প্রিন্ট করতে পারবে, OFF = বন্ধ</small></div><label class="tgl"><input type="checkbox" id="pmRpt"><span></span></label></div>
             </div>
@@ -5751,7 +5752,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             if (u.rpt === "off") return false;
             return u.role !== "editor";
         }
-        var ACTS = ["actAdd", "actToggle", "actLogout", "actRemove", "actSess"];
+        var ACTS = ["actAdd", "actToggle", "actLogout", "actRemove", "actSess", "actRole"];
         function can(act) { return !!currentUser && (currentUser.role === "coder" || (currentUser.role === "admin" && (currentUser.perms || {})[act] === true)); }
         function hasAdminAccess() { return (allowedRoles().length > 0 && ACTS.some(can)) || (!!currentUser && currentUser.role === "admin"); }
         function canManage(t) {
@@ -5801,13 +5802,13 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             keys.forEach(function (e) {
                 var d = _gmCache[e], em = escAttr(e), nr = normRole(d.role), mg = canManage(d);
                 var role;
-                if (mg && isCoderUser()) {
+                if (mg && can("actRole")) {
                     role = '<select data-act="rolesel" data-e="' + em + '" style="font-size:11px;padding:3px 4px;border-radius:6px;border:1px solid #475569;background:#1e293b;color:#e2e8f0">' +
-                        ["admin", "editor", "viewer"].map(function (r) { return '<option value="' + r + '"' + (r === nr ? " selected" : "") + '>' + ROLE_LABEL[r] + '</option>'; }).join("") + '</select>';
+                        allowedRoles().map(function (r) { return '<option value="' + r + '"' + (r === nr ? " selected" : "") + '>' + ROLE_LABEL[r] + '</option>'; }).join("") + '</select>';
                 } else role = roleBadge(nr);
                 if (nr === "admin" && isCoderUser()) {
                     var p = d.perms || {}, chip = function (on, t) { return '<span style="display:inline-block;margin:1px 2px 0 0;padding:1px 6px;border-radius:8px;font-size:10px;background:' + (on ? "rgba(22,163,74,.18);color:#4ade80" : "rgba(100,116,139,.18);color:#94a3b8;text-decoration:line-through") + '">' + t + '</span>'; };
-                    role += '<div style="margin-top:3px;max-width:230px;white-space:normal">' + chip(p.addAdmin, "👑") + chip(p.addEditor, "✏️") + chip(p.addViewer, "💎") + ' ' + chip(p.actAdd, "➕") + chip(p.actToggle, "⏸") + chip(p.actLogout, "🚪") + chip(p.actRemove, "🗑") + chip(p.actSess, "🖥") + '</div>';
+                    role += '<div style="margin-top:3px;max-width:230px;white-space:normal">' + chip(p.addAdmin, "👑") + chip(p.addEditor, "✏️") + chip(p.addViewer, "💎") + ' ' + chip(p.actAdd, "➕") + chip(p.actToggle, "⏸") + chip(p.actLogout, "🚪") + chip(p.actRemove, "🗑") + chip(p.actSess, "🖥") + chip(p.actRole, "🔄") + '</div>';
                 }
                 if (nr === "editor") { var gg = d.grants || {}, gc = function (on, t) { return '<span style="display:inline-block;margin:1px 2px 0 0;padding:1px 6px;border-radius:8px;font-size:10px;background:' + (on ? "rgba(99,102,241,.2);color:#a5b4fc" : "rgba(100,116,139,.18);color:#94a3b8;text-decoration:line-through") + '">' + t + '</span>'; }; role += '<div style="margin-top:3px">' + gc(gg.approve, "✔️ Approve") + gc(gg.edit, "✏️ Edit") + '</div>'; }
                 if (isCoderUser() && mg) role += '<div style="font-size:10px;margin-top:3px;color:' + (canReport({ role: nr, rpt: d.rpt }) ? "#4ade80" : "#f87171") + '">🖨 রিপোর্ট: ' + (canReport({ role: nr, rpt: d.rpt }) ? "চালু" : "🔒 বন্ধ") + '</div>';
@@ -5898,16 +5899,16 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
                 return (ns === "inactive" && can("actLogout")) ? forceLogoutUid(u.uid) : 0;
             }).then(function () { renderGmail(); showPop(ns === "active" ? "▶ সক্রিয় করা হয়েছে।" : "⏸ নিষ্ক্রিয় করা হয়েছে এবং সব ডিভাইস থেকে Logout করানো হয়েছে।", "success"); }).catch(gmErr);
         }
-        // শুধু Coder Role বদলাতে পারে
+        // Coder, অথবা Coder থেকে অনুমতি পাওয়া Admin Role বদলাতে পারে
         function setUserRole(em, nr) {
-            var u = _gmCache[em]; if (!u || !canManage(u) || !isCoderUser()) { renderGmail(); return; }
-            if (["admin", "editor", "viewer"].indexOf(nr) < 0 || nr === normRole(u.role)) { renderGmail(); return; }
+            var u = _gmCache[em]; if (!u || !canManage(u) || !can("actRole")) { renderGmail(); return; }
+            if (allowedRoles().indexOf(nr) < 0 || nr === normRole(u.role)) { renderGmail(); return; }
             if (!confirm(em + " — Role বদলে " + ROLE_LABEL[nr] + " করবেন?\n(সে সব ডিভাইস থেকে Logout হবে, আবার লগইন করলে নতুন Role পাবে)")) { renderGmail(); return; }
             var upd = { role: nr };
             if (nr !== "admin") upd.perms = firebase.firestore.FieldValue.delete();
             fsdb.collection("authorizedUsers").doc(em).update(upd).then(function () {
                 u.role = nr; if (nr !== "admin") delete u.perms;
-                return forceLogoutUid(u.uid);
+                return can("actLogout") ? forceLogoutUid(u.uid) : 0;
             }).then(function () { renderGmail(); showPop("✅ Role আপডেট হয়েছে।", "success"); }).catch(function (e) { gmErr(e); renderGmail(); });
         }
         // রিপোর্ট প্রিন্ট চালু/বন্ধ (শুধু Coder)
@@ -5932,6 +5933,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             document.getElementById("pmLogout").checked = p.actLogout === true;
             document.getElementById("pmRemove").checked = p.actRemove === true;
             document.getElementById("pmSess").checked = p.actSess === true;
+            document.getElementById("pmRole").checked = p.actRole === true;
             document.getElementById("pmRpt").checked = canReport({ role: "admin", rpt: u.rpt });
             document.getElementById("permTtl").textContent = "🔑 অনুমতি — " + em;
             document.getElementById("permBg").classList.add("on");
@@ -5970,7 +5972,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
         }
         function savePerm() {
             var em = _permFor, u = _gmCache[em]; if (!u || !isCoderUser()) return;
-            var perms = { addAdmin: document.getElementById("pmAdmin").checked, addEditor: document.getElementById("pmEditor").checked, addViewer: document.getElementById("pmViewer").checked, actAdd: document.getElementById("pmAdd").checked, actToggle: document.getElementById("pmToggle").checked, actLogout: document.getElementById("pmLogout").checked, actRemove: document.getElementById("pmRemove").checked, actSess: document.getElementById("pmSess").checked };
+            var perms = { addAdmin: document.getElementById("pmAdmin").checked, addEditor: document.getElementById("pmEditor").checked, addViewer: document.getElementById("pmViewer").checked, actAdd: document.getElementById("pmAdd").checked, actToggle: document.getElementById("pmToggle").checked, actLogout: document.getElementById("pmLogout").checked, actRemove: document.getElementById("pmRemove").checked, actSess: document.getElementById("pmSess").checked, actRole: document.getElementById("pmRole").checked };
             var rptv = document.getElementById("pmRpt").checked ? "on" : "off";
             fsdb.collection("authorizedUsers").doc(em).update({ perms: perms, rpt: rptv }).then(function () {
                 u.perms = perms; u.rpt = rptv; closePerm(); renderGmail();
