@@ -5120,7 +5120,24 @@ function onAreaInput() {
             var sp = document.getElementById("sbPrc");
             if (sp) sp.textContent = t;
         }
-        function autoSlash(id) { var el = document.getElementById(id); if (!el) return; el.addEventListener("input", function () { var v = this.value.replace(/\D/g, "").slice(0, 8); var f = v.length >= 2 ? v.slice(0, 2) + "/" : v; if (v.length >= 4) f += v.slice(2, 4) + "/"; else if (v.length > 2) f += v.slice(2); if (v.length > 4) f += v.slice(4); this.value = f; }); }
+        function autoSlash(id) {
+            var el = document.getElementById(id); if (!el) return;
+            el.addEventListener("input", function (e) {
+                var deleting = String(e.inputType || "").indexOf("delete") === 0;
+                if (deleting) return;
+                var raw = this.value.replace(/[-.\s]/g, "/").replace(/[^\d\/]/g, "");
+                var out = [], cur = "";
+                for (var i = 0; i < raw.length; i++) {
+                    var ch = raw.charAt(i);
+                    if (ch === "/") { if (cur) { out.push(cur.length === 1 && out.length < 2 ? "0" + cur : cur); cur = ""; } continue; }
+                    if (out.length < 2 && cur.length === 2) { out.push(cur); cur = ""; }
+                    if (out.length === 2 && cur.length === 4) break;
+                    cur += ch;
+                }
+                if (out.length < 2 && cur.length === 2) { out.push(cur); cur = ""; }
+                this.value = out.join("/") + (cur ? (out.length ? "/" : "") + cur : (out.length && out.length < 3 ? "/" : ""));
+            });
+        }
 
         function initEqTabOrder() {
             var ids = [
@@ -6045,7 +6062,8 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
         }
 
         function connParts(v) {
-            var m = String(v || "").trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/);
+            var t = String(v || "").trim(), y = t.match(/^(\d{4})\s*[-\/.]\s*(\d{1,2})\s*[-\/.]\s*(\d{1,2})$/);
+            var m = y ? [t, y[3], y[2], y[1]] : t.match(/^(\d{1,2})\s*[-\/.]\s*(\d{1,2})\s*[-\/.]\s*(\d{2}|\d{4})$/);
             if (!m) return [];
             return [m[1].padStart(2, "0"), m[2].padStart(2, "0"), m[3].length === 2 ? "20" + m[3] : m[3]];
         }
