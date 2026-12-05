@@ -3650,6 +3650,12 @@
         body.lg-light .tb-btn.ghost { color: #334155; }
         body.lg-light .rc-head { background: #cbd5e1; color: #1e293b; }
     </style>
+<style id="mob-hide-rightbar">
+/* ফোন/ট্যাবে উপরের ভিউ + একশন প্যানেল লুকানো (নিচের বার থাকবে); ওয়েবে আগের মতো */
+@media screen and (max-width: 860px) {
+    #desktopRightBar { display: none !important; }
+}
+</style>
 <style id="adm-fit">
 #admBg { background: rgba(3,6,16,.78); backdrop-filter: blur(8px); }
 #admBg .pop.wide { width: min(1120px, 96vw); max-width: 96vw; background: #0f1528; color: #e8ebf5; border: 1px solid rgba(255,255,255,.09); border-radius: 20px; box-shadow: 0 30px 90px rgba(0,0,0,.6); }
@@ -4706,6 +4712,11 @@
             if (mabSave) mabSave.style.display = bSave && bSave.style.display !== "none" ? "block" : "none";
             if (mabEdit) mabEdit.style.display = bEdit && bEdit.style.display !== "none" ? "block" : "none";
             if (mabReq) mabReq.style.display = (bReq && bReq.style.display !== "none") || (bLoadEd && bLoadEd.style.display !== "none") ? "block" : "none";
+            if (mabReq) {
+                var canStart = bLoadEd && bLoadEd.style.display !== "none";
+                mabReq.textContent = canStart ? "✏️ এডিট শুরু" : "📨";
+                mabReq.onclick = canStart ? loadEditCur : sendReq;
+            }
             var bBack = document.getElementById("btnBackFP");
             var mabBack = document.getElementById("mabBackFP");
             if (bBack) bBack.style.display = _fullPageBack ? "flex" : "none";
