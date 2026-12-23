@@ -3782,7 +3782,7 @@
         .hx-m { flex: 1 1 auto; min-width: 0; } .hx-m b, .hx-m small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .hx-m b { font-size: 13px; font-weight: 600; } .hx-m small { margin-top: 1px; font-size: 11.5px; color: rgba(255,255,255,.5); }
         .hx-v { flex-shrink: 0; font-size: 11.5px; color: rgba(255,255,255,.5); } .hx-v.due { font: 700 13px "JetBrains Mono", monospace; color: #f87171; } .hx-e { padding: 14px 6px 16px; font-size: 12.5px; color: rgba(255,255,255,.5); }
         body.lg-light .hx-h button, body.lg-light .hx-m small, body.lg-light .hx-v, body.lg-light .hx-e { color: #64748b; } body.lg-light .hx-r { color: #1e293b; border-top-color: #eef2f7; } body.lg-light .hx-r:hover { background: #f1f5f9; } body.lg-light .hx-v.due { color: #dc2626; }
-        .hm-wardarea-row > .hm-isp-card { display: flex; flex-direction: column; min-width: 0; } #wardList { flex: 1 1 auto; justify-content: space-between; }
+        .hm-wardarea-row > .hm-isp-card { display: flex; flex-direction: column; min-width: 0; } #wardList { flex: 1 1 auto; } #wardList .pkg-item { flex: 1 1 34px; min-height: 34px; max-height: 46px; box-sizing: border-box; } #wardList .pkg-item.z { opacity: .55; } #wardList .wd-no { flex: none; padding: 7px 10px; border: 0; background: none; color: #fbbf24; font: 600 12.5px "Hind Siliguri", sans-serif; text-align: left; cursor: pointer; } #wardList .wd-no:hover { text-decoration: underline; } body.lg-light #wardList .wd-no { color: #b45309; }
         #areaList { flex: 1 1 280px; min-height: 280px; height: 0; overflow-y: auto; padding-right: 6px; scrollbar-width: thin; scrollbar-color: rgba(148,163,184,.45) transparent; } #areaList .pkg-item { flex-shrink: 0; }
         @media (max-width: 860px) { #areaList { flex: none; height: auto; min-height: 0; max-height: 320px; } }
     </style>
@@ -7611,10 +7611,11 @@ var ar = c.area || "অজানা"; areaCount[ar] = (areaCount[ar] || 0) + 1;
 
 
 
-var wardLabels = Object.keys(wardCount).sort(function (a, b) { return wardCount[b] - wardCount[a]; });
-var wardMax = Math.max.apply(null, wardLabels.map(function (k) { return wardCount[k]; })) || 1;
-var wardHtml = wardLabels.map(function (k, i) { var pct = Math.round((wardCount[k] / wardMax) * 100); var lbl = (k === "অজানা") ? "অজানা" : ("ওয়ার্ড " + k); return '<div class="pkg-item" data-kind="ward" data-key="' + escAttr(k) + '" title="ক্লিক করে গ্রাহক তালিকা দেখুন"><span class="pkg-name">' + lbl + '</span><div class="pkg-bar-wrap"><div class="pkg-bar" style="width:' + pct + '%;background:' + pkgColors[i % pkgColors.length] + '"></div></div><span class="pkg-count" style="color:' + pkgColors[i % pkgColors.length] + '">' + wardCount[k] + '</span></div>'; }).join("");
-document.getElementById("wardList").innerHTML = wardHtml || '<div style="font-size:12px;color:' + textDim + ';text-align:center;padding:20px">ডাটা নেই</div>';
+// ওয়ার্ড ০১ থেকে ০৯ সবসময় ক্রমে দেখায়, গ্রাহক না থাকলেও। ওয়ার্ড না বসানো গ্রাহকের সংখ্যা নিচে এক লাইনে।
+var wardLabels = ["01", "02", "03", "04", "05", "06", "07", "08", "09"]; Object.keys(wardCount).sort().forEach(function (k) { if (k !== "অজানা" && wardLabels.indexOf(k) < 0) wardLabels.push(k); });
+var wardMax = Math.max.apply(null, wardLabels.map(function (k) { return wardCount[k] || 0; })) || 1, noWard = wardCount["অজানা"] || 0;
+var wardHtml = wardLabels.map(function (k, i) { var n = wardCount[k] || 0, pct = Math.round((n / wardMax) * 100), cl = pkgColors[i % pkgColors.length]; return '<div class="pkg-item' + (n ? '" data-kind="ward" data-key="' + escAttr(k) + '" title="ক্লিক করে গ্রাহক তালিকা দেখুন"' : ' z"') + '><span class="pkg-name">ওয়ার্ড ' + escHtml(k) + '</span><div class="pkg-bar-wrap"><div class="pkg-bar" style="width:' + pct + '%;background:' + cl + '"></div></div><span class="pkg-count" style="color:' + cl + '">' + n + '</span></div>'; }).join("");
+document.getElementById("wardList").innerHTML = wardHtml + (noWard ? '<button type="button" class="wd-no" onclick="showGroup(\'ward\', \'অজানা\')">ওয়ার্ড বসানো বাকি: ' + noWard + ' জন</button>' : "");
 document.getElementById("wardTotalBadge").textContent = DB.length + " জন";
 
 var areaLabels = Object.keys(areaCount).sort(function (a, b) { return areaCount[b] - areaCount[a]; });
@@ -8693,7 +8694,7 @@ window.addEventListener("load", function () {
     <!--clean autocomplete সিস্টেম-->
     <script>
         // ── অ্যাপের সংস্করণ: নতুন আপডেট দিলে নিচের দুটো মান বদলান ──
-        var APP_VERSION = "2.8.0";
+        var APP_VERSION = "2.8.1";
         var APP_DATE = "2026-12-23";
         (function () {
             function fill() {
