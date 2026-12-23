@@ -362,12 +362,7 @@
 
     if (window.DB && window.DB.length) {
       buildFromDB();
-    } else {
-      buildFromFirestore(function () {
-        AC_FIELDS.forEach(attach);
-        UPPER_IDS.forEach(attachUpper);
-      });
-    }
+    }   // ডাটা না এলে আলাদা করে আর নামায় না; cloudSync শেষে বা টাইপ করলে তৈরি হয়
   }
 
   var origInit = window.initApp;
