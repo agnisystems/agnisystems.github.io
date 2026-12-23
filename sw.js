@@ -1,6 +1,6 @@
 // Agni Systems — Service Worker (অফলাইনে অ্যাপ চালানোর জন্য)
 // অ্যাপ আপডেট দিলে নিচের VERSION সংখ্যা বাড়ান।
-var VERSION = "agni-v13";
+var VERSION = "agni-v14";
 var CORE = ["./", "index.html", "manifest.json", "agni-patch.js", "logo.png", "encrypted.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 var CDN = [
   "https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js",
@@ -34,7 +34,8 @@ self.addEventListener("fetch", function (e) {
 
   // পেজ নিজে: আগে নেটওয়ার্ক (নতুন সংস্করণ পেতে), না পেলে ক্যাশ
   if (req.mode === "navigate") {
-    e.respondWith(fetch(req).then(function (r) {
+    // no-cache: GitHub Pages-এর ১০ মিনিটের ব্রাউজার-ক্যাশ এড়িয়ে সবসময় নতুন সংস্করণ মেলায়
+    e.respondWith(fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then(function (r) { return r.redirected ? fetch(req) : r; }).then(function (r) {
       var copy = r.clone(); caches.open(VERSION).then(function (c) { c.put("index.html", copy); });
       return r;
     }).catch(function () { return caches.match("index.html").then(function (m) { return m || caches.match("./"); }); }));

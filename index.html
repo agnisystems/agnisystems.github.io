@@ -5060,9 +5060,9 @@ var _fullPageBack = null;
         var EQ = ["eRm", "eRq", "eRs", "eRp", "eC1m", "eC1q", "eC1s", "eC1p", "eC2m", "eC2q", "eC2s", "eC2p", "eTm", "eOq", "eOs", "eOp", "eTs", "eTp", "eT4", "eT8", "eTsB", "eTpB", "eROm", "eROq", "eROs", "eROp", "eSq", "eSs", "eSp", "eTsSerial"];
 // ─── WARD ↔ AREA MAP (পঞ্চগড় পৌরসভা) ───
 var WARD_AREAS = {
-    "01": ["Dokarpara", "Mithapur", "কায়েত পাড়া", "Molani Bodapara"],
+    "01": ["Dokarpara", "Mithapur", "Kayet Para", "Molani Bodapara"],
     "02": ["Puraton Campus", "Ramer Dangga", "Masjid Para"],
-    "03": ["Islam Bag", "Roshan Bag (Poschim)", "New Market", "Panchagarh Bazar", "বানিয়া পাড়া"],
+    "03": ["Islam Bag", "Roshan Bag (Poschim)", "New Market", "Panchagarh Bazar", "Baniya Para"],
     "04": ["Jalasi", "Chan Para"],
     "05": ["Kamat Para", "Tular Danga", "Roshan Bagh (Purbo)"],
     "06": ["Natun Basti", "Natun Basti Khalpara", "Natun Basti Baniapara "],
@@ -5072,19 +5072,21 @@ var WARD_AREAS = {
 };
 
 // পুরোনো বানান → নতুন নাম। আগের গ্রাহকদের রেকর্ডেও নতুন নামই দেখায় (ডাটাবেসে একসাথে কিছু লেখে না)
-var AREA_ALIAS = { "Kayetpara": "কায়েত পাড়া", "Kajetpara": "কায়েত পাড়া" };
+var AREA_ALIAS = { "Kayetpara": "Kayet Para", "Kajetpara": "Kayet Para", "Kayet para": "Kayet Para", "Baniya para": "Baniya Para" };
+["কায়েত পাড়া", "বানিয়া পাড়া"].forEach(function (b, i) { var en = ["Kayet Para", "Baniya Para"][i]; [b, b.normalize("NFC"), b.replace(/\u09AF\u09BC/g, "\u09DF").replace(/\u09A1\u09BC/g, "\u09DC")].forEach(function (k) { AREA_ALIAS[k] = en; }); });
 function areaFix(a) { return AREA_ALIAS.hasOwnProperty(a) ? AREA_ALIAS[a] : a; }
-// সাইট সেটিংসে আগে সেভ করা এলাকার তালিকাতেও বদলটা বসায়। সেটিংস থেকে তালিকা একবার সেভ হলে (wardsFix) আর হাত দেয় না
-function wardsUpgrade(W) {
+// সাইট সেটিংসে আগে সেভ করা তালিকাতেও নাম ঠিক করে। Baniya Para শুধু তখনই যোগ হয় যখন সেটিংস থেকে তালিকা এখনো সেভ হয়নি (wardsFix নেই)
+function wardsUpgrade(W, fixed) {
     var home = "";
     Object.keys(W).forEach(function (w) {
         var out = []; W[w].forEach(function (a) { var b = areaFix(String(a).trim()) === String(a).trim() ? a : areaFix(String(a).trim()); if (out.indexOf(b) < 0) out.push(b); });
         W[w] = out;
         if (out.some(function (a) { return /^(panchagarh bazar|পঞ্চগড় বাজার)$/i.test(String(a).trim()); })) home = w;
     });
+    if (fixed) return W;
     if (!home && W["03"]) home = "03";
-    var has = Object.keys(W).some(function (w) { return W[w].indexOf("বানিয়া পাড়া") >= 0; });
-    if (home && !has) W[home].push("বানিয়া পাড়া");
+    var has = Object.keys(W).some(function (w) { return W[w].indexOf("Baniya Para") >= 0; });
+    if (home && !has) W[home].push("Baniya Para");
     return W;
 }
 
@@ -7124,7 +7126,7 @@ function siteFillWardSelect() {
     if (cv && ks.indexOf(cv) < 0) sel.innerHTML += '<option value="' + escHtml(cv) + '">' + escHtml(cv) + '</option>';
     sel.value = cv;
 }
-// ── প্যাকেজ ও দাম (n = Mbps, p = মাসিক টাকা)। Coder ফর্মের ✏️ থেকে বদলালে settings/site-এ সেভ হয় ──
+// ── প্যাকেজ ও দাম (n = Mbps, p = মাসিক টাকা)। Coder/Admin ফর্মের ✏️ থেকে বদলালে settings/site-এ সেভ হয় ──
 var PKGS = [["25", "500"], ["30", "550"], ["35", "600"], ["40", "650"], ["50", "750"], ["60", "850"], ["70", "950"], ["80", "1050"], ["100", "1200"]].map(function (x) { return { n: x[0], p: x[1] }; });
 function pkClean(a) { return a.filter(function (x) { return x && /^\d+$/.test(String(x.n)); }).map(function (x) { return { n: String(x.n), p: /^\d+$/.test(String(x.p)) ? String(x.p) : "" }; }); }
 function ptRadio(val, label, extra) {
@@ -7137,7 +7139,7 @@ function ptRender(keep) {
     var h = PKGS.map(function (x) { return ptRadio(x.n + " Mbps", x.n); }).join("");
     // তালিকায় নেই এমন প্যাকেজের পুরোনো গ্রাহক: তার প্যাকেজটাও দেখায়, যাতে Save করলে হারিয়ে না যায়
     if (v && !PKGS.some(function (x) { return x.n + " Mbps" === v; })) h += ptRadio(v, v.replace(/ Mbps$/, ""), true);
-    if (currentUser && currentUser.role === "coder") h += '<button type="button" id="ptEdit" onclick="pkOpen()" title="প্যাকেজের দাম বদলান" style="margin-left:6px;padding:1px 8px;font-size:10px;font-weight:700;border:1px solid #93c5fd;border-radius:6px;background:#eff6ff;color:#1d4ed8;cursor:pointer">✏️ Edit</button>';
+    if (isPrivileged()) h += '<button type="button" id="ptEdit" onclick="pkOpen()" title="প্যাকেজের দাম বদলান" style="margin-left:6px;padding:1px 8px;font-size:10px;font-weight:700;border:1px solid #93c5fd;border-radius:6px;background:#eff6ff;color:#1d4ed8;cursor:pointer">✏️ Edit</button>';
     row.innerHTML = h;
     row.querySelectorAll("input").forEach(function (e) { e.checked = e.value === v; });
 }
@@ -7149,11 +7151,11 @@ function ptPick(e) {
 function pkRow(x) {
     return '<div class="pk-r" style="display:flex;align-items:center;gap:8px;margin-bottom:7px"><input class="adm-in pk-n" inputmode="numeric" placeholder="25" value="' + escAttr(x.n) + '" style="flex:1;min-width:0;margin:0"><span style="font-size:12px;color:#64748b">Mbps</span><span style="font-weight:700;color:#64748b">৳</span><input class="adm-in pk-p" inputmode="numeric" placeholder="দাম" value="' + escAttr(x.p) + '" style="flex:1;min-width:0;margin:0"><button class="st-ib d" title="সরান" onclick="this.parentNode.remove()">🗑</button></div>';
 }
-function pkOpen() { if (!currentUser || currentUser.role !== "coder") return; document.getElementById("pkRows").innerHTML = PKGS.map(pkRow).join(""); document.getElementById("pkBg").classList.add("on"); }
+function pkOpen() { if (!isPrivileged()) return; document.getElementById("pkRows").innerHTML = PKGS.map(pkRow).join(""); document.getElementById("pkBg").classList.add("on"); }
 function pkClose() { document.getElementById("pkBg").classList.remove("on"); }
 function pkAdd() { var b = document.getElementById("pkRows"); b.insertAdjacentHTML("beforeend", pkRow({ n: "", p: "" })); b.lastElementChild.querySelector("input").focus(); }
 function pkSave() {
-    if (!currentUser || currentUser.role !== "coder" || stNeedOnline()) return;
+    if (!isPrivileged() || stNeedOnline()) return;
     var en = function (s) { return s.trim().replace(/[০-৯]/g, function (c) { return "০১২৩৪৫৬৭৮৯".indexOf(c); }).replace(/[,৳\s]/g, ""); };   // বাংলা সংখ্যাও চলবে
     var out = [], seen = {}, bad = "";
     document.querySelectorAll("#pkRows .pk-r").forEach(function (r) {
@@ -7172,12 +7174,14 @@ function pkSave() {
         PKGS = out;
         try { var c = JSON.parse(localStorage.getItem("agniSite") || "{}"); c.pkgs = out; localStorage.setItem("agniSite", JSON.stringify(c)); } catch (e) { }
         ptRender(); pkClose(); showPop("✅ প্যাকেজের দাম সেভ হয়েছে। অন্যরা পরের লোডে নতুন দাম পাবে।", "success");
-    }).catch(stFail).then(function () { btn.disabled = false; });
+    }).catch(function (e) {
+        if (e && e.code === "permission-denied") showPop("🔒 Firebase Rules-এ Admin-এর দাম বদলানোর অনুমতি এখনো দেওয়া নেই। Coder-কে জানান।", "error"); else stFail(e);
+    }).then(function () { btn.disabled = false; });
 }
 function siteTake(d) {
     if (Array.isArray(d.pkgs) && pkClean(d.pkgs).length) PKGS = pkClean(d.pkgs);
     Object.keys(SITE_DEF).forEach(function (k) { if (typeof d[k] === "string" && (d[k] || k === "logo")) SITE[k] = d[k]; });
-    if (d.wards && typeof d.wards === "object" && Object.keys(d.wards).length) WARD_AREAS = d.wardsFix ? d.wards : wardsUpgrade(d.wards);
+    if (d.wards && typeof d.wards === "object" && Object.keys(d.wards).length) WARD_AREAS = wardsUpgrade(d.wards, d.wardsFix);
 }
 function siteCacheLoad() { try { var c = JSON.parse(localStorage.getItem("agniSite") || "null"); if (c) siteTake(c); } catch (e) { } }
 function loadSite() {
@@ -7358,7 +7362,7 @@ window.addEventListener("load", function () {
     <!--clean autocomplete সিস্টেম-->
     <script>
         // ── অ্যাপের সংস্করণ: নতুন আপডেট দিলে নিচের দুটো মান বদলান ──
-        var APP_VERSION = "2.3.6";
+        var APP_VERSION = "2.3.7";
         var APP_DATE = "2026-12-23";
         (function () {
             function fill() {
