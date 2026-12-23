@@ -3838,6 +3838,13 @@
         .ai-n { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; } .ai-n div { padding: 10px; border-radius: 10px; background: rgba(100,116,139,.13); font-size: 12px; } .ai-n b { display: block; font-size: 21px; line-height: 1.25; }
         .ai-h { margin: 18px 0 6px; font-size: 14px; font-weight: 700; } .ai-s { font-size: 12.5px; opacity: .8; margin-bottom: 6px; } .ai-o { display: flex; gap: 9px; align-items: flex-start; padding: 6px 0; font-size: 13.5px; cursor: pointer; } .ai-o input { width: 18px; height: 18px; flex: none; margin: 1px 0 0; }
         .ai-r { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; align-items: center; padding: 5px 0; border-top: 1px solid rgba(100,116,139,.2); font-size: 13.5px; } .ai-r small { opacity: .7; } .ai-r select { width: 100%; min-width: 0; height: 38px; padding: 0 8px; border: 1px solid rgba(100,116,139,.45); border-radius: 8px; background: #fff; color: #0f172a; font: 14px "Hind Siliguri", sans-serif; } .ai-r.no select { border: 2px solid #d97706; }
+        .hd-f { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; } .hd-f button { height: 34px; padding: 0 12px; border: 1px solid rgba(100,116,139,.45); border-radius: 17px; background: transparent; color: inherit; font: 600 13px "Hind Siliguri", sans-serif; cursor: pointer; } .hd-f button.on { background: #1e293b; border-color: #1e293b; color: #fff; }
+        .hd-b { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(100,116,139,.13); font-size: 13px; } .hd-b span { flex: 1 1 180px; }
+        .hd-c { margin-bottom: 14px; border: 1px solid rgba(100,116,139,.4); border-radius: 12px; overflow: hidden; } .hd-t { padding: 10px 12px; background: rgba(100,116,139,.13); font-size: 15px; font-weight: 700; } .hd-t small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 500; color: #b45309; }
+        .hd-g { display: grid; grid-template-columns: 92px minmax(0,1fr) minmax(0,1fr); gap: 6px; align-items: stretch; padding: 10px 12px; font-size: 13.5px; } .hd-g .l { align-self: center; font-size: 12.5px; opacity: .75; } .hd-g .h { font-size: 12.5px; font-weight: 700; } .hd-g .eq { padding: 6px 10px; opacity: .65; overflow-wrap: anywhere; }
+        .hd-v { min-width: 0; min-height: 38px; padding: 6px 10px; text-align: left; border: 1px solid rgba(100,116,139,.45); border-radius: 8px; background: #fff; color: #334155; font: 14px "Hind Siliguri", sans-serif; overflow-wrap: anywhere; cursor: pointer; } .hd-v.on { border: 2px solid #16a34a; background: #dcfce7; color: #14532d; font-weight: 700; } .hd-v.on::before { content: "✓ "; } .hd-v:disabled { cursor: default; opacity: .6; } input.hd-v { cursor: text; border-color: #d97706; width: 100%; box-sizing: border-box; font-size: 16px; }
+        .hd-a { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 12px 12px; } .hd-a .pbtn, .hd-b .pbtn { padding: 8px 12px; font-size: 13px; }
+        @media (max-width: 560px) { .hd-g { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } .hd-g .l { grid-column: span 2; margin-bottom: -3px; } .hd-g .l.x { display: none; } }
         .ai-w { margin-top: 10px; padding: 9px 11px; border-radius: 9px; background: #fef3c7; color: #78350f; font-size: 12.5px; overflow-wrap: anywhere; }
         #ctBtns { display: none; grid-template-columns: 1fr 1fr; gap: 6px; } #ctBtns.on { display: grid; } #ctBtns button { min-width: 0; padding: 9px 2px; border: 0; border-radius: 9px; color: #fff; font: 600 12.5px "Hind Siliguri", sans-serif; white-space: nowrap; cursor: pointer; } #ctBtns #ctDel { grid-column: span 2; } #ctBtns button:hover { filter: brightness(1.12); }
         html.no-pwa #pwaBtn { display: none !important; }
@@ -3968,6 +3975,7 @@
             <button type="button" class="sb-item" id="sReport" style="display:none" onclick="openReport();closeSidebar();" title="Print Report"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6Z"/></svg></span><span class="sb-tx">Print Report</span></button>
             <button type="button" class="sb-item" id="sExport" style="display:none" onclick="doExport();closeSidebar();" title="JSON Export"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></svg></span><span class="sb-tx">JSON Export</span></button>
             <button type="button" class="sb-item" id="sImport" style="display:none" onclick="doImport();closeSidebar();" title="Import"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 8.5l5-5 5 5M4 20h16"/></svg></span><span class="sb-tx">Import</span></button>
+            <button type="button" class="sb-item" id="sHold" style="display:none" onclick="hdOpen();closeSidebar();" title="Import Hold"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.500"/><rect x="14" y="4" width="7" height="16" rx="1.500"/></svg></span><span class="sb-tx">Import Hold</span><span class="sb-badge red" id="sBadgeHold">0</span></button>
             <button type="button" class="sb-item" id="sMerge" style="display:none" onclick="openMerge();closeSidebar();" title="Merge Data"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v5c0 4 5 3 5 7v4M17 4v5c0 4-5 3-5 7"/></svg></span><span class="sb-tx">Merge Data</span></button>
             <button type="button" class="sb-item" id="sTrash" style="display:none" onclick="showTrash();closeSidebar();" title="Trash"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></span><span class="sb-tx">Trash</span></button>
         </div>
@@ -4808,6 +4816,13 @@
         </div>
     </div>
 
+    <div class="pop-bg" id="hdBg" style="z-index:3100">
+        <div class="pop" style="max-width:860px;width:96vw">
+            <div class="pop-hdr"><h3>Import Hold <span id="hdN"></span></h3><button class="pop-x" onclick="hdClose()">✕</button></div>
+            <div class="pop-body" id="hdBody" style="max-height:74vh;overflow-y:auto;-webkit-overflow-scrolling:touch"></div>
+            <div class="pop-foot"><button class="pbtn grey" onclick="hdClose()">পরে করব</button></div>
+        </div>
+    </div>
     <div class="pop-bg" id="daBg" style="z-index:3000">
         <div class="pop" style="max-width:460px;width:96vw">
             <div class="pop-hdr"><h3>Delete All Users</h3><button class="pop-x" onclick="daClose()">✕</button></div>
@@ -5643,6 +5658,7 @@ function wardForArea(v) {
             var ec = EREQS.length;
             document.getElementById("sBadgeER").textContent = ec;
 
+            hdBadge();
             if (currentUser && canApprove()) {
                 document.getElementById("sPend").style.display = pc > 0 ? "flex" : "none";
                 document.getElementById("sEditReq").style.display = ec > 0 ? "flex" : "none";
@@ -6392,6 +6408,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
                 x.mobile = aiTxt(g("mobile")).replace(/[\s-]/g, "").replace(/^\+?88(?=01)/, ""); if (/^1\d{9}$/.test(x.mobile)) x.mobile = "0" + x.mobile;
                 if (x.mobile && !/^01[3-9]\d{8}$/.test(x.mobile)) w.mob.push(x.id);
                 var n = g("nid"); if (typeof n === "number" && n > 9007199254740991) { w.nid.push(x.id); n = ""; } x.nid = aiTxt(n).replace(/\s/g, "");
+                x.bad = !!x.mobile && !/^01[3-9]\d{8}$/.test(x.mobile);
                 x.conn = aiDate(g("conn")); x.house = aiTxt(g("area")); x._b = aiTxt(g("bill")).replace(/,/g, "").replace(/\.0+$/, "");
                 var s = aiTxt(g("st")).toLowerCase(); x.acStatus = s === "expired" ? "Expired" : s === "locked" ? "Locked" : s ? "Active" : "";
                 out.push(x);
@@ -6410,38 +6427,28 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
         function aiOn(id) { var e = document.getElementById(id); return e ? e.checked : id !== "aiOver"; }
         // কোন গ্রাহকের কী বদলাবে তার হিসাব (দেখানো আর সেভ দুটোই এটা দিয়ে)
         function aiPlan() {
-            var P = { add: [], upd: [], same: 0, trash: [], pend: [], clash: [], byLogin: 0, st: 0 }, ids = {}, logins = {}, tr = {}, pe = {}, over = aiOn("aiOver"), fill = aiOn("aiFill"), stOn = aiOn("aiSt"), blank = function (v) { return aiTxt(v) === ""; };
-            DB.forEach(function (c) { ids[String(c.id)] = c; var l = String(c.login || "").trim().toLowerCase(); if (l) (logins[l] = logins[l] || []).push(c); });
-            TRASH.forEach(function (c) { tr[String(c.id)] = 1; }); PENDING.forEach(function (c) { pe[String(c.id)] = 1; });
-            var inFile = {}; AI.rows.forEach(function (x) { inFile[x.id] = 1; });
-            AI.rows.forEach(function (x) {
-                var d = { name: x.name, login: x.login, mobile: x.mobile, nid: x.nid, conn: x.conn, house: x.house, package_type: AI.pkg[x._b] || "" };
-                var c = ids[x.id], lg = x.login.toLowerCase();
-                if (!c && logins[lg]) { if (logins[lg].length === 1 && !inFile[String(logins[lg][0].id)]) { c = logins[lg][0]; P.byLogin++; } else { P.clash.push(x.id); return; } }
-                else if (c && !blank(c.login) && String(c.login).trim().toLowerCase() !== lg && aiKey(c.name) !== aiKey(x.name)) { P.clash.push(x.id); return; }   // একই ID, কিন্তু অন্য মানুষ
-                if (!c) {
-                    if (tr[x.id]) { P.trash.push(x.id); return; } if (pe[x.id]) { P.pend.push(x.id); return; }
-                    d.id = x.id; d.acStatus = x.acStatus || "Active"; ["area", "ward", "pass", "recharge", "dob", "thana", "remark", "customer_type", "splitter_type"].forEach(function (k) { d[k] = ""; }); d.totalPrice = 0; d.totPrice = "0"; P.add.push(d); return;
-                }
-                var u = {}, n = 0, put = function (k, v) { if (String(c[k] == null ? "" : c[k]).trim() !== v) { u[k] = v; n++; } };
-                Object.keys(d).forEach(function (k) { if (d[k] && (blank(c[k]) ? fill : over)) put(k, d[k]); });
+            var P = { add: [], upd: [], same: 0, st: 0, hold: [], kinds: {} }, ix = hdIx(), over = aiOn("aiOver"), fill = aiOn("aiFill"), stOn = aiOn("aiSt"), addOn = aiOn("aiAdd"), blank = function (v) { return aiTxt(v) === ""; };
+            AI.rows.forEach(function (y) {
+                var x = hdRow(y), s = hdIssue(x, ix); if (s.skip) { P.same++; return; }
+                if (over && s.kind === "diff") s = { kind: "", c: s.c };
+                if (!s.c && !addOn && s.kind !== "trash") return;
+                if (s.kind) { P.hold.push(x); P.kinds[s.kind] = (P.kinds[s.kind] || 0) + 1; if (s.whole) return; }
+                if (!s.c) { P.add.push(aiNew(x)); return; }
+                var c = s.c, d = hdVals(x), u = {}, n = 0;
+                HD_F.forEach(function (k) { if (d[k] && !(k === "mobile" && x.bad) && (blank(c[k]) ? fill : over) && String(c[k] == null ? "" : c[k]).trim() !== d[k]) { u[k] = d[k]; n++; } });
                 if (stOn && x.acStatus && acSt(c) !== x.acStatus) { u.acStatus = x.acStatus; n++; P.st++; }
-                if (n) P.upd.push({ c: c, u: u }); else P.same++;
+                if (n) P.upd.push({ c: c, u: u }); else if (!s.kind) P.same++;
             });
             return P;
         }
         function aiCount() {
             var P = aiPlan(), add = aiOn("aiAdd") ? P.add.length : 0, b = function (n, t) { return '<div><b>' + n + '</b>' + t + '</div>'; }, ls = function (a) { return a.slice(0, 12).map(escHtml).join(", ") + (a.length > 12 ? " ..." : ""); }, W = [];
-            document.getElementById("aiNum").innerHTML = b(AI.rows.length, "ফাইলে মোট") + b(add, "নতুন যোগ হবে") + b(P.upd.length, "আপডেট হবে") + b(P.st, "Status বদলাবে") + b(P.same, "আগের মতোই");
-            if (P.byLogin) W.push(P.byLogin + " জনের ID মেলেনি, Login ID দিয়ে মেলানো হয়েছে। সাইটের ID-ই থাকবে।");
-            if (P.clash.length) W.push(P.clash.length + " জন বাদ যাচ্ছে, কারণ সাইটে এই ID বা Login অন্য গ্রাহকের: " + ls(P.clash));
-            if (P.trash.length) W.push(P.trash.length + " জন Trash-এ আছে, তাই যোগ হবে না: " + ls(P.trash));
-            if (P.pend.length) W.push(P.pend.length + " জন Pending-এ আছে, তাই যোগ হবে না: " + ls(P.pend));
-            if (AI.w.mob.length) W.push(AI.w.mob.length + " জনের মোবাইল নম্বর ঠিক নেই, ফাইলে যা আছে তাই বসবে। ID: " + ls(AI.w.mob));
+            document.getElementById("aiNum").innerHTML = b(AI.rows.length, "ফাইলে মোট") + b(add, "নতুন যোগ হবে") + b(P.upd.length, "আপডেট হবে") + b(P.st, "Status বদলাবে") + b(P.same, "আগের মতোই") + b(P.hold.length, "সমস্যা আছে");
+            if (P.hold.length) W.push("<b>" + P.hold.length + " জনের সমস্যা পাওয়া গেছে:</b> " + Object.keys(P.kinds).map(function (k) { return HD_K[k] + " " + P.kinds[k] + " জন"; }).join(", ") + "।<br>Import চাপলে এগুলো Hold-এ থাকবে, বাকি সব সেভ হবে। পরে মেনুর Import Hold থেকে ঠিক করতে পারবেন।<br><button type=\"button\" class=\"pbtn blue\" style=\"margin-top:8px;padding:8px 12px;font-size:13px\" onclick=\"hdFromAi()\">পাশাপাশি দেখুন ও বেছে নিন</button>");
             if (AI.w.nid.length) W.push(AI.w.nid.length + " জনের ১৭ সংখ্যার NID Excel ফাইল থেকে ঠিকমতো পড়া যায় না, তাই বসবে না। CSV ফাইল দিলে বসবে। ID: " + ls(AI.w.nid));
             if (AI.w.dup) W.push("একই ID দুইবার আছে এমন " + AI.w.dup + " টি সারি বাদ।");
             document.getElementById("aiWarn").innerHTML = W.map(function (x) { return '<div class="ai-w">' + x + '</div>'; }).join("");
-            var go = document.getElementById("aiGo"), n = add + P.upd.length; go.disabled = !n; go.textContent = n ? "Import (" + n + ")" : "কিছু বদলাবে না"; go.style.opacity = n ? "" : ".5";
+            var go = document.getElementById("aiGo"), n = add + P.upd.length, ho = P.hold.length; go.disabled = !(n || ho); go.textContent = n ? "Import (" + n + ")" : ho ? "Hold-এ রাখুন (" + ho + ")" : "কিছু বদলাবে না"; go.style.opacity = n || ho ? "" : ".5";
         }
         function aiDraw() {
             var op = function (id, on, t) { return '<label class="ai-o"><input type="checkbox" id="' + id + '"' + (on ? " checked" : "") + ' onchange="aiCount()"><span>' + t + '</span></label>'; };
@@ -6467,7 +6474,8 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             if (aiOn("aiAdd")) P.add.forEach(function (d) { jobs.push(function (b) { d.auditLog = [mkAudit("created")]; b.set(cu.doc(d.id), flat(d)); }); });
             // আগের গ্রাহকের শুধু বদলানো ঘরগুলো লেখা হয়, তাই পাসওয়ার্ড আর সরঞ্জামের তথ্যে হাত পড়ে না
             P.upd.forEach(function (x) { jobs.push(function (b) { x.u.auditLog = (x.c.auditLog || []).concat([mkAudit("updated", x.c, Object.assign({}, x.c, x.u))]); b.update(cu.doc(String(x.c.id)), x.u); }); });
-            if (!jobs.length) return;
+            hdKeep(AI.rows, P.hold);
+            if (!jobs.length) { aiClose(); updateBadges(); if (P.hold.length) hdOpen(); return; }
             var tot = jobs.length, ok = 0; AI.busy = true; go.disabled = true;
             var step = function () {
                 if (ok >= tot) return Promise.resolve(); go.textContent = "সেভ হচ্ছে " + ok + " / " + tot;
@@ -6476,11 +6484,165 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             var end = function (e) {
                 if (AI) AI.busy = false; aiClose();
                 cloudSync(function () { updateBadges(); showList(); });
-                if (!e) showPop("✅ " + (aiOn2 ? P.add.length : 0) + " জন নতুন যোগ হয়েছে, " + P.upd.length + " জনের তথ্য আপডেট হয়েছে।", "success");
+                if (!e) showPop("✅ " + (aiOn2 ? P.add.length : 0) + " জন নতুন যোগ হয়েছে, " + P.upd.length + " জনের তথ্য আপডেট হয়েছে।" + (P.hold.length ? "\n<b>" + P.hold.length + " জন Hold-এ আছে।</b>\n<button type=\"button\" class=\"pbtn blue\" onclick=\"closePop();hdOpen()\">এখন ঠিক করুন</button>" : ""), "success");
                 else { console.error(e); showPop(ok + " / " + tot + " জন সেভ হয়েছে, তারপর আটকে গেছে (" + escHtml(e.code || e.message || "") + ")।\nএকই ফাইল আবার Import করুন, বাকিগুলো সেভ হবে।", "error"); }
             }, aiOn2 = aiOn("aiAdd");
             step().then(function () { end(); }, end);
         }
+
+        // ─── Import Hold: সমস্যাওয়ালা গ্রাহক এখানে জমা থাকে (এই ব্রাউজারে)। বামে সাইট, ডানে ফাইল, ঘর ধরে বাছা যায় ───
+        var HD_F = ["name", "login", "mobile", "nid", "conn", "house", "package_type"];
+        var HD_L = { id: "Cust ID", name: "নাম", login: "Login ID", mobile: "মোবাইল", nid: "NID", conn: "সংযোগের তারিখ", house: "বাসা নং", package_type: "প্যাকেজ", acStatus: "Status" };
+        var HD_K = { other: "একই ID, অন্য গ্রাহক", idm: "ID মেলেনি", diff: "তথ্য আলাদা", mob: "মোবাইল নম্বর ভুল", trash: "Trash-এ আছে", pend: "Pending-এ আছে", none: "এখন যোগ করা যাবে" };
+        var HOLD = [], HSKIP = {}, HD = { f: "", n: 20, sel: {}, mob: {}, busy: false, list: [] };
+        try { HOLD = JSON.parse(localStorage.getItem("agniImpHold") || "[]"); HSKIP = JSON.parse(localStorage.getItem("agniImpSkip") || "{}"); } catch (e) { }
+        function hdStore() { try { localStorage.setItem("agniImpHold", JSON.stringify(HOLD)); localStorage.setItem("agniImpSkip", JSON.stringify(HSKIP)); return true; } catch (e) { return false; } }
+        function hdBadge() { document.getElementById("sBadgeHold").textContent = HOLD.length; document.getElementById("sHold").style.display = HOLD.length && isPrivileged() ? "flex" : "none"; }
+        function hdRow(y) { return { id: y.id, name: y.name, login: y.login, mobile: y.mobile, nid: y.nid, conn: y.conn, house: y.house, acStatus: y.acStatus, package_type: AI.pkg[y._b] || "", bad: y.bad }; }
+        function hdVals(x) { var d = {}; HD_F.forEach(function (k) { d[k] = x[k] || ""; }); return d; }
+        function aiNew(x) { var d = hdVals(x); d.id = x.id; d.acStatus = x.acStatus || "Active"; ["area", "ward", "pass", "recharge", "dob", "thana", "remark", "customer_type", "splitter_type"].forEach(function (k) { d[k] = ""; }); d.totalPrice = 0; d.totPrice = "0"; return d; }
+        // শুধু বানানের ছোট হাত/বড় হাত, স্পেস, তারিখের ধরন আলাদা হলে সেটা সমস্যা না
+        function hdNorm(k, v) { v = aiTxt(v); if (!v) return ""; if (k === "conn") return aiDate(v) || v; if (k === "mobile") return v.replace(/\D/g, "").replace(/^88(?=01)/, ""); if (k === "login") return v.toLowerCase(); return aiKey(v) || v; }
+        function hdIx() {
+            var o = { ids: {}, lg: {}, tr: {}, pe: {} };
+            DB.forEach(function (c) { o.ids[String(c.id)] = c; var l = String(c.login || "").trim().toLowerCase(); if (l && !o.lg[l]) o.lg[l] = c; });
+            TRASH.forEach(function (c) { o.tr[String(c.id)] = c; }); PENDING.forEach(function (c) { o.pe[String(c.id)] = c; }); return o;
+        }
+        function hdSig(x) { return JSON.stringify(hdVals(x)); }
+        function hdIssue(x, ix) {
+            var k = HSKIP[x.id] || {}, al = k._id && ix.ids[k._id], c = al || ix.ids[x.id], s = { kind: "", c: c, diffs: [] };
+            if (k._all === hdSig(x)) { s.skip = true; return s; }
+            if (!c) {
+                if (ix.lg[x.login.toLowerCase()]) return { kind: "idm", c: ix.lg[x.login.toLowerCase()], whole: true, diffs: [] };
+                if (ix.pe[x.id]) return { kind: "pend", c: ix.pe[x.id], whole: true, diffs: [] };
+                if (ix.tr[x.id]) return { kind: "trash", c: ix.tr[x.id], whole: true, diffs: [] };
+                if (x.bad) return { kind: "mob", whole: true, diffs: [] };
+                return s;
+            }
+            var ne = function (f) { var a = hdNorm(f, c[f]), b = hdNorm(f, x[f]); return a && b && a !== b; };
+            if (ne("login") && ne("name") && !k._same) return { kind: "other", c: c, whole: true, diffs: [] };
+            s.diffs = HD_F.filter(function (f) { return ne(f) && k[f] !== x[f]; });
+            if (s.diffs.length) { s.kind = "diff"; s.whole = s.diffs.indexOf("name") >= 0 && s.diffs.indexOf("mobile") >= 0; }
+            else if (x.bad && !hdNorm("mobile", c.mobile)) s.kind = "mob";
+            return s;
+        }
+        // এই ফাইলের যাদের সমস্যা আর নেই তারা Hold থেকে সরে, নতুন সমস্যাগুলো বসে
+        function hdKeep(rows, hold) {
+            var f = {}; rows.forEach(function (x) { f[x.id] = 1; }); HOLD = HOLD.filter(function (x) { return !f[x.id]; }).concat(hold);
+            if (!hdStore()) showPop("এই ব্রাউজারে Hold জমা রাখা যাচ্ছে না। পেজ বন্ধ করার আগে ঠিক করে নিন, অথবা পরে ফাইলটা আবার Import করুন।", "warning"); hdBadge();
+        }
+        function hdFromAi() { if (!AI || AI.busy) return; hdKeep(AI.rows, aiPlan().hold); hdOpen(); }
+        function hdOpen() { if (!isPrivileged()) return; if (!_dataReady) { showPop("⏳ গ্রাহক তালিকা এখনো লোড হয়নি। একটু পরে আবার চেষ্টা করুন।", "warning"); return; } HD.f = ""; HD.n = 20; HD.sel = {}; HD.mob = {}; cloudSync(function () { hdDraw(); document.getElementById("hdBody").scrollTop = 0; document.getElementById("hdBg").classList.add("on"); }); }
+        function hdClose() { if (HD.busy) return; document.getElementById("hdBg").classList.remove("on"); updateBadges(); if (AI) aiCount(); }
+        function hdShow(k, c) { return !c ? "" : k === "acStatus" ? acSt(c) : aiTxt(c[k]); }
+        function hdSel(o, k) {   // ডিফল্ট: সাইটে ফাঁকা থাকলে ফাইলেরটা, নইলে সাইটেরটা। Status সবসময় ফাইলেরটা।
+            var m = HD.sel[o.x.id]; if (m && m[k]) return m[k];
+            var b = o.x[k]; return !b ? "s" : k === "acStatus" || !o.s.c || (k !== "id" && !hdShow(k, o.s.c)) ? "f" : "s";
+        }
+        function hdDraw() {
+            var ix = hdIx(), cnt = {}, L = [], keep = [];
+            HOLD.forEach(function (x) {
+                var s = hdIssue(x, ix); if (s.skip || (!s.kind && s.c)) return; if (!s.kind) s.kind = "none";
+                keep.push(x); var o = { x: x, s: s, tags: ["k:" + s.kind].concat(s.diffs.map(function (f) { return "f:" + f; })) }; L.push(o); o.tags.forEach(function (g) { cnt[g] = (cnt[g] || 0) + 1; });
+            });
+            if (keep.length !== HOLD.length) { HOLD = keep; hdStore(); } hdBadge(); HD.list = L;
+            if (HD.f && !cnt[HD.f]) HD.f = ""; var V = HD.f ? L.filter(function (o) { return o.tags.indexOf(HD.f) >= 0; }) : L, F = HD.f.slice(0, 2) === "f:" ? HD.f.slice(2) : "";
+            document.getElementById("hdN").textContent = "(" + L.length + ")";
+            if (!L.length) { document.getElementById("hdBody").innerHTML = '<div style="padding:30px 0;text-align:center;font-size:15px">Hold-এ আর কেউ নেই। সব ঠিক আছে।</div>'; return; }
+            var chip = function (g, t, n) { return '<button type="button" data-h="tab" data-g="' + g + '"' + (HD.f === g ? ' class="on"' : "") + '>' + t + ' ' + n + '</button>'; };
+            var h = '<div class="hd-f">' + chip("", "সব", L.length) + Object.keys(HD_K).filter(function (k) { return k !== "diff" && cnt["k:" + k]; }).map(function (k) { return chip("k:" + k, HD_K[k], cnt["k:" + k]); }).join("") + HD_F.filter(function (f) { return cnt["f:" + f]; }).map(function (f) { return chip("f:" + f, HD_L[f] + " আলাদা", cnt["f:" + f]); }).join("") + '</div>';
+            if (F) h += '<div class="hd-b"><span>এই <b>' + V.length + '</b> জনের <b>' + HD_L[F] + '</b> একবারে:</span><button type="button" class="pbtn grey" data-h="bulk" data-g="s">সবার সাইটেরটা রাখুন</button><button type="button" class="pbtn green" data-h="bulk" data-g="f">সবার ফাইলেরটা নিন</button></div>';
+            h += V.slice(0, HD.n).map(hdCard).join("") + (V.length > HD.n ? '<button type="button" class="pbtn grey" style="width:100%" data-h="more">আরও দেখুন (' + (V.length - HD.n) + ')</button>' : "");
+            document.getElementById("hdBody").innerHTML = h;
+        }
+        function hdWhy(o) {
+            var k = o.s.kind, c = o.s.c;
+            if (k === "other") return "সাইটে এই ID-তে অন্য নাম ও Login আছে। একই মানুষ হলে ঘর বেছে সেভ করুন, আলাদা মানুষ হলে আলাদা গ্রাহক হিসেবে যোগ করুন।";
+            if (k === "idm") return "Login ID একই, কিন্তু সাইটে Cust ID " + c.id + " আর ফাইলে " + o.x.id + "।";
+            if (k === "diff") return (o.s.whole ? "নাম আর মোবাইল দুটোই আলাদা, অন্য মানুষ কি না দেখে নিন। " : "") + "আলাদা: " + o.s.diffs.map(function (f) { return HD_L[f]; }).join(", ");
+            if (k === "mob") return "ফাইলের মোবাইল নম্বর ১১ সংখ্যার ঠিক নম্বর না। ঠিক নম্বরটা লিখে সেভ করুন।";
+            if (k === "trash") return "এই ID সাইটের Trash-এ আছে। সেভ করলে Trash থেকে ফিরে আসবে।";
+            if (k === "pend") return "এই ID Pending-এ আছে। আগে Pending মেনু থেকে অনুমোদন বা বাতিল করুন।";
+            return "আগের সমস্যা আর নেই। সেভ করলে নতুন গ্রাহক হিসেবে যোগ হবে।";
+        }
+        function hdKeys(o) {
+            var all = o.s.kind !== "diff", ks = ["id"].concat(HD_F, ["acStatus"]);
+            return ks.filter(function (k) { if (k === "id") return o.s.kind === "idm"; if (all) return true; var a = hdNorm(k, hdShow(k, o.s.c)), b = hdNorm(k, o.x[k]); return b && a !== b && (o.s.diffs.indexOf(k) >= 0 || !a || k === "acStatus"); });
+        }
+        function hdCard(o) {
+            var x = o.x, c = o.s.c, id = escAttr(x.id), no = o.s.kind === "pend", g = "";
+            hdKeys(o).forEach(function (k) {
+                var a = k === "id" ? String(c.id) : hdShow(k, c), b = x[k] || "", v = hdSel(o, k), cell = function (w, t) { return '<button type="button" class="hd-v' + (v === w ? " on" : "") + '" aria-pressed="' + (v === w) + '" data-h="pick" data-id="' + id + '" data-k="' + k + '" data-g="' + w + '"' + (no ? " disabled" : "") + '>' + (escHtml(t) || "<i>ফাঁকা</i>") + '</button>'; };
+                g += '<div class="l">' + HD_L[k] + '</div>';
+                if (k === "mobile" && x.bad) g += (c ? cell("s", a) : '<div class="eq">সাইটে নেই</div>') + '<input class="hd-v" inputmode="tel" aria-label="ঠিক মোবাইল নম্বর" data-mob="' + id + '" value="' + escAttr(HD.mob[x.id] != null ? HD.mob[x.id] : b) + '">';
+                else if (!c) g += '<div class="eq">সাইটে নেই</div><div class="eq">' + (escHtml(b) || "ফাঁকা") + '</div>';
+                else if (!b || hdNorm(k, a) === hdNorm(k, b)) g += '<div class="eq">' + (escHtml(a) || "ফাঁকা") + '</div><div class="eq">' + (escHtml(b) || "ফাঁকা") + '</div>';
+                else g += cell("s", a) + cell("f", b);
+            });
+            var bt = function (h, cl, t) { return '<button type="button" class="pbtn ' + cl + '" data-h="' + h + '" data-id="' + id + '">' + t + '</button>'; };
+            return '<div class="hd-c"><div class="hd-t">#' + escHtml(c && o.s.kind !== "idm" ? String(c.id) : x.id) + ' ' + escHtml((c && c.name) || x.name) + '<small>' + escHtml(hdWhy(o)) + '</small></div><div class="hd-g"><div class="l x"></div><div class="h">সাইটে আছে</div><div class="h">ফাইলে আছে</div>' + g + '</div><div class="hd-a">' +
+                (no ? "" : bt("save", "green", "সেভ করুন") + (c ? bt("allS", "grey", "সব সাইটের") + bt("allF", "grey", "সব ফাইলের") : "") + (o.s.kind === "other" || o.s.kind === "idm" ? bt("split", "blue", "আলাদা গ্রাহক হিসেবে যোগ") : "")) + bt("drop", "red", "ফাইলেরটা বাদ দিন") + '</div></div>';
+        }
+        function hdFind(id) { return HD.list.filter(function (o) { return o.x.id === id; })[0]; }
+        function hdDone(ids, msg) { var m = {}; ids.forEach(function (i) { m[i] = 1; delete HD.sel[i]; delete HD.mob[i]; }); HOLD = HOLD.filter(function (x) { return !m[x.id]; }); hdStore(); hdRedraw(); if (msg) showPop(msg, "success"); }
+        function hdRedraw() { cloudSync(function () { updateBadges(); if (pgNow() === "list") dlRender(); var b = document.getElementById("hdBody"), y = b.scrollTop; hdDraw(); b.scrollTop = y; }); }
+        function hdCommit(fn, ok) {
+            if (HD.busy || stNeedOnline()) return; HD.busy = true; var b = fsdb.batch(); fn(b);
+            b.commit().then(function () { HD.busy = false; ok(); }, function (e) { HD.busy = false; console.error(e); showPop("সেভ হয়নি (" + escHtml(e.code || e.message || "") + ")। আবার চেষ্টা করুন।", "error"); });
+        }
+        function hdMob(x) {   // হাতে ঠিক করা নম্বর। false = থামুন
+            if (!x.bad) return x.mobile; var v = (HD.mob[x.id] != null ? HD.mob[x.id] : x.mobile).replace(/[\s-]/g, "").replace(/^\+?88(?=01)/, "");
+            return !v || /^01[3-9]\d{8}$/.test(v) || confirm("মোবাইল নম্বরটা এখনো ঠিক না: " + v + "\n\nতবু এভাবেই সেভ করবেন?") ? v : false;
+        }
+        function hdSave(o) {
+            var x = o.x, c = o.s.c, cu = fsdb.collection("customers"), kind = o.s.kind, u = {}, sk = HSKIP[x.id] = HSKIP[x.id] || {}, mb = x.mobile;
+            if (x.bad && hdSel(o, "mobile") === "f") { mb = hdMob(x); if (mb === false) return; }
+            if (!c) { var d = aiNew(x); d.mobile = mb; hdCommit(function (b) { d.auditLog = [mkAudit("created")]; b.set(cu.doc(d.id), flat(d)); }, function () { hdDone([x.id]); }); return; }
+            hdKeys(o).forEach(function (k) {
+                if (k === "id") return; var v = k === "mobile" ? mb : x[k], f = hdSel(o, k) === "f";
+                if (f) { if (v && hdShow(k, c) !== v) u[k] = v; } else if (k !== "acStatus" && x[k]) sk[k] = x[k];
+            });
+            var nid = kind === "idm" && hdSel(o, "id") === "f" ? x.id : String(c.id), rec = Object.assign({}, c, u); rec.id = nid;
+            if (nid !== String(c.id)) { if (recById(nid)) { showPop("এই ID (" + escHtml(nid) + ") সাইটে অন্য গ্রাহকের।", "error"); return; } if (!confirm("সাইটের Cust ID " + c.id + " বদলে " + nid + " হবে। আগের Sales Bill থাকলে সেগুলোতে পুরোনো ID-ই লেখা থাকবে।\n\nএগোবেন?")) return; }
+            else if (kind === "idm") sk._id = nid;
+            if (kind === "other") sk._same = 1;
+            rec.auditLog = (c.auditLog || []).concat([mkAudit("updated", c, rec)]);
+            if (nid !== String(c.id)) { var la = rec.auditLog[rec.auditLog.length - 1]; la.changes = [{ field: "Cust ID", key: "id", old: String(c.id), new: nid }].concat(la.changes || []); }
+            var ch = Object.keys(u).length || nid !== String(c.id) || kind === "trash"; if (!ch) { hdDone([x.id]); return; }
+            hdCommit(function (b) {
+                if (kind === "trash") { b.set(cu.doc(nid), flat(rec)); b.delete(fsdb.collection("trash").doc(String(c.id))); }
+                else if (nid !== String(c.id)) { b.set(cu.doc(nid), flat(rec)); b.delete(cu.doc(String(c.id))); }
+                else { u.auditLog = rec.auditLog; b.update(cu.doc(nid), u); }
+            }, function () { hdDone([x.id]); });
+        }
+        function hdSplit(o) {
+            var x = o.x, id = x.id, mb = hdMob(x); if (mb === false) return;
+            if (o.s.kind === "other") { id = prompt("সাইটে " + x.id + " অন্য গ্রাহকের। নতুন গ্রাহক \"" + x.name + "\"-এর জন্য একটা ID লিখুন:", nextId()); if (id == null) return; id = id.trim(); }
+            if (!id || /[\/]/.test(id)) { showPop("ID ঠিক নেই।", "error"); return; }
+            if ([DB, TRASH, PENDING].some(function (l) { return l.some(function (c) { return String(c.id) === id; }); })) { showPop("এই ID (" + escHtml(id) + ") আগেই আছে। অন্য ID দিন।", "error"); return; }
+            var d = aiNew(x); d.id = id; d.mobile = mb;
+            hdCommit(function (b) { d.auditLog = [mkAudit("created")]; b.set(fsdb.collection("customers").doc(id), flat(d)); }, function () { if (id !== x.id) (HSKIP[x.id] = HSKIP[x.id] || {})._id = id; hdDone([x.id], "✅ " + escHtml(x.name) + " নতুন গ্রাহক হিসেবে যোগ হয়েছে। ID: " + escHtml(id)); });
+        }
+        function hdBulk(w) {
+            var f = HD.f.slice(2), V = HD.list.filter(function (o) { return o.s.diffs.indexOf(f) >= 0; }); if (HD.busy || !V.length) return;
+            if (!confirm(V.length + " জনের " + HD_L[f] + ": " + (w === "f" ? "সাইটের লেখা মুছে ফাইলেরটা বসবে।" : "সাইটেরটাই থাকবে।") + "\n\nএগোবেন?")) return;
+            if (w === "s") { V.forEach(function (o) { (HSKIP[o.x.id] = HSKIP[o.x.id] || {})[f] = o.x[f]; }); hdStore(); hdRedraw(); return; }
+            if (stNeedOnline()) return; HD.busy = true; document.getElementById("hdBody").style.opacity = ".5";
+            var end = function (e) { HD.busy = false; document.getElementById("hdBody").style.opacity = ""; hdRedraw(); if (e) showPop((e.done || 0) + " / " + V.length + " জন সেভ হয়েছে, তারপর আটকে গেছে। আবার চেষ্টা করুন।", "error"); else showPop("✅ " + V.length + " জনের " + HD_L[f] + " বদলেছে।", "success"); };
+            batchAll(V, 100, function (b, o) { var c = o.s.c, u = {}; u[f] = o.x[f]; u.auditLog = (c.auditLog || []).concat([mkAudit("updated", c, Object.assign({}, c, u))]); b.update(fsdb.collection("customers").doc(String(c.id)), u); }).then(function () { end(); }, end);
+        }
+        document.getElementById("hdBody").addEventListener("input", function (e) { var i = e.target.getAttribute("data-mob"); if (i) { HD.mob[i] = e.target.value; (HD.sel[i] = HD.sel[i] || {}).mobile = "f"; var p = e.target.previousElementSibling; if (p.classList.contains("on")) p.classList.remove("on"); } });
+        document.getElementById("hdBody").addEventListener("click", function (e) {
+            var b = e.target.closest("button[data-h]"); if (!b || HD.busy) return; var h = b.getAttribute("data-h"), g = b.getAttribute("data-g"), id = b.getAttribute("data-id"), o = id && hdFind(id);
+            if (h === "tab") { HD.f = g; HD.n = 20; hdDraw(); this.scrollTop = 0; return; } if (h === "more") { HD.n += 40; hdDraw(); return; } if (h === "bulk") { hdBulk(g); return; }
+            if (!o) return;
+            if (h === "pick" || h === "allS" || h === "allF") {
+                var m = HD.sel[id] = HD.sel[id] || {}; if (h === "pick") m[b.getAttribute("data-k")] = g; else hdKeys(o).forEach(function (k) { if (o.x[k]) m[k] = h === "allF" ? "f" : "s"; });
+                var card = b.closest(".hd-c"), t = document.createElement("div"); t.innerHTML = hdCard(o); card.replaceWith(t.firstChild); return;
+            }
+            if (h === "save") hdSave(o); else if (h === "split") hdSplit(o);
+            else if (h === "drop" && confirm(o.x.name + " (" + o.x.id + "): ফাইলের তথ্য নেওয়া হবে না, সাইটে যা আছে তাই থাকবে।\n\nবাদ দেবেন?")) { (HSKIP[id] = HSKIP[id] || {})._all = hdSig(o.x); hdDone([id]); }
+        });
 
         // ─── ADMIN ───
         // ─── ইউজার ম্যানেজমেন্ট: Coder / Admin / Editor / Viewer ───
@@ -8531,7 +8693,7 @@ window.addEventListener("load", function () {
     <!--clean autocomplete সিস্টেম-->
     <script>
         // ── অ্যাপের সংস্করণ: নতুন আপডেট দিলে নিচের দুটো মান বদলান ──
-        var APP_VERSION = "2.7.2";
+        var APP_VERSION = "2.8.0";
         var APP_DATE = "2026-12-23";
         (function () {
             function fill() {
