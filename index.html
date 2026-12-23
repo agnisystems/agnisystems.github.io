@@ -145,7 +145,6 @@
         }
 
         #loginScreen.resuming > * { visibility: hidden; }
-        #loginScreen.resuming::after { content: "⏳ লোড হচ্ছে..."; position: absolute; color: #8b5cf6; font-size: 16px; font-weight: 700; }
 
         #loginScreen .grid-bg {
             position: absolute;
@@ -3592,7 +3591,7 @@
         html.skin-bordered .hm-card, html.skin-bordered .hm-stat, html.skin-bordered .hm-isp-card, html.skin-bordered .hm-recent, html.skin-bordered .hm-welcome, html.skin-bordered .hm-req-card { box-shadow: none !important; border: 1px solid rgba(148,163,184,.5) !important; }
         /* কনটেন্ট: Compact */
         html.ct-compact #homePage { max-width: 960px; }
-        /* সেমি-ডার্ক মেনু (লাইট থিমে সাইডবার ডার্ক) */
+        /* Semi-dark menu (লাইট থিমে সাইডবার ডার্ক) */
         html.semi-dark body.lg-light #sidebar { background: #0f172a; border-right-color: rgba(255,255,255,.07); }
         html.semi-dark body.lg-light .sb-brand, html.semi-dark body.lg-light .sb-user, html.semi-dark body.lg-light .sb-logout { border-color: rgba(255,255,255,.07); }
         html.semi-dark body.lg-light .sb-brand:hover { background: rgba(255,255,255,.04); }
@@ -3787,6 +3786,51 @@
         #areaList { flex: 1 1 280px; min-height: 280px; height: 0; overflow-y: auto; padding-right: 6px; scrollbar-width: thin; scrollbar-color: rgba(148,163,184,.45) transparent; } #areaList .pkg-item { flex-shrink: 0; }
         @media (max-width: 860px) { #areaList { flex: none; height: auto; min-height: 0; max-height: 320px; } }
     </style>
+    <style>
+        /* ── লোডিং (লগইন ফিরিয়ে আনার সময়) ── */
+        #boot { display: none; position: absolute; inset: 0; z-index: 5; flex-direction: column; align-items: center; justify-content: center; gap: 30px; background: radial-gradient(60% 50% at 50% 42%, #14233f 0%, #0b1220 70%); }
+        #loginScreen.resuming > #boot { display: flex; visibility: visible; } #loginScreen.resuming::after { content: none !important; }
+        .bt-w { position: relative; width: 148px; height: 148px; display: flex; align-items: center; justify-content: center; }
+        .bt-w i { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid #22c55e; opacity: 0; animation: btWave 2.7s cubic-bezier(.2,.6,.35,1) infinite; } .bt-w i:nth-child(2) { animation-delay: .9s; } .bt-w i:nth-child(3) { animation-delay: 1.8s; }
+        .bt-r { position: absolute; inset: 14px; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 32%, #22c55e 62%, #38bdf8 82%, transparent 83%); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); animation: btSpin 1.25s linear infinite; }
+        .bt-l { position: relative; width: 88px; height: 88px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 34px rgba(34,197,94,.28); animation: btBreath 2.7s ease-in-out infinite; } .bt-l img { width: 68px; height: 52px; object-fit: contain; }
+        .bt-t { text-align: center; font-family: "Hind Siliguri", sans-serif; } .bt-t b { display: block; color: #fff; font-size: 17px; font-weight: 700; } .bt-t span { display: block; margin-top: 4px; font-size: 13px; color: #93a4bd; }
+        .bt-b { width: 190px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden; margin: 16px auto 0; } .bt-b::after { content: ""; display: block; width: 45%; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #22c55e, #38bdf8); animation: btBar 1.35s ease-in-out infinite; }
+        @keyframes btWave { 0% { transform: scale(.62); opacity: .75; } 100% { transform: scale(1.75); opacity: 0; } } @keyframes btSpin { to { transform: rotate(360deg); } } @keyframes btBreath { 50% { transform: scale(1.045); } } @keyframes btBar { 0% { transform: translateX(-105%); } 100% { transform: translateX(235%); } }
+        /* ডাটা আসার আগে পেজের ছায়া */
+        html.pg-full #thTab { display: none !important; } #bootSkel { display: none; max-width: 1180px; margin: 6px auto; } #bootSkel.on { display: block; } .sk { border-radius: 14px; background: linear-gradient(100deg, rgba(148,163,184,.10) 30%, rgba(148,163,184,.22) 50%, rgba(148,163,184,.10) 70%) 0 0 / 220% 100%; animation: skMove 1.3s linear infinite; } .sk-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 12px 0; } @keyframes skMove { to { background-position: -220% 0; } }
+        @media (prefers-reduced-motion: reduce) { .bt-w i, .bt-r, .bt-l, .sk { animation: none; } .bt-b::after { animation-duration: 3s; } }
+
+        /* ── ফুল পেজ: Data List ও রসিদ ── */
+        .pg { display: none; --p-c: #1e293b; --p-c2: #243247; --p-f: rgba(255,255,255,.055); --p-b: rgba(255,255,255,.11); --p-t: #cbd5e1; --p-m: #94a3b8; --p-s: #fff; --p-acc: #4ade80; --p-due: #f87171; color: var(--p-t); font-family: "Hind Siliguri", sans-serif; }
+        body.lg-light .pg { --p-c: #fff; --p-c2: #f1f5f9; --p-f: #fff; --p-b: #d8e0ea; --p-t: #334155; --p-m: #64748b; --p-s: #0f172a; --p-acc: #15803d; --p-due: #dc2626; }
+        .pg button, .pg input, .pg select { font-family: inherit; } .pg button:focus-visible { outline: 2px solid var(--pri); outline-offset: 1px; }
+        .pg-h { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; } .pg-h h2 { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.25; color: var(--p-s); } .pg-h h2 + span { color: var(--p-m); font-size: 14px; } .pg-sp { flex: 1; }
+        .pg-b { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; box-sizing: border-box; padding: 0 14px; border: 1px solid var(--p-b); border-radius: 10px; background: var(--p-f); color: var(--p-t); font-size: 13.5px; font-weight: 600; white-space: nowrap; cursor: pointer; } .pg-b:hover { border-color: var(--pri); color: var(--p-s); } .pg-b.on, .pg-b.main { background: var(--pri); border-color: var(--pri); color: #fff; } .pg-b.wa { background: #15803d; border-color: #15803d; color: #fff; } .pg-b.red:hover { background: #dc2626; border-color: #dc2626; color: #fff; }
+        .dl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; } .dl-q { position: relative; flex: 1 1 260px; max-width: 420px; } .dl-q svg { position: absolute; left: 12px; top: 10px; color: var(--p-m); pointer-events: none; }
+        .dl-q input, .dl-fl select, .dl-sz select { height: 38px; box-sizing: border-box; border: 1px solid var(--p-b); border-radius: 10px; background: var(--p-c); color: var(--p-s); font-size: 14px; outline: none; } .dl-q input { width: 100%; padding: 0 12px 0 38px; } .dl-q input::placeholder { color: var(--p-m); opacity: 1; } .dl-q input:focus, .dl-fl select:focus { border-color: var(--pri); }
+        .dl-sz { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--p-m); } .dl-sz select { padding: 0 8px; }
+        .dl-fl { display: none; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px; margin-bottom: 10px; border: 1px solid var(--p-b); border-radius: 12px; background: var(--p-c); } .dl-fl.on { display: flex; } .dl-fl select { flex: 1 1 150px; min-width: 0; padding: 0 8px; } .dl-fl label { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+        .dl-sel { display: none; align-items: center; flex-wrap: wrap; gap: 10px; padding: 8px 12px; margin-bottom: 10px; border-radius: 12px; background: color-mix(in srgb, var(--pri) 18%, var(--p-c)); color: var(--p-s); font-size: 13.5px; font-weight: 600; } .dl-sel.on { display: flex; }
+        .dl-w { overflow: auto; max-height: calc(100vh - 262px); max-height: calc(100dvh - 262px); min-height: 220px; border: 1px solid var(--p-b); border-radius: 12px; background: var(--p-c); scrollbar-width: thin; scrollbar-color: rgba(148,163,184,.5) transparent; }
+        .dl-t { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; } .dl-t th, .dl-t td { padding: 0 12px; height: 44px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--p-b); } .dl-t tbody tr:last-child td { border-bottom: 0; }
+        .dl-t th { position: sticky; top: 0; z-index: 2; height: 42px; background: #0e7490; color: #fff; font-size: 13px; font-weight: 700; } .dl-t th button { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; } .dl-t th button i { font-style: normal; font-size: 10px; opacity: .55; } .dl-t th.srt button i { opacity: 1; }
+        .dl-t td { background: var(--p-c); } .dl-t tbody tr:nth-child(even) td { background: var(--p-c2); } .dl-t tbody tr { cursor: pointer; } .dl-t tbody tr:hover td { background: color-mix(in srgb, var(--pri) 15%, var(--p-c)); } .dl-t tr.sel td { background: color-mix(in srgb, var(--pri) 24%, var(--p-c)) !important; }
+        .dl-t .c1 { position: sticky; left: 0; z-index: 1; } .dl-t th.c1 { z-index: 3; } .dl-t .ca { position: sticky; right: 0; z-index: 1; padding: 0 8px; box-shadow: -8px 0 12px -10px rgba(0,0,0,.5); } .dl-t th.ca { z-index: 3; }
+        .dl-t .n { text-align: right; font-variant-numeric: tabular-nums; } .dl-t th.n button { flex-direction: row-reverse; } .dl-id { font: 700 13px "JetBrains Mono", monospace; color: var(--p-s); } .dl-t td.nm { max-width: 260px; overflow: hidden; text-overflow: ellipsis; color: var(--p-s); font-weight: 600; } .dl-t td.rm { max-width: 240px; overflow: hidden; text-overflow: ellipsis; } .dl-due { color: var(--p-due); font-weight: 700; } .dl-z { color: var(--p-m); }
+        .dl-t input[type=checkbox], .dl-c input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--pri); vertical-align: middle; margin: 0 9px 0 0; cursor: pointer; }
+        .dl-a { display: inline-flex; gap: 4px; } .dl-i { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; box-sizing: border-box; border: 0; border-radius: 8px; background: none; color: var(--p-t); cursor: pointer; text-decoration: none; } .dl-i:hover { background: var(--pri); color: #fff; } .dl-i.del:hover { background: #dc2626; } .dl-i.wa { color: var(--p-acc); } .dl-i.wa:hover { color: #fff; } .dl-i[disabled] { opacity: .35; pointer-events: none; }
+        .dl-ft { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; font-size: 13.5px; color: var(--p-m); } .dl-pg { display: inline-flex; gap: 4px; } .dl-pg button { min-width: 36px; height: 36px; padding: 0 9px; border: 1px solid var(--p-b); border-radius: 9px; background: var(--p-f); color: var(--p-t); font-weight: 600; font-size: 13px; cursor: pointer; } .dl-pg button.on { background: var(--pri); border-color: var(--pri); color: #fff; } .dl-pg button[disabled] { opacity: .4; cursor: default; } .dl-pg span { align-self: center; padding: 0 3px; }
+        .dl-e { padding: 46px 16px; text-align: center; color: var(--p-m); font-size: 15px; }
+        .dl-c { padding: 12px 14px; border-bottom: 1px solid var(--p-b); } .dl-c:last-child { border-bottom: 0; } .dl-c.sel { background: color-mix(in srgb, var(--pri) 20%, transparent); } .dl-c .t { display: flex; align-items: center; gap: 8px; } .dl-c .t b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--p-s); font-size: 15px; } .dl-c .s { margin-top: 3px; font-size: 13px; color: var(--p-m); line-height: 1.55; overflow-wrap: anywhere; } .dl-c .dl-a { margin: 6px 0 0 -8px; gap: 6px; } .dl-c .dl-i { width: 40px; height: 40px; }
+        #rcPage iframe { display: block; width: 100%; max-width: 820px; height: calc(100vh - 175px); min-height: 420px; margin: 0 auto; border: 1px solid var(--p-b); border-radius: 12px; background: #fff; } #rcPage .pg-h { max-width: 820px; margin-left: auto; margin-right: auto; }
+        #ctBtns { display: none; gap: 6px; } #ctBtns.on { display: flex; } #ctBtns button { flex: 1; min-width: 0; padding: 9px 2px; border: 0; border-radius: 9px; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; } #ctBtns button:hover { filter: brightness(1.12); }
+        @media (max-width: 860px) {
+            .dl-w { max-height: none; overflow: visible; } .pg-h h2 { font-size: 19px; } .dl-q { flex-basis: 100%; max-width: none; } .dl-q input { font-size: 16px; height: 42px; } .dl-q svg { top: 12px; } .pg-b { height: 42px; } .dl-ft { justify-content: center; text-align: center; padding-bottom: 20px; } .dl-ft .pg-sp { display: none; }
+            #rcPage iframe { height: calc(100vh - 230px); } #mobileActionBar .mab-btn { min-width: 0; padding: 10px 3px; }
+        }
+        @media print { .pg, #bootSkel, #ctBtns { display: none !important; } }
+    </style>
 </head>
 
 <body class="md-disabled">
@@ -3800,6 +3844,7 @@
 
     <div id="loginScreen">
         <script>try { if (localStorage.getItem("agni_sid")) { var _ls = document.getElementById("loginScreen"); _ls.classList.add("resuming"); setTimeout(function () { _ls.classList.remove("resuming"); }, 10000); } } catch (e) { }</script>
+        <div id="boot" role="status" aria-label="Loading"><div class="bt-w"><i></i><i></i><i></i><div class="bt-r"></div><div class="bt-l"><img class="js-logo" src="logo.png" alt=""></div></div><div class="bt-t"><b class="js-brand">AGNI SYSTEMS</b><span>Loading your dashboard</span><div class="bt-b"></div></div></div>
         <div class="grid-bg"></div>
         <div class="glow-top"></div>
         <div class="glow-bl"></div>
@@ -3833,11 +3878,11 @@
         <div class="sb-cta">
             <button type="button" class="sb-item new-item" onclick="startNew();closeSidebar();" title="Add New"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="sb-tx">Add New</span></button>
         </div>
-        <nav class="sb-scroll" aria-label="মেনু">
+        <nav class="sb-scroll" aria-label="Menu">
         <div class="sb-grp">
-            <div class="sb-sec">মেইন মেনু</div>
+            <div class="sb-sec">Main Menu</div>
             <button type="button" class="sb-item" id="sHome" onclick="goDisabled();closeSidebar();" title="Home"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5"/></svg></span><span class="sb-tx">Home</span></button>
-            <button type="button" class="sb-item" onclick="showList();closeSidebar();" title="Data List"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span class="sb-tx">Data List</span><span class="sb-badge green" id="sBadgeList">0</span></button>
+            <button type="button" class="sb-item" onclick="showList();closeSidebar();" id="sList" title="Data List"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span class="sb-tx">Data List</span><span class="sb-badge green" id="sBadgeList">0</span></button>
             <button type="button" class="sb-item" onclick="showRecent();closeSidebar();" title="Recently Added"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="sb-tx">Recently Added</span></button>
             <button type="button" class="sb-item" onclick="showRecentEdits();closeSidebar();" title="Recently Edited"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="sb-tx">Recently Edited</span></button>
             <button type="button" class="sb-item" id="sMyReqs" style="display:none" onclick="showMyApproved();closeSidebar();" title="Approved"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg></span><span class="sb-tx">Approved</span><span class="sb-badge green" id="sBadgeMyApr">0</span></button>
@@ -3845,19 +3890,19 @@
             <button type="button" class="sb-item" id="sEditReq" style="display:none" onclick="showEditReqs();closeSidebar();" title="Edit Requests"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4ZM8 9h8M8 12h5"/></svg></span><span class="sb-tx">Edit Requests</span><span class="sb-badge gold" id="sBadgeER">0</span></button>
         </div>
         <div class="sb-grp">
-            <div class="sb-sec">ডাটা ও রিপোর্ট</div>
+            <div class="sb-sec">Data &amp; Reports</div>
             <button type="button" class="sb-item" id="sExcel" style="display:none" onclick="doExcel();closeSidebar();" title="Excel Export"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4ZM4 10h16M10 4v16"/></svg></span><span class="sb-tx">Excel Export</span></button>
-            <button type="button" class="sb-item" id="sReport" style="display:none" onclick="openReport();closeSidebar();" title="রিপোর্ট প্রিন্ট"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6Z"/></svg></span><span class="sb-tx">রিপোর্ট প্রিন্ট</span></button>
+            <button type="button" class="sb-item" id="sReport" style="display:none" onclick="openReport();closeSidebar();" title="Print Report"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6Z"/></svg></span><span class="sb-tx">Print Report</span></button>
             <button type="button" class="sb-item" id="sExport" style="display:none" onclick="doExport();closeSidebar();" title="JSON Export"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></svg></span><span class="sb-tx">JSON Export</span></button>
             <button type="button" class="sb-item" id="sImport" style="display:none" onclick="doImport();closeSidebar();" title="Import"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 8.5l5-5 5 5M4 20h16"/></svg></span><span class="sb-tx">Import</span></button>
-            <button type="button" class="sb-item" id="sMerge" style="display:none" onclick="openMerge();closeSidebar();" title="ডাটা মার্জ"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v5c0 4 5 3 5 7v4M17 4v5c0 4-5 3-5 7"/></svg></span><span class="sb-tx">ডাটা মার্জ</span></button>
+            <button type="button" class="sb-item" id="sMerge" style="display:none" onclick="openMerge();closeSidebar();" title="Merge Data"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v5c0 4 5 3 5 7v4M17 4v5c0 4-5 3-5 7"/></svg></span><span class="sb-tx">Merge Data</span></button>
             <button type="button" class="sb-item" id="sTrash" style="display:none" onclick="showTrash();closeSidebar();" title="Trash"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></span><span class="sb-tx">Trash</span></button>
         </div>
         <div class="sb-grp">
             <div class="sb-div" id="sdAdmin" style="display:none"></div>
             <div class="sb-sec" id="ssAdmin" style="display:none">Admin</div>
             <button type="button" class="sb-item" id="sAdmin" style="display:none" onclick="openAdmin();closeSidebar();" title="Gmail Access"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.500-1 8-4 8-9V6ZM9 12l2 2 4-4"/></svg></span><span class="sb-tx">Gmail Access</span></button>
-            <button type="button" class="sb-item" id="sSite" style="display:none" onclick="openSite();closeSidebar();" title="সাইট সেটিংস"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span><span class="sb-tx">সাইট সেটিংস</span></button>
+            <button type="button" class="sb-item" id="sSite" style="display:none" onclick="openSite();closeSidebar();" title="Site Settings"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span><span class="sb-tx">Site Settings</span></button>
         </div>
         </nav>
         <div class="sb-foot">
@@ -3881,17 +3926,17 @@
         <div id="topbar">
             <div class="nb-search">
                 <span class="nb-mag"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
-                <input type="search" id="tbSearch" placeholder="গ্রাহক খুঁজুন: ID, নাম, মোবাইল বা Login ID" aria-label="গ্রাহক খুঁজুন" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+                <input type="search" id="tbSearch" placeholder="Search ID, name, mobile or Login ID" aria-label="Search customers" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
                     onkeydown="if(event.key==='Enter'){event.preventDefault();doTopSearch(this.value);this.blur();}" onsearch="if(this.value)doTopSearch(this.value)" />
-                <kbd class="nb-kbd" title="কিবোর্ডে / চাপলে সরাসরি এখানে আসবেন">/</kbd>
-                <button type="button" id="tbSearchGo" aria-label="সার্চ" title="সার্চ" onclick="doTopSearch(document.getElementById('tbSearch').value)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                <kbd class="nb-kbd" title="Press / to search">/</kbd>
+                <button type="button" id="tbSearchGo" aria-label="Search" title="Search" onclick="doTopSearch(document.getElementById('tbSearch').value)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             </div>
             <div class="nb-gap"></div>
-            <div class="nb-nav" role="group" aria-label="গ্রাহক নেভিগেশন">
-                <button type="button" onclick="prevRec()" title="আগের গ্রাহক" aria-label="আগের গ্রাহক"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-                <input id="navId" value="1" inputmode="numeric" title="নম্বর লিখে Enter চাপুন" aria-label="গ্রাহকের ক্রম" />
+            <div class="nb-nav" role="group" aria-label="Customer navigation">
+                <button type="button" onclick="prevRec()" title="Previous customer" aria-label="Previous customer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                <input id="navId" value="1" inputmode="numeric" title="Type a number and press Enter" aria-label="Customer number" />
                 <span class="nb-tot">/ <b id="navTot">0</b></span>
-                <button type="button" onclick="nextRec()" title="পরের গ্রাহক" aria-label="পরের গ্রাহক"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+                <button type="button" onclick="nextRec()" title="Next customer" aria-label="Next customer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
             </div>
             <button type="button" class="nb-list" onclick="showList()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Data List</span></button>
             <span class="nb-sep"></span>
@@ -3905,6 +3950,33 @@
 
     <div id="mainContent">
 
+        <div id="bootSkel" aria-hidden="true"><div class="sk" style="height:78px"></div><div class="sk-g"><div class="sk" style="height:118px"></div><div class="sk" style="height:118px"></div><div class="sk" style="height:118px"></div><div class="sk" style="height:118px"></div></div><div class="sk" style="height:250px"></div><div class="sk-g"><div class="sk" style="height:180px"></div><div class="sk" style="height:180px"></div><div class="sk" style="height:180px"></div></div></div>
+
+        <!-- DATA LIST (ফুল পেজ) -->
+        <div id="listPage" class="pg">
+            <div class="pg-h"><h2>Data List</h2><span id="dlCnt"></span><span class="pg-sp"></span>
+                <button type="button" class="pg-b" id="dlExp" onclick="dlExport('xlsx')"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10.500l5 5 5-5M4 20h16"/></svg>Excel</button>
+                <button type="button" class="pg-b" id="dlCsv" onclick="dlExport('csv')"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10.500l5 5 5-5M4 20h16"/></svg>CSV</button>
+                <button type="button" class="pg-b" id="dlPrt" onclick="dlPrint()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6Z"/></svg>Print / PDF</button></div>
+            <div class="dl-bar">
+                <div class="dl-q"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg><input type="search" id="dlQ" placeholder="Search ID, name, mobile, login, area" aria-label="Search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>
+                <button type="button" class="pg-b" id="dlFBtn"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8.500V20l-4-2v-4.500Z"/></svg><span>Filter</span></button>
+                <label class="dl-sz">Show <select id="dlSize"><option value="25">25</option><option value="50">50</option><option value="100">100</option><option value="0">All</option></select> entries</label>
+            </div>
+            <div class="dl-fl" id="dlFl"><select id="dlWard" aria-label="Ward"></select><select id="dlArea" aria-label="Area"></select><select id="dlPkg" aria-label="Package"></select><select id="dlTyp" aria-label="Type"></select><label><input type="checkbox" id="dlDue"> Due only</label><button type="button" class="pg-b" id="dlReset">Reset</button></div>
+            <div class="dl-sel" id="dlSel"><span id="dlSelN"></span><span class="pg-sp"></span><button type="button" class="pg-b red" id="dlSelDel">Move to Trash</button><button type="button" class="pg-b" id="dlSelClr">Clear</button></div>
+            <div class="dl-w" id="dlWrap"></div>
+            <div class="dl-ft"><span id="dlInfo"></span><span class="pg-sp"></span><button type="button" class="pg-b red" id="dlAllDel" style="display:none" onclick="deleteAllData()">Delete All</button><div class="dl-pg" id="dlPages"></div></div>
+            <iframe id="dlFrame" title="Print" aria-hidden="true" tabindex="-1" style="position:fixed;left:-9999px;top:0;width:1100px;height:700px;border:0;visibility:hidden"></iframe>
+        </div>
+
+        <!-- রসিদ (ফুল পেজ) -->
+        <div id="rcPage" class="pg">
+            <div class="pg-h"><button type="button" class="pg-b" onclick="rcBack()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back</button><h2 id="rcTtl">Receipt</h2><span id="rcSub"></span><span class="pg-sp"></span>
+                <button type="button" class="pg-b wa" onclick="rcWa()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8.500 8.500 0 0 1-12.600 7.400L3 21l2.100-5.400A8.500 8.500 0 1 1 21 11.500ZM8.500 11.500h.01M12.500 11.500h.01M16.500 11.500h.01"/></svg>WhatsApp</button><button type="button" class="pg-b main" onclick="rcPrint()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6Z"/></svg>Print / PDF</button></div>
+            <iframe id="rcFrame" title="Receipt"></iframe>
+        </div>
+
         <!-- HOMEPAGE -->
         <div id="homePage" style="display:none">
             <div class="hm-welcome">
@@ -3913,8 +3985,8 @@
                     <p id="welcomeSub">Agni Systems Limited — ISP Customer Management Portal</p>
                 </div>
                 <div class="hm-wel-right">
-                    <button class="hm-quick-btn primary" onclick="startNew()">✚ নতুন গ্রাহক</button>
-                    <button class="hm-quick-btn secondary" onclick="showList()">📋 তালিকা দেখুন</button>
+                    <button class="hm-quick-btn primary" onclick="startNew()">✚ Add New</button>
+                    <button class="hm-quick-btn secondary" onclick="showList()">📋 Data List</button>
                 </div>
             </div>
             <div class="hm-stats-grid" id="statsGrid"></div>
@@ -4026,7 +4098,7 @@
                         <h3>🕐 সাম্প্রতিক গ্রাহক</h3>
                         <button onclick="showRecent()"
                             style="font-size:11px;padding:5px 12px;border:1px solid rgba(255,255,255,.15);background:transparent;color:rgba(255,255,255,.5);border-radius:6px;cursor:pointer;font-family:'Hind Siliguri',sans-serif;transition:.15s"
-                            id="seeAllBtn">সব দেখুন →</button>
+                            id="seeAllBtn">View all →</button>
                     </div>
                     <div style="overflow-x:auto">
                         <table class="recent-tbl">
@@ -4046,11 +4118,11 @@
                 </div>
                 <div class="hx-side">
                     <div class="hm-isp-card">
-                        <div class="hx-h"><div class="hm-card-title">💸 সবচেয়ে বেশি বাকি</div><button type="button" onclick="showBakiList()">সব দেখুন →</button></div>
+                        <div class="hx-h"><div class="hm-card-title">💸 সবচেয়ে বেশি বাকি</div><button type="button" onclick="showBakiList()">View all →</button></div>
                         <div id="hxDue"></div>
                     </div>
                     <div class="hm-isp-card hx-grow">
-                        <div class="hx-h"><div class="hm-card-title">📝 সাম্প্রতিক এডিট</div><button type="button" onclick="showRecentEdits()">সব দেখুন →</button></div>
+                        <div class="hx-h"><div class="hm-card-title">📝 সাম্প্রতিক এডিট</div><button type="button" onclick="showRecentEdits()">View all →</button></div>
                         <div id="hxEdit"></div>
                     </div>
                 </div>
@@ -4517,7 +4589,7 @@
             <div class="right-bar" id="desktopRightBar">
                 <div class="mode-ind" id="modeInd" style="background:#f1f5f9;color:#64748b">🔒 লক</div>
                 <div class="rc">
-                    <div class="rc-head">📋 একশন</div>
+                    <div class="rc-head">📋 Actions</div>
                     <div class="rc-body">
                         <button class="rc-btn save" id="btnSave" style="display:none" onclick="doSave()">💾
                             Save</button>
@@ -4528,10 +4600,11 @@
                             Request</button>
                         <button class="rc-btn" id="btnLoadEdit"
                             style="display:none;background:linear-gradient(135deg,#2563eb,#1d4ed8)"
-                            onclick="loadEditCur()">এডিট শুরু</button>
+                            onclick="loadEditCur()">Start Edit</button>
                         <button class="rc-btn" id="btnBackFP" style="display:none;background:linear-gradient(135deg,#6366f1,#4f46e5)" onclick="backFromFullPage()">← Back</button>
                         <button class="rc-btn cancel" onclick="goDisabled()">✕ Cancel</button>
                         <button class="rc-btn print" onclick="window.print()">🖨 Print</button>
+                        <div id="ctBtns"><button type="button" style="background:#2563eb" title="Call" aria-label="Call" onclick="callCust(curId)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg></button><button type="button" style="background:#15803d" title="WhatsApp" aria-label="WhatsApp" onclick="waCust(curId)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8.500 8.500 0 0 1-12.600 7.400L3 21l2.100-5.400A8.500 8.500 0 1 1 21 11.500ZM8.500 11.500h.01M12.500 11.500h.01M16.500 11.500h.01"/></svg></button><button type="button" style="background:#475569" title="Receipt" aria-label="Receipt" onclick="openReceipt(curId)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2ZM9 8h6M9 12h6"/></svg></button></div>
                     </div>
                 </div>
             </div>
@@ -4548,6 +4621,9 @@
         <button class="mab-btn" style="background:#2563eb;display:none" id="mabEdit" onclick="enterEditMode()">✏️
             Edit</button>
         <button class="mab-btn" style="background:#ea580c;display:none" id="mabReq" onclick="sendReq()">📨</button>
+        <button class="mab-btn" style="background:#2563eb;display:none" id="mabCall" aria-label="Call" title="Call" onclick="callCust(curId)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg></button>
+        <button class="mab-btn" style="background:#15803d;display:none" id="mabWa" aria-label="WhatsApp" title="WhatsApp" onclick="waCust(curId)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8.500 8.500 0 0 1-12.600 7.400L3 21l2.100-5.400A8.500 8.500 0 1 1 21 11.500ZM8.500 11.500h.01M12.500 11.500h.01M16.500 11.500h.01"/></svg></button>
+        <button class="mab-btn" style="background:#475569;display:none" id="mabRc" aria-label="Receipt" title="Receipt" onclick="openReceipt(curId)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2ZM9 8h6M9 12h6"/></svg></button>
         <button class="mab-btn" style="background:#64748b" onclick="goDisabled()">✕</button>
         <button class="mab-btn" style="background:#dc2626" onclick="window.print()">🖨</button>
     </div>
@@ -4588,14 +4664,14 @@
                 <button type="button" class="srch-ico" id="lsGo" aria-label="সার্চ" title="সার্চ" onclick="filterL();var i=document.getElementById('lsIn');if(i)i.focus();"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></div>
             <div class="pop-body" id="lpBody"
                 style="max-height:50vh;overflow-y:auto;padding:0;-webkit-overflow-scrolling:touch;"></div>
-            <div class="pop-foot"><button class="pbtn grey" onclick="closeLP()">বন্ধ করুন</button></div>
+            <div class="pop-foot"><button class="pbtn grey" onclick="closeLP()">Close</button></div>
         </div>
     </div>
 
     <div class="pop-bg" id="admBg">
         <div class="pop wide">
             <div class="pop-hdr">
-                <h3>📧 ইউজার ও Gmail Access ম্যানেজমেন্ট</h3><button class="pop-x" onclick="closeAdm()">✕</button>
+                <h3>📧 Users & Gmail Access</h3><button class="pop-x" onclick="closeAdm()">✕</button>
             </div>
             <div class="pop-body" style="max-height:70vh;overflow-y:auto;-webkit-overflow-scrolling:touch;">
                 <div class="adm-sec" id="gmAddSec">
@@ -4603,7 +4679,7 @@
                     <textarea class="adm-in" id="gmEmails" rows="3" placeholder="এক বা একাধিক Gmail (কমা বা নতুন লাইন দিয়ে আলাদা করুন)"></textarea>
                     <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
                         <select class="adm-in" id="gmRole" style="width:auto;flex:1;min-width:130px;margin-bottom:0"></select>
-                        <button class="pbtn green" onclick="addGmails()">যোগ করুন</button>
+                        <button class="pbtn green" onclick="addGmails()">Add</button>
                         <button class="pbtn blue" onclick="document.getElementById('gmCsv').click()">📄 CSV Import</button>
                         <input type="file" id="gmCsv" accept=".csv,.txt" style="display:none" onchange="importGmailCsv(this)" />
                     </div>
@@ -4619,30 +4695,30 @@
                     <div id="gmList" style="overflow-x:auto"></div>
                 </div>
             </div>
-            <div class="pop-foot"><button class="pbtn grey" onclick="closeAdm()">বন্ধ করুন</button></div>
+            <div class="pop-foot"><button class="pbtn grey" onclick="closeAdm()">Close</button></div>
         </div>
     </div>
 
     <div class="pop-bg" id="pkBg" style="z-index:3000">
         <div class="pop" style="max-width:420px;width:96vw">
-            <div class="pop-hdr"><h3>📦 প্যাকেজ ও দাম</h3><button class="pop-x" onclick="pkClose()">✕</button></div>
+            <div class="pop-hdr"><h3>📦 Packages & Prices</h3><button class="pop-x" onclick="pkClose()">✕</button></div>
             <div class="pop-body" style="max-height:66vh;overflow-y:auto;-webkit-overflow-scrolling:touch">
                 <div style="font-size:12px;color:#64748b;margin-bottom:10px">ফর্মে প্যাকেজ বাছলে এই দাম "রিচার্জ" ঘরে নিজে বসবে। দাম ফাঁকা রাখলে কিছু বসবে না।</div>
                 <div id="pkRows"></div>
-                <button class="pbtn blue" style="padding:6px 12px;font-size:12px;margin-top:8px" onclick="pkAdd()">＋ নতুন প্যাকেজ</button>
+                <button class="pbtn blue" style="padding:6px 12px;font-size:12px;margin-top:8px" onclick="pkAdd()">＋ Add Package</button>
             </div>
-            <div class="pop-foot"><button class="pbtn grey" onclick="pkClose()">বাতিল</button><button class="pbtn green" id="pkSaveBtn" onclick="pkSave()">💾 সেভ</button></div>
+            <div class="pop-foot"><button class="pbtn grey" onclick="pkClose()">Cancel</button><button class="pbtn green" id="pkSaveBtn" onclick="pkSave()">💾 Save</button></div>
         </div>
     </div>
     <div class="pop-bg" id="siteBg" style="z-index:3000">
         <div class="pop" style="max-width:640px;width:96vw">
-            <div class="pop-hdr"><h3>🛠 সাইট সেটিংস</h3><button class="pop-x" onclick="closeSite()">✕</button></div>
+            <div class="pop-hdr"><h3>🛠 Site Settings</h3><button class="pop-x" onclick="closeSite()">✕</button></div>
             <div class="pop-body" style="max-height:72vh;overflow-y:auto;-webkit-overflow-scrolling:touch">
                 <div class="st-tabs"><button id="stT1" class="on" onclick="siteTab(1)">🏷 সাইট ও লোগো</button><button id="stT2" onclick="siteTab(2)">🏘 ওয়ার্ড ও এলাকা</button></div>
                 <div id="stP1">
                     <div class="st-logo"><div class="st-lbox"><img id="stLogoPrev" alt=""></div>
                         <div><b>লোগো</b><small>PNG/JPG, ছবি নিজে ছোট করা হবে</small>
-                            <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><button class="pbtn blue" style="padding:6px 12px;font-size:12px" onclick="document.getElementById('stLogoFile').click()">📷 লোগো বদলান</button><button class="pbtn grey" style="padding:6px 12px;font-size:12px" onclick="siteLogoReset()">↺ আসল লোগো</button></div>
+                            <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><button class="pbtn blue" style="padding:6px 12px;font-size:12px" onclick="document.getElementById('stLogoFile').click()">📷 Change Logo</button><button class="pbtn grey" style="padding:6px 12px;font-size:12px" onclick="siteLogoReset()">↺ Default Logo</button></div>
                             <input type="file" id="stLogoFile" accept="image/*" style="display:none" onchange="siteLogoPick(this)"></div></div>
                     <label class="st-l">সাইটের নাম (লগইন ও ফর্মের উপরে)</label><input class="adm-in" id="stName">
                     <label class="st-l">সাইডবারের নাম</label><input class="adm-in" id="stBrand">
@@ -4651,12 +4727,12 @@
                     <label class="st-l">লগইন পেজের ফুটার লেখা</label><input class="adm-in" id="stFoot">
                     <label class="st-l">কোম্পানির নাম (অঙ্গীকারনামার লেখায়)</label><input class="adm-in" id="stCo">
                     <label class="st-l">থানা (নতুন ফর্মে ডিফল্ট)</label><input class="adm-in" id="stThana">
-                    <div style="margin-top:14px"><button class="pbtn green" onclick="siteSave()">✓ সেভ করুন</button></div>
+                    <div style="margin-top:14px"><button class="pbtn green" onclick="siteSave()">✓ Save</button></div>
                 </div>
                 <div id="stP2" style="display:none">
                     <div class="st-note">এখানে নাম বদলালে বা এলাকা অন্য ওয়ার্ডে নিলে সব গ্রাহকের ডাটায় (Customers, Pending, Trash) নিজে নিজে বদলে যায়। "🗑" শুধু তালিকা থেকে সরায়, গ্রাহকের ডাটা মোছে না।</div>
                     <div id="stWards"></div>
-                    <div class="st-add"><input class="adm-in" id="stNewWard" placeholder="নতুন ওয়ার্ড নং (যেমন 10)"><button class="pbtn green" onclick="stAddWard()">＋ ওয়ার্ড</button></div>
+                    <div class="st-add"><input class="adm-in" id="stNewWard" placeholder="নতুন ওয়ার্ড নং (যেমন 10)"><button class="pbtn green" onclick="stAddWard()">＋ Ward</button></div>
                 </div>
             </div>
         </div>
@@ -4681,7 +4757,7 @@
                 <div class="perm-row"><div><b>🖥 সেশন ও লগইন ইতিহাস</b><small>Active Sessions ও ডিভাইস দেখা</small></div><label class="tgl"><input type="checkbox" id="pmSess"><span></span></label></div>
                 <div class="perm-row"><div><b>🖨 রিপোর্ট প্রিন্ট</b><small>ON = রিপোর্ট দেখা ও প্রিন্ট করতে পারবে, OFF = বন্ধ</small></div><label class="tgl"><input type="checkbox" id="pmRpt"><span></span></label></div>
             </div>
-            <div class="pop-foot"><button class="pbtn grey" onclick="closePerm()">বাতিল</button><button class="pbtn green" onclick="savePerm()">✓ সেভ করুন</button></div>
+            <div class="pop-foot"><button class="pbtn grey" onclick="closePerm()">Cancel</button><button class="pbtn green" onclick="savePerm()">✓ Save</button></div>
         </div>
     </div>
 
@@ -4697,18 +4773,18 @@
                 <div style="font-size:12px;font-weight:700;color:#e2e8f0;margin:14px 0 4px">🕘 অ্যাক্সেস ইতিহাস</div>
                 <div id="grHist" style="font-size:12px"></div>
             </div>
-            <div class="pop-foot"><button class="pbtn grey" onclick="closeGrant()">বাতিল</button><button class="pbtn green" onclick="saveGrant()">✓ সেভ করুন</button></div>
+            <div class="pop-foot"><button class="pbtn grey" onclick="closeGrant()">Cancel</button><button class="pbtn green" onclick="saveGrant()">✓ Save</button></div>
         </div>
     </div>
 
     <div class="pop-bg" id="rpBg" style="z-index:3000">
         <div class="pop wide">
             <div class="pop-hdr">
-                <h3>🖨 রিপোর্ট প্রিন্ট</h3><button class="pop-x" onclick="closeReport()">✕</button>
+                <h3>🖨 Print Report</h3><button class="pop-x" onclick="closeReport()">✕</button>
             </div>
             <div class="pop-body" style="max-height:72vh;overflow-y:auto;-webkit-overflow-scrolling:touch">
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-                    <label class="rp-chip"><input type="radio" name="rpT" value="summary" checked onchange="rpRefresh()"> 📊 সারসংক্ষেপ</label><label class="rp-chip"><input type="radio" name="rpT" value="list" onchange="rpRefresh()"> 📋 গ্রাহক তালিকা</label><label class="rp-chip"><input type="radio" name="rpT" value="due" onchange="rpRefresh()"> 💸 বাকি তালিকা</label>
+                    <label class="rp-chip"><input type="radio" name="rpT" value="summary" checked onchange="rpRefresh()"> 📊 Summary</label><label class="rp-chip"><input type="radio" name="rpT" value="list" onchange="rpRefresh()"> 📋 Customer List</label><label class="rp-chip"><input type="radio" name="rpT" value="due" onchange="rpRefresh()"> 💸 Due List</label>
                 </div>
                 <div id="rpFilters" style="display:none;gap:8px;flex-wrap:wrap;margin-bottom:10px">
                     <select class="adm-in" id="rpPkg" onchange="rpRefresh()" style="width:auto;flex:1;min-width:130px;margin:0"></select>
@@ -4720,14 +4796,14 @@
                 <iframe id="rpFrame" title="রিপোর্ট প্রিভিউ" style="width:100%;height:52vh;border:1px solid rgba(148,163,184,.3);border-radius:8px;background:#fff"></iframe>
                 <div style="font-size:11px;color:#94a3b8;margin-top:6px">PDF চাইলে প্রিন্ট ডায়ালগে "Save as PDF" বেছে নিন। পাসওয়ার্ড ও NID রিপোর্টে আসে না।</div>
             </div>
-            <div class="pop-foot"><button class="pbtn grey" onclick="closeReport()">বন্ধ করুন</button><button class="pbtn green" onclick="printReport()">🖨 প্রিন্ট করুন</button></div>
+            <div class="pop-foot"><button class="pbtn grey" onclick="closeReport()">Close</button><button class="pbtn green" onclick="printReport()">🖨 Print</button></div>
         </div>
     </div>
 
     <div class="pop-bg" id="mgBg" style="z-index:3000">
         <div class="pop wide">
             <div class="pop-hdr">
-                <h3>🔀 ডাটা মার্জ</h3><button class="pop-x" onclick="closeMerge()">✕</button>
+                <h3>🔀 Merge Data</h3><button class="pop-x" onclick="closeMerge()">✕</button>
             </div>
             <div class="pop-body" id="mgBody" style="max-height:62vh;overflow-y:auto;padding:0;-webkit-overflow-scrolling:touch"></div>
             <div class="pop-foot" id="mgFoot"></div>
@@ -4741,7 +4817,7 @@
                 <h3 id="sessTtl">Sessions</h3><button class="pop-x" onclick="closeSess()">✕</button>
             </div>
             <div class="pop-body" id="sessBody" style="max-height:60vh;overflow-y:auto;padding:0;-webkit-overflow-scrolling:touch;"></div>
-            <div class="pop-foot"><button class="pbtn grey" onclick="closeSess()">বন্ধ করুন</button></div>
+            <div class="pop-foot"><button class="pbtn grey" onclick="closeSess()">Close</button></div>
         </div>
     </div>
 
@@ -4788,6 +4864,11 @@
         }
 
         // ─── MOBILE ACTION BAR SYNC ───
+        // ফর্মে সেভ করা গ্রাহক খোলা থাকলে কল / WhatsApp / রসিদ বাটন দেখায়
+        function ctSync() {
+            var c = curId && pageMode !== "new" && pageMode !== "disabled" ? recById(curId) : null;
+            document.getElementById("ctBtns").classList.toggle("on", !!c); ["mabCall", "mabWa", "mabRc"].forEach(function (i) { document.getElementById(i).style.display = c ? "block" : "none"; });
+        }
         function syncMobileBar() {
             var mab = document.getElementById("mobileActionBar");
             if (!mab) return;
@@ -4803,13 +4884,13 @@
             if (mabReq) mabReq.style.display = (bReq && bReq.style.display !== "none") || (bLoadEd && bLoadEd.style.display !== "none") ? "block" : "none";
             if (mabReq) {
                 var canStart = bLoadEd && bLoadEd.style.display !== "none";
-                mabReq.textContent = canStart ? "✏️ এডিট শুরু" : "📨";
+                mabReq.textContent = canStart ? "✏️ Start Edit" : "📨";
                 mabReq.onclick = canStart ? loadEditCur : sendReq;
             }
             var bBack = document.getElementById("btnBackFP");
             var mabBack = document.getElementById("mabBackFP");
-            if (bBack) bBack.style.display = _fullPageBack ? "flex" : "none";
-            if (mabBack) mabBack.style.display = _fullPageBack ? "block" : "none";
+            if (bBack) bBack.style.display = _fullPageBack || _dlBack ? "flex" : "none";
+            if (mabBack) mabBack.style.display = _fullPageBack || _dlBack ? "block" : "none"; ctSync();
         }
 
         // ─── THEMES ───
@@ -5614,17 +5695,15 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             syncMobileBar();
             fSnap();
         }
-        function startNew() { if (isViewer()) { showPop("💎 Management শুধু দেখতে পারেন, পরিবর্তন করতে পারেন না।", "warning"); showHome(); return; } localStorage.setItem("agni_page", "new"); hideHome(); fClear(); cur = -1; curId = null; document.getElementById("hdrNum").textContent = "#" + String(DB.length + 1).padStart(4, "0"); setMode("new"); document.getElementById("fId").focus(); }
+        function startNew() { if (isViewer()) { showPop("💎 Management শুধু দেখতে পারেন, পরিবর্তন করতে পারেন না।", "warning"); showHome(); return; } localStorage.setItem("agni_page", "new"); _dlBack = false; hideHome(); fClear(); cur = -1; curId = null; document.getElementById("hdrNum").textContent = "#" + String(DB.length + 1).padStart(4, "0"); setMode("new"); document.getElementById("fId").focus(); }
         function goDisabled() { if (_dirtyN > 0 && !confirm("⚠️ সেভ না করা " + _dirtyN + " টি পরিবর্তন আছে। বাদ দিয়ে বের হবেন?")) return; _dirtyN = 0; fClear(); cur = -1; curId = null; document.getElementById("hdrNum").textContent = "#" + String(DB.length + 1).padStart(4, "0"); setMode("disabled"); showHome(); }
         function backFromFullPage() {
-            if (!_fullPageBack) return;
+            if (!_fullPageBack) { if (_dlBack) { if (history.state && history.state.p === "rec") history.back(); else showList(true); } return; }
             var fb = _fullPageBack; _fullPageBack = null;
             var savedBack = _vpBackState;
             fClear(); cur = -1; curId = null;
             setMode("disabled");
-            document.getElementById("homePage").style.display = "block";
-            document.querySelector(".layout").style.display = "none";
-            document.getElementById("mobileActionBar").style.display = "none";
+            pgShow("home");
             localStorage.setItem("agni_page", "home");
             if (DB.length) renderHome();
             openVP(fb.id, fb.mode);
@@ -5663,36 +5742,18 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
 
         // ─── LIST ───
         var _la = [], _lm = "list";
-        function showList() {
-            cloudSync(function () {
-                _lm = "list"; _la = DB.slice();
-                document.getElementById("lpTtl").textContent = "📋 গ্রাহক তালিকা — মোট: " + DB.length + " জন";
-                document.getElementById("lpBody").innerHTML = buildList(DB, "list");
-                document.getElementById("lsIn").value = "";
-                // Coder: Delete All button
-                var foot = document.querySelector("#lpBg .pop-foot");
-                if (foot) {
-                    var extra = "";
-                    if (currentUser && currentUser.role === "coder") {
-                        extra = '<button class="pbtn red" onclick="deleteAllData()">🗑️ Delete All</button>';
-                    }
-                    foot.innerHTML = extra + '<button class="pbtn grey" onclick="closeLP()">বন্ধ করুন</button>';
-                }
-                document.getElementById("lpBg").classList.add("on");
-            });
-        }
         // ─── সাম্প্রতিক যোগ হওয়া গ্রাহক (নতুন আগে) ───
         function recentTs(c) { var l = c.auditLog; return (l && l.length && l[0].ts) ? Number(l[0].ts) : 0; }
         function showRecent() {
             cloudSync(function () {
                 var arr = DB.slice().sort(function (a, b) { return (recentTs(b) - recentTs(a)) || ((Number(b.id) || 0) - (Number(a.id) || 0)); }).slice(0, 50);
                 _lm = "recent"; _la = arr;
-                document.getElementById("lpTtl").textContent = "🆕 সাম্প্রতিক যোগ — সর্বশেষ " + arr.length + " জন";
+                document.getElementById("lpTtl").textContent = "🆕 Recently Added (" + arr.length + ")";
                 document.getElementById("lpBody").innerHTML = buildList(arr, "recent");
                 document.getElementById("lsIn").value = "";
                 document.querySelector(".ls-wrap").style.display = "block";
                 var foot = document.querySelector("#lpBg .pop-foot");
-                if (foot) foot.innerHTML = '<button class="pbtn grey" onclick="closeLP()">বন্ধ করুন</button>';
+                if (foot) foot.innerHTML = '<button class="pbtn grey" onclick="closeLP()">Close</button>';
                 document.getElementById("lpBg").classList.add("on");
             });
         }
@@ -5734,12 +5795,12 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
                 var arr = allEdits(), total = arr.length;
                 arr = arr.slice(0, RE_MAX);
                 _lm = "edits"; _la = arr;
-                document.getElementById("lpTtl").textContent = "📝 সাম্প্রতিক এডিট — " + (total > RE_MAX ? "সর্বশেষ " + RE_MAX + " টি (মোট " + total + ")" : total + " টি");
+                document.getElementById("lpTtl").textContent = "📝 Recently Edited (" + (total > RE_MAX ? "latest " + RE_MAX + " of " + total : total) + ")";
                 document.getElementById("lpBody").innerHTML = buildList(arr, "edits");
                 document.getElementById("lsIn").value = "";
                 document.querySelector(".ls-wrap").style.display = "block";
                 var foot = document.querySelector("#lpBg .pop-foot");
-                if (foot) foot.innerHTML = '<button class="pbtn grey" onclick="closeLP()">বন্ধ করুন</button>';
+                if (foot) foot.innerHTML = '<button class="pbtn grey" onclick="closeLP()">Close</button>';
                 document.getElementById("lpBg").classList.add("on");
             });
         }
@@ -5780,7 +5841,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
                 document.getElementById("lsIn").value = "";
                 document.querySelector(".ls-wrap").style.display = "block";
                 var foot = document.querySelector("#lpBg .pop-foot");
-                if (foot) foot.innerHTML = '<button class="pbtn grey" onclick="closeLP()">বন্ধ করুন</button>';
+                if (foot) foot.innerHTML = '<button class="pbtn grey" onclick="closeLP()">Close</button>';
                 document.getElementById("lpBg").classList.add("on");
             });
         }
@@ -5801,10 +5862,10 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             chk.then(function () {
                 if (!canReport(currentUser)) { var sRp = document.getElementById("sReport"); if (sRp) sRp.style.display = "none"; showPop("🔒 রিপোর্ট প্রিন্ট আপনার জন্য বন্ধ আছে। Coder-এর সাথে যোগাযোগ করুন।", "warning"); return; }
             cloudSync(function () {
-                rpFillSel("rpPkg", "📦 সব প্যাকেজ", rpCount(DB, function (c) { return c.package_type || "অজানা"; }));
-                rpFillSel("rpWard", "🏘️ সব ওয়ার্ড", rpCount(DB, rpWard), function (k) { return k === "অজানা" ? k : "ওয়ার্ড " + k; });
-                rpFillSel("rpArea", "📍 সব এলাকা", rpCount(DB, function (c) { return c.area || "অজানা"; }));
-                rpFillSel("rpTyp", "🏠 সব ধরন", rpCount(DB, function (c) { return c.customer_type || "অজানা"; }));
+                rpFillSel("rpPkg", "📦 All Packages", rpCount(DB, function (c) { return c.package_type || "অজানা"; }));
+                rpFillSel("rpWard", "🏘️ All Wards", rpCount(DB, rpWard), function (k) { return k === "অজানা" ? k : "Ward " + k; });
+                rpFillSel("rpArea", "📍 All Areas", rpCount(DB, function (c) { return c.area || "অজানা"; }));
+                rpFillSel("rpTyp", "🏠 All Types", rpCount(DB, function (c) { return c.customer_type || "অজানা"; }));
                 document.getElementById("rpBg").classList.add("on");
                 rpRefresh();
             });
@@ -6007,7 +6068,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             lsVal: document.getElementById("lsIn").value
         };
     } else { _vpBackState = null; }
-    var rec = null; if (mode === "pending") { for (var i = 0; i < PENDING.length; i++) { if (String(PENDING[i].pendingId) === String(id) || String(PENDING[i].id) === String(id)) { rec = PENDING[i]; break; } } } else { for (var i = 0; i < DB.length; i++) { if (String(DB[i].id) === String(id)) { rec = DB[i]; break; } } } if (!rec) { showPop("পাওয়া যায়নি", "error"); return; } curId = id; var isA = isPrivileged(); var rows = [["গ্রাহক ID", rec.id], ["নাম", rec.name], ["লগিন ID", rec.login], ["পাসওয়ার্ড", rec.pass], ["মোবাইল", rec.mobile], ["ধরন", rec.customer_type], ["প্যাকেজ", rec.package_type], ["রিচার্জ", rec.recharge], ["NID", rec.nid], ["জন্ম তারিখ", rec.dob], ["বাসা", rec.house], ["এলাকা", rec.area], ["ওয়ার্ড নং", rec.ward], ["থানা", rec.thana], ["সংযোগ তারিখ", rec.conn], ["মন্তব্য", rec.remark], ["Splitter", rec.splitter_type], ["রাউটার মডেল", rec.eRm], ["রাউটার Serial", rec.eRs], ["রাউটার মূল্য", rec.eRp], ["ONU মডেল", rec.eOm], ["ONU Serial", rec.eOs], ["ONU মূল্য", rec.eOp], ["মোট মূল্য", rec.totalPrice]]; var al = function (a) { return a === "created" ? "✅ তৈরি" : a === "updated" ? "✏️ আপডেট" : a === "approved" ? "✔️ অনুমোদন" : "পরিবর্তন"; }; var log = rec.auditLog || []; var auditH = ""; if (log.length) { auditH = '<div class="asec">🗒 ইতিহাস</div><table class="vtbl">'; var rev = log.slice().reverse(); for (var i = 0; i < rev.length; i++) { var e = rev[i], chTxt = ""; if (e.changes && e.changes.length) { chTxt = '<details style="margin-top:4px"><summary style="font-size:10px;color:#2563eb;cursor:pointer">' + e.changes.length + ' টি পরিবর্তন দেখুন</summary>'; chTxt += '<table style="font-size:10px;margin-top:3px;border-collapse:collapse;width:100%"><tr style="background:#f0f9ff"><th style="padding:2px 5px;text-align:left">ফিল্ড</th><th style="padding:2px 5px;text-align:left;color:#dc2626">আগে</th><th style="padding:2px 5px;text-align:left;color:#16a34a">পরে</th></tr>'; for (var ci = 0; ci < e.changes.length; ci++) { var cc = e.changes[ci]; chTxt += '<tr style="border-top:1px solid #e0f2fe"><td style="padding:2px 5px;font-weight:600">' + cc.field + '</td><td style="padding:2px 5px;color:#dc2626;text-decoration:line-through">' + (cc.old || '—') + '</td><td style="padding:2px 5px;color:#16a34a;font-weight:600">' + (cc.new || '—') + '</td></tr>'; } chTxt += '</table></details>'; } auditH += '<tr><td class="vl" style="background:#eff6ff;color:#1e40af;white-space:nowrap">🕐 ' + e.time + '</td><td><b>' + auditWho(e).display + '</b> (' + auditWho(e).by + ') — ' + al(e.action) + viaTag(e) + chTxt + '</td></tr>'; } auditH += '</table>'; } var tbody = '<table class="vtbl">'; for (var ri = 0; ri < rows.length; ri++)tbody += '<tr' + (rows[ri][0] === "লগিন ID" ? ' class="vlg"' : (rows[ri][0] === "গ্রাহক ID" ? ' class="vid"' : '')) + '><td class="vl">' + (rows[ri][0] === "লগিন ID" ? "🔑 " : (rows[ri][0] === "গ্রাহক ID" ? "🆔 " : "")) + rows[ri][0] + '</td><td>' + (rows[ri][1] || "—") + '</td></tr>'; tbody += '</table>'; document.getElementById("vpBody").innerHTML = tbody + auditH; var foot = document.getElementById("vpFoot"); foot.innerHTML = ""; if (mode === "pending" && canApprove()) { foot.innerHTML += '<button class="pbtn green" onclick="approveP(\'' + (rec.pendingId || id) + '\')">✔ Approve</button><button class="pbtn red" onclick="rejectP(\'' + (rec.pendingId || id) + '\')">✕ Reject</button>'; } else if (mode === "list" && isA) { foot.innerHTML += '<button class="pbtn green" onclick="viewFromVP(\'' + id + '\')">👁 View</button><button class="pbtn blue" onclick="editFromVP(\'' + id + '\')">✏ Edit</button><button class="pbtn red" onclick="delFromVP(\'' + id + '\')">🗑️ Delete</button>'; } else if (mode === "list" && !isA && canEditDirect()) { foot.innerHTML += '<button class="pbtn green" onclick="loadEditAndClose(\'' + id + '\')">✏ Edit</button>'; } else if (mode === "list" && !isA) { var pendReq = null, aprReq = null; for (var ei = 0; ei < EREQS.length; ei++) { if (String(EREQS[ei].recordId) === String(id) && EREQS[ei].requestedBy === currentUser.username) { if (EREQS[ei].status === "approved") aprReq = EREQS[ei]; else pendReq = EREQS[ei]; } } if (aprReq) foot.innerHTML += '<button class="pbtn green" onclick="loadEditAndClose(\'' + id + '\')">✏ Edit Mode</button>'; else if (pendReq) foot.innerHTML += '<button class="pbtn grey" style="opacity:.6;cursor:not-allowed">⏳ অনুমোদনের অপেক্ষায়</button>'; else foot.innerHTML += '<button class="pbtn orange" onclick="sendReqFor(\'' + id + '\')">📨 Edit Request</button>'; } foot.innerHTML += '<button class="pbtn grey" onclick="closeVP()">বন্ধ করুন</button>';
+    var rec = null; if (mode === "pending") { for (var i = 0; i < PENDING.length; i++) { if (String(PENDING[i].pendingId) === String(id) || String(PENDING[i].id) === String(id)) { rec = PENDING[i]; break; } } } else { for (var i = 0; i < DB.length; i++) { if (String(DB[i].id) === String(id)) { rec = DB[i]; break; } } } if (!rec) { showPop("পাওয়া যায়নি", "error"); return; } curId = id; var isA = isPrivileged(); var rows = [["গ্রাহক ID", rec.id], ["নাম", rec.name], ["লগিন ID", rec.login], ["পাসওয়ার্ড", rec.pass], ["মোবাইল", rec.mobile], ["ধরন", rec.customer_type], ["প্যাকেজ", rec.package_type], ["রিচার্জ", rec.recharge], ["NID", rec.nid], ["জন্ম তারিখ", rec.dob], ["বাসা", rec.house], ["এলাকা", rec.area], ["ওয়ার্ড নং", rec.ward], ["থানা", rec.thana], ["সংযোগ তারিখ", rec.conn], ["মন্তব্য", rec.remark], ["Splitter", rec.splitter_type], ["রাউটার মডেল", rec.eRm], ["রাউটার Serial", rec.eRs], ["রাউটার মূল্য", rec.eRp], ["ONU মডেল", rec.eOm], ["ONU Serial", rec.eOs], ["ONU মূল্য", rec.eOp], ["মোট মূল্য", rec.totalPrice]]; var al = function (a) { return a === "created" ? "✅ তৈরি" : a === "updated" ? "✏️ আপডেট" : a === "approved" ? "✔️ অনুমোদন" : "পরিবর্তন"; }; var log = rec.auditLog || []; var auditH = ""; if (log.length) { auditH = '<div class="asec">🗒 ইতিহাস</div><table class="vtbl">'; var rev = log.slice().reverse(); for (var i = 0; i < rev.length; i++) { var e = rev[i], chTxt = ""; if (e.changes && e.changes.length) { chTxt = '<details style="margin-top:4px"><summary style="font-size:10px;color:#2563eb;cursor:pointer">' + e.changes.length + ' টি পরিবর্তন দেখুন</summary>'; chTxt += '<table style="font-size:10px;margin-top:3px;border-collapse:collapse;width:100%"><tr style="background:#f0f9ff"><th style="padding:2px 5px;text-align:left">ফিল্ড</th><th style="padding:2px 5px;text-align:left;color:#dc2626">আগে</th><th style="padding:2px 5px;text-align:left;color:#16a34a">পরে</th></tr>'; for (var ci = 0; ci < e.changes.length; ci++) { var cc = e.changes[ci]; chTxt += '<tr style="border-top:1px solid #e0f2fe"><td style="padding:2px 5px;font-weight:600">' + cc.field + '</td><td style="padding:2px 5px;color:#dc2626;text-decoration:line-through">' + (cc.old || '—') + '</td><td style="padding:2px 5px;color:#16a34a;font-weight:600">' + (cc.new || '—') + '</td></tr>'; } chTxt += '</table></details>'; } auditH += '<tr><td class="vl" style="background:#eff6ff;color:#1e40af;white-space:nowrap">🕐 ' + e.time + '</td><td><b>' + auditWho(e).display + '</b> (' + auditWho(e).by + ') — ' + al(e.action) + viaTag(e) + chTxt + '</td></tr>'; } auditH += '</table>'; } var tbody = '<table class="vtbl">'; for (var ri = 0; ri < rows.length; ri++)tbody += '<tr' + (rows[ri][0] === "লগিন ID" ? ' class="vlg"' : (rows[ri][0] === "গ্রাহক ID" ? ' class="vid"' : '')) + '><td class="vl">' + (rows[ri][0] === "লগিন ID" ? "🔑 " : (rows[ri][0] === "গ্রাহক ID" ? "🆔 " : "")) + rows[ri][0] + '</td><td>' + (rows[ri][1] || "—") + '</td></tr>'; tbody += '</table>'; document.getElementById("vpBody").innerHTML = tbody + auditH; var foot = document.getElementById("vpFoot"); foot.innerHTML = ""; if (mode === "pending" && canApprove()) { foot.innerHTML += '<button class="pbtn green" onclick="approveP(\'' + (rec.pendingId || id) + '\')">✔ Approve</button><button class="pbtn red" onclick="rejectP(\'' + (rec.pendingId || id) + '\')">✕ Reject</button>'; } else if (mode === "list" && isA) { foot.innerHTML += '<button class="pbtn green" onclick="viewFromVP(\'' + id + '\')">👁 View</button><button class="pbtn blue" onclick="editFromVP(\'' + id + '\')">✏ Edit</button><button class="pbtn red" onclick="delFromVP(\'' + id + '\')">🗑️ Delete</button>'; } else if (mode === "list" && !isA && canEditDirect()) { foot.innerHTML += '<button class="pbtn green" onclick="loadEditAndClose(\'' + id + '\')">✏ Edit</button>'; } else if (mode === "list" && !isA) { var pendReq = null, aprReq = null; for (var ei = 0; ei < EREQS.length; ei++) { if (String(EREQS[ei].recordId) === String(id) && EREQS[ei].requestedBy === currentUser.username) { if (EREQS[ei].status === "approved") aprReq = EREQS[ei]; else pendReq = EREQS[ei]; } } if (aprReq) foot.innerHTML += '<button class="pbtn green" onclick="loadEditAndClose(\'' + id + '\')">✏ Edit Mode</button>'; else if (pendReq) foot.innerHTML += '<button class="pbtn grey" style="opacity:.6;cursor:not-allowed">⏳ অনুমোদনের অপেক্ষায়</button>'; else foot.innerHTML += '<button class="pbtn orange" onclick="sendReqFor(\'' + id + '\')">📨 Edit Request</button>'; } if (mode === "list") foot.innerHTML = '<button class="pbtn blue" onclick="callCust(\'' + id + '\')">📞 Call</button><button class="pbtn green" onclick="waCust(\'' + id + '\')">💬 WhatsApp</button><button class="pbtn grey" onclick="openReceipt(\'' + id + '\')">🧾 Receipt</button>' + foot.innerHTML; foot.innerHTML += '<button class="pbtn grey" onclick="closeVP()">Close</button>';
     document.getElementById("lpBg").classList.remove("on");
     document.getElementById("vpBackBtn").style.display = _vpBackState ? "flex" : "none";
     document.getElementById("vpBg").classList.add("on");
@@ -6036,7 +6097,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
         function goEditFromApproved(recordId, reqId) { if (!canEditDirect() && !hasApprovedReq(recordId)) return; for (var i = 0; i < DB.length; i++) { if (String(DB[i].id) === String(recordId)) { cur = i; curId = recordId; fSet(DB[i]); hideHome(); setMode("edit"); document.getElementById("navId").value = i + 1; closeLP(); showPop("✏️ Edit মোড সক্রিয়!", "info"); return; } } showPop("রেকর্ড পাওয়া যায়নি।", "error"); }
 
         // ─── PENDING ───
-        function showPending() { if (!currentUser || !canApprove()) return; cloudSync(function () { _lm = "pending"; _la = PENDING.slice(); document.getElementById("lpTtl").textContent = "⏳ Pending — " + PENDING.length + " টি"; document.getElementById("lpBody").innerHTML = buildList(PENDING, "pending"); document.getElementById("lsIn").value = ""; document.getElementById("lpBg").classList.add("on"); }); }
+        function showPending() { if (!currentUser || !canApprove()) return; cloudSync(function () { _lm = "pending"; _la = PENDING.slice(); document.getElementById("lpTtl").textContent = "⏳ Pending (" + PENDING.length + ")"; document.getElementById("lpBody").innerHTML = buildList(PENDING, "pending"); document.getElementById("lsIn").value = ""; document.getElementById("lpBg").classList.add("on"); }); }
         function approveP(pid) { if (!canApprove()) { showPop("🔒 অনুমোদনের অনুমতি নেই।", "warning"); return; } var rec = null; for (var i = 0; i < PENDING.length; i++) { if (String(PENDING[i].pendingId) === String(pid)) { rec = PENDING[i]; break; } } if (!rec) { showPop("পাওয়া যায়নি", "error"); return; } if (!isPrivileged() && rec._by === currentUser.username) { showPop("🔒 নিজের তৈরি করা এন্ট্রি নিজে অনুমোদন করা যাবে না।", "warning"); return; } var _dupA = findDupLogin(rec.login, null, rec.pendingId); if (_dupA) { if (isPrivileged() && _dupA.where === "গ্রাহক তালিকায়") { mgPendOpen(rec, _dupA.rec, "pending", pid); return; } showPop(dupLoginMsg(_dupA) + "\nএটি অনুমোদন করা যাবে না, বাতিল করুন বা লগইন আইডি বদলান।", "error", "লগইন আইডি ব্যবহৃত"); return; } var prevLog = rec.auditLog || []; rec.auditLog = prevLog.concat([mkAudit("approved")]); if (!rec.id) rec.id = nextId(); fbSet("customers", rec.id, rec, function (ok) { if (!ok) return; fbDel("pending", pid, function () { }); for (var i = 0; i < PENDING.length; i++) { if (String(PENDING[i].pendingId) === String(pid)) { PENDING.splice(i, 1); break; } } var found = false; for (var i = 0; i < DB.length; i++) { if (String(DB[i].id) === String(rec.id)) { DB[i] = rec; found = true; break; } } if (!found) { DB.push(rec); DB.sort(function (a, b) { return (Number(a.id) || 0) - (Number(b.id) || 0); }); } updateBadges(); showPop("✔️ Approved!", "success"); closeVP(); showPending(); }); }
         function rejectP(pid) { if (!canApprove()) { showPop("🔒 অনুমতি নেই।", "warning"); return; } if (!confirm("এই Pending বাতিল করবেন?")) return; fbDel("pending", pid, function () { }); for (var i = 0; i < PENDING.length; i++) { if (String(PENDING[i].pendingId) === String(pid)) { PENDING.splice(i, 1); break; } } updateBadges(); showPop("✕ বাতিল।", "warning"); closeVP(); showPending(); }
 
@@ -6049,7 +6110,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
         function delFromList(id) { for (var i = 0; i < DB.length; i++) { if (DB[i].id === id) { if (!confirm("ID: " + id + " — ট্র্যাশে পাঠাবেন?")) return; var rec = DB[i]; DB.splice(i, 1); TRASH.push(rec); fbDel("customers", id, function () { }); fbSet("trash", id, rec, function () { }); updateBadges(); closeLP(); showList(); return; } } }
         function showTrash() {
             if (!currentUser || !isPrivileged()) return; cloudSync(function () {
-                document.getElementById("lpTtl").textContent = "🗑️ Trash — " + TRASH.length + " টি";
+                document.getElementById("lpTtl").textContent = "🗑️ Trash (" + TRASH.length + ")";
                 if (!TRASH.length) {
                     document.getElementById("lpBody").innerHTML = '<div class="empty"><div class="ei">🗑️</div><p>Trash খালি।</p></div>';
                     document.getElementById("lsIn").value = "";
@@ -6060,7 +6121,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
                             ex2 = '<button class="pbtn" style="background:#16a34a" onclick="restoreAllTrash()">♻ Restore All</button>'
                                 + '<button class="pbtn red" onclick="emptyTrash()">💀 Empty Trash</button>';
                         }
-                        foot2.innerHTML = ex2 + '<button class="pbtn grey" onclick="closeLP()">বন্ধ করুন</button>';
+                        foot2.innerHTML = ex2 + '<button class="pbtn grey" onclick="closeLP()">Close</button>';
                     }
                     document.querySelector(".ls-wrap").style.display = "none";
                     document.getElementById("lpBg").classList.add("on");
@@ -6108,7 +6169,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
                         extra = '<button class="pbtn" style="background:#16a34a" onclick="restoreSelected()">♻ Selected Restore</button>'
                             + '<button class="pbtn red" onclick="deleteSelectedTrash()">🗑️ Selected Delete</button>';
                     }
-                    foot.innerHTML = extra + '<button class="pbtn grey" onclick="closeLP()">বন্ধ করুন</button>';
+                    foot.innerHTML = extra + '<button class="pbtn grey" onclick="closeLP()">Close</button>';
                 }
 
 
@@ -6456,7 +6517,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
         function closePop() { document.getElementById("popBg").classList.remove("on"); }
 
         // ─── SEARCH ───
-        function doTopSearch(q) { q = String(q || "").trim().toLowerCase(); if (!q) return; var doSearch = function () { var filtered = DB.filter(function (c) { return [c.id, c.name, c.mobile, c.login].some(function (f) { return f != null && String(f).toLowerCase().indexOf(q) >= 0; }); }); if (!filtered.length) { showPop("কোনো ফলাফল পাওয়া যায়নি।", "warning"); document.getElementById("tbSearch").value = ""; return; } if (filtered.length === 1) { var idx = -1; for (var i = 0; i < DB.length; i++) { if (String(DB[i].id) === String(filtered[0].id)) { idx = i; break; } } cur = idx >= 0 ? idx : 0; curId = filtered[0].id; _fullPageBack = null; fSet(filtered[0]); hideHome(); var wasLight = document.body.classList.contains("lg-light"); document.body.className = "md-view user-view"; if (wasLight) document.body.classList.add("lg-light"); var ind = document.getElementById("modeInd"); ind.textContent = "👁 ভিউ"; ind.style.background = "#fef3c7"; ind.style.color = "#92400e";["bLock", "bPend", "bReq", "bOk"].forEach(function (b) { document.getElementById(b).classList.remove("show"); }); document.getElementById("btnSave").style.display = document.getElementById("btnReq").style.display = document.getElementById("btnLoadEdit").style.display = document.getElementById("btnEdit").style.display = "none"; document.getElementById("navId").value = cur + 1; document.getElementById("tbSearch").value = ""; window.scrollTo({ top: 0, behavior: "smooth" }); syncMobileBar(); return; } _lm = "list"; _la = filtered; document.getElementById("lpTtl").textContent = "🔍 ফলাফল — " + filtered.length + " টি"; document.getElementById("lpBody").innerHTML = buildList(filtered, "list"); document.getElementById("lsIn").value = q; document.getElementById("lpBg").classList.add("on"); document.getElementById("tbSearch").value = ""; }; if (DB.length > 0) { doSearch(); } else { cloudSync(function () { doSearch(); }); } }
+        function doTopSearch(q) { q = String(q || "").trim().toLowerCase(); if (!q) return; var doSearch = function () { var filtered = DB.filter(function (c) { return [c.id, c.name, c.mobile, c.login].some(function (f) { return f != null && String(f).toLowerCase().indexOf(q) >= 0; }); }); if (!filtered.length) { showPop("কোনো ফলাফল পাওয়া যায়নি।", "warning"); document.getElementById("tbSearch").value = ""; return; } if (filtered.length === 1) { var idx = -1; for (var i = 0; i < DB.length; i++) { if (String(DB[i].id) === String(filtered[0].id)) { idx = i; break; } } cur = idx >= 0 ? idx : 0; curId = filtered[0].id; _fullPageBack = null; fSet(filtered[0]); hideHome(); var wasLight = document.body.classList.contains("lg-light"); document.body.className = "md-view user-view"; if (wasLight) document.body.classList.add("lg-light"); var ind = document.getElementById("modeInd"); ind.textContent = "👁 ভিউ"; ind.style.background = "#fef3c7"; ind.style.color = "#92400e";["bLock", "bPend", "bReq", "bOk"].forEach(function (b) { document.getElementById(b).classList.remove("show"); }); document.getElementById("btnSave").style.display = document.getElementById("btnReq").style.display = document.getElementById("btnLoadEdit").style.display = document.getElementById("btnEdit").style.display = "none"; document.getElementById("navId").value = cur + 1; document.getElementById("tbSearch").value = ""; window.scrollTo({ top: 0, behavior: "smooth" }); syncMobileBar(); return; } _lm = "list"; _la = filtered; document.getElementById("lpTtl").textContent = "🔍 Search Results (" + filtered.length + ")"; document.getElementById("lpBody").innerHTML = buildList(filtered, "list"); document.getElementById("lsIn").value = q; document.getElementById("lpBg").classList.add("on"); document.getElementById("tbSearch").value = ""; }; if (DB.length > 0) { doSearch(); } else { cloudSync(function () { doSearch(); }); } }
 
         // ─── EVENTS ───
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closePop(); closeLP(); closeVP(); closeAdm(); closeSidebar(); } });
@@ -6474,21 +6535,268 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             e.preventDefault(); document.getElementById("tbSearch").focus();
         });
 
+        // ═══════ কল, WhatsApp ও রসিদ ═══════
+        function recById(id) { for (var i = 0; i < DB.length; i++) if (String(DB[i].id) === String(id)) return DB[i]; return null; }
+        // 01XXXXXXXXX → 8801XXXXXXXXX ; নম্বর ঠিক না হলে ""
+        function mobIntl(m) {
+            var d = String(m || "").replace(/[০-৯]/g, function (c) { return "০১২৩৪৫৬৭৮৯".indexOf(c); }).replace(/\D/g, "").replace(/^00/, "");
+            if (/^1[3-9]\d{8}$/.test(d)) d = "0" + d;
+            if (/^01[3-9]\d{8}$/.test(d)) d = "88" + d;
+            return /^8801[3-9]\d{8}$/.test(d) ? d : "";
+        }
+        function noMob() { showPop("এই গ্রাহকের সঠিক মোবাইল নম্বর নেই।", "warning"); }
+        function callCust(id) { var c = recById(id), m = c && mobIntl(c.mobile); if (!m) { noMob(); return; } location.href = "tel:+" + m; }
+        function waOpen(m, txt) { var w = window.open("https://wa.me/" + m + "?text=" + encodeURIComponent(txt), "_blank"); if (w) try { w.opener = null; } catch (e) { } }
+        function waCust(id) {
+            var c = recById(id), m = c && mobIntl(c.mobile); if (!m) { noMob(); return; }
+            var due = Number(c.totPrice) || 0;
+            waOpen(m, "প্রিয় " + (c.name || "গ্রাহক") + ",\n" + (due > 0
+                ? SITE.name + " থেকে জানানো যাচ্ছে, আপনার সংযোগ ও সরঞ্জাম বাবদ ৳" + due + " বাকি আছে (ID: " + c.id + ")। অনুগ্রহ করে পরিশোধ করুন।\nইতিমধ্যে পরিশোধ করে থাকলে আমাদের জানান।\nধন্যবাদ।"
+                : SITE.name + " থেকে বলছি (আপনার ID: " + c.id + ")। "));
+        }
+        // রসিদের হিসাব: পরিশোধ না লেখা থাকলে বা ০ হলে এটা রসিদ নয়, বিল
+        function rcData(c) {
+            var q = function (v) { return String(v == null ? "" : v).trim(); }, L = [];
+            [["রাউটার", c.eRm, c.eRq, c.eRp, 1], ["ক্যাবল " + (q(c.eC1m) || "2F"), "", c.eC1q, c.eC1p], ["ক্যাবল " + (q(c.eC2m) || "4F"), "", c.eC2q, c.eC2p], ["ONU", c.eOm, c.eOq, c.eOp, 1], ["TJ Box (2)", "", c.eTs, c.eTp],
+            ["TJ Box (4/8)", "", [q(c.eT4) && "4: " + q(c.eT4), q(c.eT8) && "8: " + q(c.eT8)].filter(Boolean).join(", "), c.eTpB], ["Replace ONU", c.eROm, c.eROq, c.eROp, 1], ["Splitter", c.splitter_type, c.eSq, c.eSp, 1]].forEach(function (r) {
+                if (!(q(r[2]) || q(r[3]) || (r[4] && q(r[1])))) return;
+                L.push({ n: r[0] + (q(r[1]) ? " (" + q(r[1]) + ")" : ""), q: q(r[2]), p: q(r[3]) });
+            });
+            var pr = q(c.porishod), paid = Number(pr) || 0, tot = Number(c.totalPrice) || 0;
+            return { items: L, total: tot, known: pr !== "", paid: paid, due: Math.max(0, tot - paid), isRc: paid > 0 };
+        }
+        function rcCopy(c, r, label) {
+            var e = escHtml, li = function (k, v) { return v ? '<div><span>' + k + '</span><b>' + e(String(v)) + '</b></div>' : ""; };
+            var mon = function (p) { return p === "" ? "—" : isNaN(Number(p)) ? e(p) : "৳" + Number(p); };
+            var logo = SITE.logo || new URL("logo.png", location.href).href, me = currentUser.role === "coder" ? "" : currentUser.display || "";
+            return '<section><header><img src="' + escAttr(logo) + '" alt=""><div><h1>' + e(SITE.name) + '</h1><p>ইন্টারনেট সেবা</p></div><aside><h2>' + (r.isRc ? "টাকার রসিদ" : "বিল") + '</h2><small>' + label + '</small></aside></header>' +
+                '<div class="inf">' + li("গ্রাহক ID", c.id) + li("তারিখ", new Date().toLocaleDateString("en-GB")) + li("নাম", c.name) + li("মোবাইল", c.mobile) + li("Login ID", c.login) + li("প্যাকেজ", c.package_type) + li("ঠিকানা", [c.house, c.area, c.ward ? "Ward " + c.ward : ""].filter(Boolean).join(", ")) + li("সংযোগের তারিখ", dlVal(c, "conn")) + '</div>' +
+                '<table><thead><tr><th>বিবরণ</th><th>সংখ্যা</th><th class="r">মূল্য</th></tr></thead><tbody>' + (r.items.map(function (x) { return '<tr><td>' + e(x.n) + '</td><td>' + (e(x.q) || "—") + '</td><td class="r">' + mon(x.p) + '</td></tr>'; }).join("") || '<tr><td colspan="3">কোনো সরঞ্জামের তথ্য নেই</td></tr>') + '</tbody></table>' +
+                '<div class="sum"><div><span>মোট</span><b>৳' + r.total + '</b></div>' + (r.known ? '<div><span>পরিশোধ</span><b>৳' + r.paid + '</b></div><div class="due"><span>বাকি</span><b>৳' + r.due + '</b></div>' : "") + '</div>' +
+                '<footer><div>গ্রাহকের স্বাক্ষর</div><div>' + (me ? '<em>' + e(me) + '</em>' : "") + 'কর্তৃপক্ষের স্বাক্ষর</div></footer></section>';
+        }
+        function rcHtml(c) {
+            var r = rcData(c);
+            return '<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + (r.isRc ? "Receipt-" : "Bill-") + escHtml(String(c.id)) + '</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap"><style>' +
+                '@page{size:A4;margin:9mm 12mm}*{box-sizing:border-box}body{margin:0;padding:18px;font:13px/1.45 "Hind Siliguri",sans-serif;color:#111827;background:#fff}section{max-width:720px;margin:0 auto}section+section{margin-top:22px;padding-top:22px;border-top:1.5px dashed #9ca3af}' +
+                'header{display:flex;align-items:center;gap:12px;padding-bottom:9px;border-bottom:2px solid #15803d}header img{width:66px;height:46px;object-fit:contain}header>div{flex:1;min-width:0}h1{margin:0;font-size:18px;line-height:1.25}header p{margin:0;color:#4b5563;font-size:12px}aside{text-align:right}h2{margin:0;font-size:17px;color:#15803d;white-space:nowrap}aside small{color:#4b5563}' +
+                '.inf{display:grid;grid-template-columns:1fr 1fr;gap:2px 26px;margin:10px 0}.inf div{display:flex;gap:8px}.inf span{color:#4b5563;min-width:92px;flex-shrink:0}.inf b{font-weight:600;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}th,td{padding:4px 9px;border:1px solid #d1d5db;text-align:left}th{background:#f3f4f6;font-weight:600;-webkit-print-color-adjust:exact;print-color-adjust:exact}.r{text-align:right}' +
+                '.sum{width:230px;margin:8px 0 0 auto}.sum div{display:flex;justify-content:space-between;padding:2px 9px}.sum .due{border-top:1.5px solid #111827;margin-top:2px;padding-top:4px;font-size:15px;font-weight:700}footer{display:flex;justify-content:space-between;align-items:flex-end;margin-top:38px;color:#374151;font-size:12px}footer div{min-width:150px;text-align:center;border-top:1px solid #6b7280;padding-top:3px;position:relative}footer em{position:absolute;left:0;right:0;bottom:100%;font-style:normal;font-weight:600;padding-bottom:2px}' +
+                '@media(max-width:560px){body{padding:12px}.inf{grid-template-columns:1fr}h1{font-size:15px}header img{width:50px}}@media print{body{padding:0;font-size:11.5px;line-height:1.35}section{max-width:none;break-inside:avoid}section+section{margin-top:12px;padding-top:12px}.inf{grid-template-columns:1fr 1fr;margin:6px 0;gap:0 26px}th,td{padding:2px 8px}header{padding-bottom:5px}header img{height:40px}.sum{margin-top:5px}.sum div{padding:1px 8px}footer{margin-top:30px}}</style></head><body>' + rcCopy(c, r, "গ্রাহক কপি") + rcCopy(c, r, "অফিস কপি") + '</body></html>';
+        }
+        var RC = { id: null, from: "home" };
+        function openReceipt(id) {
+            var c = recById(id); if (!c) { showPop("রেকর্ড পাওয়া যায়নি।", "error"); return; }
+            if (pgNow() === "form" && _dirtyN > 0) { showPop("আগে পরিবর্তনগুলো Save করুন, তারপর রসিদ নিন।", "warning"); return; }
+            var f = pgNow(); if (f !== "receipt") RC.from = f; RC.id = c.id; if (f === "list") DL.top = window.scrollY;
+            document.getElementById("vpBg").classList.remove("on"); closeLP();
+            document.getElementById("rcTtl").textContent = rcData(c).isRc ? "Money Receipt" : "Bill";
+            document.getElementById("rcSub").textContent = "#" + c.id + " · " + (c.name || "");
+            document.getElementById("rcFrame").srcdoc = rcHtml(c);
+            if (f !== "receipt") try { history.pushState({ p: "rc" }, ""); } catch (e) { }
+            pgShow("receipt"); window.scrollTo(0, 0);
+        }
+        function rcBack(done) { if (done !== true && history.state && history.state.p === "rc") { history.back(); return; } var f = RC.from; document.getElementById("rcFrame").srcdoc = ""; if (f === "list") { pgShow("list"); dlRender(); window.scrollTo(0, DL.top || 0); } else if (f === "form") { pgShow("form"); syncMobileBar(); } else showHome(); }
+        function rcPrint() { var w = document.getElementById("rcFrame").contentWindow; try { w.focus(); w.print(); } catch (e) { showPop("প্রিন্ট শুরু করা গেল না। আবার চেষ্টা করুন।", "error"); } }
+        function rcWa() {
+            var c = recById(RC.id), m = c && mobIntl(c.mobile); if (!m) { noMob(); return; }
+            var r = rcData(c);
+            waOpen(m, "*" + SITE.name + "*\n" + (r.isRc ? "টাকার রসিদ" : "বিল") + " · " + new Date().toLocaleDateString("en-GB") + "\n\nগ্রাহক ID: " + c.id + "\nনাম: " + (c.name || "") + (c.package_type ? "\nপ্যাকেজ: " + c.package_type : "") + "\n" +
+                r.items.map(function (x) { return "\n• " + x.n + (x.q ? " × " + x.q : "") + (x.p ? " = " + (isNaN(Number(x.p)) ? x.p : "৳" + x.p) : ""); }).join("") + "\n\nমোট: ৳" + r.total + (r.known ? "\nপরিশোধ: ৳" + r.paid + "\n*বাকি: ৳" + r.due + "*" : "") + "\n\nধন্যবাদ।");
+        }
+
+        // ═══════ পেজ বদল (হোম / ফর্ম / Data List / রসিদ) ═══════
+        function pgShow(p) {
+            document.getElementById("homePage").style.display = p === "home" ? "block" : "none";
+            document.querySelector(".layout").style.display = p === "form" ? "flex" : "none";
+            document.getElementById("listPage").style.display = p === "list" ? "block" : "none";
+            document.getElementById("rcPage").style.display = p === "receipt" ? "block" : "none";
+            document.getElementById("mobileActionBar").style.display = p === "form" && window.innerWidth <= 860 ? "flex" : "none";
+            document.getElementById("bootSkel").classList.remove("on");
+            document.documentElement.classList.toggle("pg-full", p === "list" || p === "receipt"); document.getElementById("sHome").classList.toggle("active", p === "home"); document.getElementById("sList").classList.toggle("active", p === "list");
+        }
+        function pgNow() { return document.getElementById("rcPage").style.display === "block" ? "receipt" : document.getElementById("listPage").style.display === "block" ? "list" : document.querySelector(".layout").style.display === "flex" ? "form" : "home"; }
+        // ফর্মে সেভ না করা কিছু থাকলে জিজ্ঞেস করে
+        function canLeaveForm() {
+            if (pgNow() !== "form") return true;
+            var typed = pageMode === "new" && ["fId", "fName", "fLogin", "fMob"].some(function (i) { return document.getElementById(i).value.trim(); });
+            return !(_dirtyN > 0 || typed) || confirm("⚠️ সেভ না করা তথ্য আছে। বাদ দিয়ে বের হবেন?");
+        }
+
+        // ═══════ DATA LIST (ফুল পেজ) ═══════
+        var DL = { q: "", ward: "", area: "", pkg: "", typ: "", due: false, sort: "", dir: 1, page: 1, size: 50, sel: {}, top: 0 }, _dlBack = false;
+        try { var _dz = Number(localStorage.getItem("agni_dl_size")); if ([25, 50, 100, 0].indexOf(_dz) >= 0 && localStorage.getItem("agni_dl_size") !== null) DL.size = _dz; } catch (e) { }
+        // k = ঘর, t = শিরোনাম, s = সাজানোর ধরন, p = শুধু Admin/Coder
+        var DL_COLS = [{ k: "id", t: "Cust ID", s: "n" }, { k: "login", t: "Login ID" }, { k: "name", t: "Name" }, { k: "package_type", t: "Package", s: "n" }, { k: "recharge", t: "Bill", s: "n", r: 1 }, { k: "totPrice", t: "Due", s: "n", r: 1 }, { k: "mobile", t: "Mobile" }, { k: "area", t: "Area" }, { k: "ward", t: "Ward" }, { k: "house", t: "House" }, { k: "customer_type", t: "Type" }, { k: "conn", t: "Connected", s: "d" }, { k: "nid", t: "NID", p: 1 }, { k: "dob", t: "DoB", s: "d", p: 1 }, { k: "remark", t: "Remarks" }];
+        function dlCols() { var a = isPrivileged(); return DL_COLS.filter(function (c) { return !c.p || a; }); }
+        function dlVal(c, k) { var v = c[k]; if (k === "conn" || k === "dob") { var p = connParts(v); return p.length ? p.join("/") : String(v || ""); } return String(v == null ? "" : v).trim(); }
+        function dlRows() {
+            var q = DL.q.trim().toLowerCase(), a = DB.filter(function (c) {
+                if (DL.ward && String(c.ward || "") !== DL.ward) return false;
+                if (DL.area && String(c.area || "").trim() !== DL.area) return false;
+                if (DL.pkg && c.package_type !== DL.pkg) return false;
+                if (DL.typ && c.customer_type !== DL.typ) return false;
+                if (DL.due && !(Number(c.totPrice) > 0)) return false;
+                return !q || [c.id, c.name, c.mobile, c.login, c.area, c.house, c.remark].some(function (f) { return f != null && String(f).toLowerCase().indexOf(q) >= 0; });
+            });
+            if (DL.sort) {
+                var col = DL_COLS.filter(function (x) { return x.k === DL.sort; })[0], key = function (c) {
+                    var v = dlVal(c, col.k);
+                    if (col.s === "d") { var p = connParts(v); return p.length ? Number(p[2] + p[1] + p[0]) : null; }
+                    if (col.s === "n") { var n = parseFloat(v.replace(/[^\d.-]/g, "")); return isNaN(n) ? null : n; }
+                    return v ? v.toLowerCase() : null;
+                };
+                a = a.map(function (c) { return [key(c), c]; }).sort(function (x, y) {
+                    if (x[0] === null || y[0] === null) return x[0] === y[0] ? 0 : x[0] === null ? 1 : -1;   // ফাঁকাগুলো সবসময় শেষে
+                    return (typeof x[0] === "number" ? x[0] - y[0] : x[0].localeCompare(y[0], undefined, { numeric: true })) * DL.dir;
+                }).map(function (x) { return x[1]; });
+            }
+            return a;
+        }
+        function dlIco(d) { return '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+        var DI = { open: '<path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>', call: '<path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/>', wa: '<path d="M21 11.500a8.500 8.500 0 0 1-12.600 7.400L3 21l2.100-5.400A8.500 8.500 0 1 1 21 11.500ZM8.500 11.500h.01M12.500 11.500h.01M16.500 11.500h.01"/>', rc: '<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2ZM9 8h6M9 12h6"/>', edit: '<path d="M12 20h9M16.500 3.500a2.100 2.100 0 0 1 3 3L7 19l-4 1 1-4Z"/>', req: '<path d="m22 2-7 20-4-9-9-4ZM22 2 11 13"/>', wait: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', del: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>' };
+        function dlBtns(c) {
+            var b = function (a, ic, t, cls, off) { return '<button type="button" class="dl-i ' + (cls || "") + '" data-act="' + a + '" title="' + t + '" aria-label="' + t + '"' + (off ? " disabled" : "") + '>' + dlIco(DI[ic]) + '</button>'; };
+            var m = !mobIntl(c.mobile), h = b("open", "open", "Open") + b("call", "call", "Call", "", m) + b("wa", "wa", "WhatsApp", "wa", m) + b("rc", "rc", "Receipt"), id = String(c.id);
+            if (isPrivileged()) return h + b("del", "del", "Move to Trash", "del");
+            if (isViewer()) return h;
+            if (canEditDirect()) return h + b("edit", "edit", "Edit");
+            var mine = EREQS.filter(function (r) { return String(r.recordId) === id && r.requestedBy === currentUser.username; });
+            return h + (mine.some(function (r) { return r.status === "approved"; }) ? b("edit", "edit", "Edit") : mine.length ? b("", "wait", "Waiting for approval", "", 1) : b("req", "req", "Send Edit Request"));
+        }
+        function dlFilters() {
+            var opt = function (id, first, k, fmt) {
+                var n = {}; DB.forEach(function (c) { var v = String(c[k] || "").trim(); if (v) n[v] = (n[v] || 0) + 1; });
+                var el = document.getElementById(id), cur = DL[id.slice(2).toLowerCase()]; if (cur && !n[cur]) n[cur] = 0;
+                el.innerHTML = '<option value="">' + first + '</option>' + Object.keys(n).sort(function (a, b) { return a.localeCompare(b, undefined, { numeric: true }); }).map(function (v) { return '<option value="' + escAttr(v) + '">' + escHtml(fmt ? fmt(v) : v) + ' (' + n[v] + ')</option>'; }).join("");
+                el.value = cur;
+            };
+            opt("dlWard", "All Wards", "ward", wardLbl); opt("dlArea", "All Areas", "area"); opt("dlPkg", "All Packages", "package_type"); opt("dlTyp", "All Types", "customer_type");
+            document.getElementById("dlDue").checked = DL.due;
+        }
+        function dlRender() {
+            var isA = isPrivileged(), cols = dlCols(), rows = dlRows(), n = rows.length, sz = DL.size || Math.max(1, n), pages = Math.max(1, Math.ceil(n / sz));
+            DL.page = Math.min(Math.max(1, DL.page), pages);
+            var from = (DL.page - 1) * sz, view = rows.slice(from, from + sz), W = document.getElementById("dlWrap");
+            Object.keys(DL.sel).forEach(function (k) { if (!recById(k)) delete DL.sel[k]; });
+            var cell = function (c, x) {
+                var v = dlVal(c, x.k), e = escHtml(v);
+                if (x.k === "totPrice") { var d = Number(v) || 0; return '<td class="n">' + (d > 0 ? '<span class="dl-due">৳' + d + '</span>' : '<span class="dl-z">0</span>') + '</td>'; }
+                if (x.k === "recharge") return '<td class="n">' + (e || '<span class="dl-z">—</span>') + '</td>';
+                return '<td' + (x.k === "name" ? ' class="nm" title="' + escAttr(v) + '"' : x.k === "remark" ? ' class="rm" title="' + escAttr(v) + '"' : "") + '>' + (e || '<span class="dl-z">—</span>') + '</td>';
+            };
+            var cb = function (c) { return isA ? '<input type="checkbox" data-cb="' + escAttr(c.id) + '" aria-label="Select"' + (DL.sel[c.id] ? " checked" : "") + '>' : ""; };
+            if (!n) W.innerHTML = '<div class="dl-e">' + (DB.length ? "এই খোঁজে কোনো গ্রাহক পাওয়া যায়নি।" : "কোনো গ্রাহক নেই।") + '</div>';
+            else if (window.innerWidth <= 860) W.innerHTML = view.map(function (c) {
+                var d = Number(c.totPrice) || 0;
+                return '<div class="dl-c' + (DL.sel[c.id] ? " sel" : "") + '" data-id="' + escAttr(c.id) + '"><div class="t">' + cb(c) + '<b>' + escHtml(c.name || "—") + '</b>' + (d > 0 ? '<span class="dl-due">৳' + d + ' due</span>' : "") + '</div><div class="s">#' + escHtml(c.id) + [c.login, c.package_type, c.mobile, c.area, c.ward ? wardLbl(c.ward) : ""].filter(Boolean).map(function (v) { return " · " + escHtml(v); }).join("") + '</div><div class="dl-a">' + dlBtns(c) + '</div></div>';
+            }).join("");
+            else {
+                var all = view.length && view.every(function (c) { return DL.sel[c.id]; });
+                W.innerHTML = '<table class="dl-t"><thead><tr>' + cols.map(function (x, i) {
+                    var on = DL.sort === x.k;
+                    return '<th class="' + (i ? "" : "c1") + (x.r ? " n" : "") + (on ? " srt" : "") + '"' + (on ? ' aria-sort="' + (DL.dir > 0 ? "ascending" : "descending") + '"' : "") + '>' + (!i && isA ? '<input type="checkbox" data-cb="*" aria-label="Select page"' + (all ? " checked" : "") + '>' : "") + '<button type="button" data-sort="' + x.k + '">' + x.t + '<i>' + (on ? (DL.dir > 0 ? "▲" : "▼") : "⇅") + '</i></button></th>';
+                }).join("") + '<th class="ca">Action</th></tr></thead><tbody>' + view.map(function (c) {
+                    return '<tr data-id="' + escAttr(c.id) + '"' + (DL.sel[c.id] ? ' class="sel"' : "") + '><td class="c1">' + cb(c) + '<span class="dl-id">' + escHtml(c.id) + '</span></td>' + cols.slice(1).map(function (x) { return cell(c, x); }).join("") + '<td class="ca"><span class="dl-a">' + dlBtns(c) + '</span></td></tr>';
+                }).join("") + '</tbody></table>';
+            }
+            document.getElementById("dlCnt").textContent = DB.length + " customers";
+            document.getElementById("dlInfo").textContent = n ? "Showing " + (from + 1) + " to " + (from + view.length) + " of " + n + (n < DB.length ? " (filtered from " + DB.length + ")" : "") : "";
+            var ps = [], P = DL.page; for (var i = 1; i <= pages; i++) if (i === 1 || i === pages || Math.abs(i - P) <= 1) ps.push(i);
+            document.getElementById("dlPages").innerHTML = pages < 2 ? "" : '<button type="button" data-pg="' + (P - 1) + '"' + (P < 2 ? " disabled" : "") + ' aria-label="Previous">‹</button>' + ps.map(function (x, i) { return (i && x - ps[i - 1] > 1 ? "<span>…</span>" : "") + '<button type="button" data-pg="' + x + '"' + (x === P ? ' class="on"' : "") + '>' + x + '</button>'; }).join("") + '<button type="button" data-pg="' + (P + 1) + '"' + (P >= pages ? " disabled" : "") + ' aria-label="Next">›</button>';
+            var fn = [DL.ward, DL.area, DL.pkg, DL.typ, DL.due].filter(Boolean).length, fb = document.getElementById("dlFBtn"); fb.classList.toggle("on", fn > 0); fb.querySelector("span").textContent = "Filter" + (fn ? " (" + fn + ")" : "");
+            dlSelBar();
+            document.getElementById("dlExp").style.display = document.getElementById("dlCsv").style.display = isA ? "" : "none";
+            document.getElementById("dlPrt").style.display = canReport(currentUser) ? "" : "none";
+            document.getElementById("dlAllDel").style.display = currentUser.role === "coder" && DB.length ? "" : "none";
+        }
+        function dlSelBar() {
+            var k = Object.keys(DL.sel).length; document.getElementById("dlSel").classList.toggle("on", k > 0);
+            document.getElementById("dlSelN").textContent = k + " selected"; document.getElementById("dlSelDel").style.display = currentUser.role === "admin" ? "" : "none";
+        }
+        // হোমের সারি বা টপবার থেকে এলে পুরো তালিকা, ব্যাক করলে আগের জায়গা
+        function showList(keep) {
+            if (!currentUser || !canLeaveForm()) return;
+            if (pgNow() === "form") { _dirtyN = 0; fClear(); cur = -1; curId = null; setMode("disabled"); }
+            _dlBack = false; localStorage.setItem("agni_page", "list");
+            var was = pgNow() === "list"; pgShow("list"); document.getElementById("vpBg").classList.remove("on"); closeLP();
+            document.getElementById("dlQ").value = DL.q; document.getElementById("dlSize").value = String(DL.size);
+            if (!was && !(history.state && history.state.p === "list")) try { history.pushState({ p: "list" }, ""); } catch (e) { }
+            if (DB.length) { dlFilters(); dlRender(); } else document.getElementById("dlWrap").innerHTML = '<div style="padding:12px">' + new Array(9).join('<div class="sk" style="height:38px;margin-bottom:8px;border-radius:9px"></div>') + '</div>';
+            if (keep !== true && !was) window.scrollTo(0, 0);
+            cloudSync(function () { if (pgNow() !== "list") return; dlFilters(); dlRender(); if (keep === true) { window.scrollTo(0, DL.top || 0); document.getElementById("dlWrap").scrollTop = DL.in || 0; } });
+        }
+        function dlOpen(id, edit) {
+            DL.top = window.scrollY; DL.in = document.getElementById("dlWrap").scrollTop;
+            if (edit) goEditFromApproved(id, ""); else openFullPage(id);
+            if (pgNow() !== "form") return;
+            _dlBack = true; syncMobileBar(); try { history.pushState({ p: "rec" }, ""); } catch (e) { }
+        }
+        window.addEventListener("popstate", function (e) {
+            if (!currentUser) return; var p = e.state && e.state.p, now = pgNow();
+            if (now === "receipt") { rcBack(true); return; }
+            if (p === "list") { if (now !== "list") showList(true); }
+            else if (!p && now === "list") { showHome(); }
+        });
+        function dlExportRows() { var r = dlRows(), s = Object.keys(DL.sel).length; return s ? DB.filter(function (c) { return DL.sel[c.id]; }) : r; }
+        function dlTable(rows) { var cols = dlCols(); return [["SN"].concat(cols.map(function (c) { return c.t; }))].concat(rows.map(function (c, i) { return [i + 1].concat(cols.map(function (x) { var v = dlVal(c, x.k); return (x.k === "totPrice" || x.k === "recharge") && v !== "" && !isNaN(Number(v)) ? Number(v) : v; })); })); }
+        function dlExport(kind) {
+            if (!isPrivileged()) return; var rows = dlExportRows(); if (!rows.length) { showPop("ডাটা নেই।", "warning"); return; }
+            var name = "Agni-Data-List-" + new Date().toLocaleDateString("en-CA"), t = dlTable(rows);
+            if (kind === "csv") {
+                var csv = "\ufeff" + t.map(function (r) { return r.map(function (v) { v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }).join(","); }).join("\r\n");
+                var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = name + ".csv"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000); return;
+            }
+            needLib(LIB_XLSX).then(function () {
+                var ws = XLSX.utils.aoa_to_sheet(t), wb = XLSX.utils.book_new(); ws["!cols"] = t[0].map(function (_, i) { return { wch: Math.min(34, Math.max.apply(null, t.slice(0, 200).map(function (r) { return String(r[i]).length; })) + 2) }; }); ws["!autofilter"] = { ref: ws["!ref"] };
+                XLSX.utils.book_append_sheet(wb, ws, "Customers"); XLSX.writeFile(wb, name + ".xlsx");
+            }).catch(function (e) { console.error(e); showPop("Excel তৈরি করা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।", "error"); });
+        }
+        function dlPrint() {
+            if (!canReport(currentUser)) return; var rows = dlExportRows(); if (!rows.length) { showPop("ডাটা নেই।", "warning"); return; }
+            var ks = ["id", "login", "name", "package_type", "recharge", "totPrice", "mobile", "area", "ward", "conn"], cols = DL_COLS.filter(function (c) { return ks.indexOf(c.k) >= 0; }), f = document.getElementById("dlFrame");
+            f.onload = function () { f.onload = null; setTimeout(function () { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { showPop("প্রিন্ট শুরু করা গেল না।", "error"); } }, 350); };
+            f.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Data List</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap"><style>@page{size:A4 landscape;margin:10mm}body{font:11px "Hind Siliguri",sans-serif;color:#111;margin:0}h1{font-size:16px;margin:0}p{margin:2px 0 8px;color:#444}table{width:100%;border-collapse:collapse}thead{display:table-header-group}tr{break-inside:avoid}th,td{border:1px solid #bbb;padding:3px 6px;text-align:left}th{background:#e5e7eb;-webkit-print-color-adjust:exact;print-color-adjust:exact}.n{text-align:right}</style></head><body><h1>' + escHtml(SITE.name) + '</h1><p>Data List · ' + rows.length + ' customers · ' + new Date().toLocaleDateString("en-GB") + '</p><table><thead><tr><th>SN</th>' + cols.map(function (c) { return '<th' + (c.r ? ' class="n"' : "") + '>' + c.t + '</th>'; }).join("") + '</tr></thead><tbody>' + rows.map(function (r, i) { return '<tr><td>' + (i + 1) + '</td>' + cols.map(function (c) { return '<td' + (c.r ? ' class="n"' : "") + '>' + escHtml(dlVal(r, c.k)) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></body></html>';
+        }
+        function dlDelete(ids) {
+            ids = ids.filter(recById); if (!isPrivileged() || !ids.length) return;
+            if (!confirm(ids.length === 1 ? "ID: " + ids[0] + " — ট্র্যাশে পাঠাবেন?" : ids.length + " টি রেকর্ড ট্র্যাশে পাঠাবেন?")) return;
+            ids.forEach(function (id) { var i = DB.indexOf(recById(id)), rec = DB[i]; DB.splice(i, 1); TRASH.push(rec); delete DL.sel[id]; fbDel("customers", rec.id, function () { }); fbSet("trash", rec.id, rec, function () { }); });
+            updateBadges(); dlFilters(); dlRender(); showPop("🗑️ " + ids.length + " টি ট্র্যাশে পাঠানো হয়েছে।", "success");
+        }
+        (function () {
+            var g = function (i) { return document.getElementById(i); }, tm, set = function (k, v) { DL[k] = v; DL.page = 1; dlRender(); g("dlWrap").scrollTop = 0; };
+            g("dlQ").addEventListener("input", function () { clearTimeout(tm); var v = this.value; tm = setTimeout(function () { set("q", v); }, 120); });
+            [["dlWard", "ward"], ["dlArea", "area"], ["dlPkg", "pkg"], ["dlTyp", "typ"]].forEach(function (x) { g(x[0]).addEventListener("change", function () { set(x[1], this.value); }); });
+            g("dlDue").addEventListener("change", function () { set("due", this.checked); });
+            g("dlSize").addEventListener("change", function () { try { localStorage.setItem("agni_dl_size", this.value); } catch (e) { } set("size", Number(this.value)); });
+            g("dlFBtn").addEventListener("click", function () { g("dlFl").classList.toggle("on"); });
+            g("dlReset").addEventListener("click", function () { DL.ward = DL.area = DL.pkg = DL.typ = DL.q = DL.sort = ""; DL.due = false; DL.dir = 1; DL.page = 1; g("dlQ").value = ""; dlFilters(); dlRender(); });
+            g("dlSelClr").addEventListener("click", function () { DL.sel = {}; dlRender(); }); g("dlSelDel").addEventListener("click", function () { if (currentUser.role === "admin") dlDelete(Object.keys(DL.sel)); });
+            g("dlPages").addEventListener("click", function (e) { var b = e.target.closest("[data-pg]"); if (!b) return; DL.page = Number(b.getAttribute("data-pg")); dlRender(); g("dlWrap").scrollTop = 0; if (window.innerWidth <= 860) window.scrollTo(0, 0); });
+            g("dlWrap").addEventListener("click", function (e) {
+                var s = e.target.closest("[data-sort]"), r = e.target.closest("[data-id]"), cb = e.target.closest("[data-cb]"), a = e.target.closest("[data-act]");
+                if (s) { var k = s.getAttribute("data-sort"); if (DL.sort === k) { if (DL.dir === 1) DL.dir = -1; else { DL.sort = ""; DL.dir = 1; } } else { DL.sort = k; DL.dir = 1; } dlRender(); return; }
+                if (cb) {
+                    var c = cb.getAttribute("data-cb");
+                    if (c === "*") g("dlWrap").querySelectorAll("tbody [data-cb]").forEach(function (x) { if (cb.checked) DL.sel[x.getAttribute("data-cb")] = 1; else delete DL.sel[x.getAttribute("data-cb")]; });
+                    else if (cb.checked) DL.sel[c] = 1; else delete DL.sel[c];
+                    if (c === "*") { var st = g("dlWrap").scrollTop, sl = g("dlWrap").scrollLeft; dlRender(); g("dlWrap").scrollTop = st; g("dlWrap").scrollLeft = sl; } else { r.classList.toggle("sel", cb.checked); dlSelBar(); } return;
+                }
+                if (!r) return; var id = r.getAttribute("data-id"), act = a ? a.getAttribute("data-act") : String(window.getSelection() || "") ? "" : "open";
+                if (act === "open") dlOpen(id); else if (act === "edit") dlOpen(id, true); else if (act === "call") callCust(id); else if (act === "wa") waCust(id); else if (act === "rc") openReceipt(id); else if (act === "del") dlDelete([id]); else if (act === "req") sendReqFor(id);
+            });
+            var lastW = window.innerWidth <= 860; window.addEventListener("resize", function () { var w = window.innerWidth <= 860; if (w !== lastW) { lastW = w; if (currentUser && pgNow() === "list" && DB.length) dlRender(); } });
+        })();
+
         // ─── HOMEPAGE ───
         var _charts = {};
         function showHome() {
-            localStorage.setItem("agni_page", "home"); document.getElementById("sHome").classList.add("active");
-            document.getElementById("homePage").style.display = "block";
-            document.querySelector(".layout").style.display = "none";
-            document.getElementById("mobileActionBar").style.display = "none";
+            localStorage.setItem("agni_page", "home"); _dlBack = false; pgShow("home");
             if (!DB.length) { cloudSync(function () { renderHome(); }); } else { renderHome(); }
         }
         function hideHome() {
-            document.getElementById("sHome").classList.remove("active");
-            document.getElementById("homePage").style.display = "none";
-            document.querySelector(".layout").style.display = "flex";
-            // Show mobile action bar when on form page
-            if (window.innerWidth <= 860) { document.getElementById("mobileActionBar").style.display = "flex"; }
+            pgShow("form");
         }
 
         function connParts(v) {
@@ -6507,7 +6815,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             var textDim = isLight ? "#64748b" : "rgba(255,255,255,.4)";
             var textMain = isLight ? "#1e293b" : "#fff";
             var gridClr = isLight ? "rgba(0,0,0,.06)" : "rgba(255,255,255,.06)";
-            if (!DB.length) { document.getElementById("statsGrid").innerHTML = '<div style="color:' + textDim + ';font-size:13px;padding:20px">ডাটা লোড হচ্ছে...</div>'; return; }
+            if (!DB.length) { document.getElementById("statsGrid").innerHTML = '<div style="grid-column:1/-1;color:' + textDim + ';font-size:14px;padding:20px">' + (document.getElementById("syncBadge").className === "error" ? 'ডাটা আনা যায়নি। ইন্টারনেট দেখে পেজটি আবার খুলুন।' : _dataReady ? 'এখনো কোনো গ্রাহক নেই।' : 'ডাটা আসছে…') + '</div>'; return; }
             var totalRevenue = 0, pkgCount = {}, typeCount = {}, monthCount = {}, monthRevenue = {}, wardCount = {}, areaCount = {};
             var topPkg = "", topPkgN = 0;
             var now = new Date();
@@ -6859,7 +7167,7 @@ document.getElementById("areaTotalBadge").textContent = DB.length + " জন";
         function showBakiList() {
             cloudSync(function () {
                 var bakiList = DB.filter(function (c) { return Number(c.totPrice) || 0; });
-                document.getElementById("lpTtl").textContent = "💸 বাকি গ্রাহক — " + bakiList.length + " জন";
+                document.getElementById("lpTtl").textContent = "💸 Due Customers (" + bakiList.length + ")";
                 if (!bakiList.length) {
                     document.getElementById("lpBody").innerHTML = '<div class="empty"><div class="ei">✅</div><p>কোনো বাকি নেই।</p></div>';
                 } else {
@@ -6883,7 +7191,7 @@ document.getElementById("areaTotalBadge").textContent = DB.length + " জন";
                             + '<td style="text-align:right;font-family:\'JetBrains Mono\',monospace;font-weight:700;color:#10b981">৳' + moto + '</td>'
                             + '<td style="text-align:right;font-family:\'JetBrains Mono\',monospace;font-weight:700;color:#3b82f6">৳' + porishod + '</td>'
                             + '<td style="text-align:right;font-family:\'JetBrains Mono\',monospace;font-weight:800;color:#ef4444">৳' + baki + '</td>'
-                            + '<td>' + viewBtn + '</td>'
+                            + '<td style="white-space:nowrap">' + viewBtn + ' <button class="abtn v" title="Call" onclick="callCust(\'' + c.id + '\')">📞</button> <button class="abtn ok" title="WhatsApp" onclick="waCust(\'' + c.id + '\')">💬</button> <button class="abtn v" title="Receipt" onclick="openReceipt(\'' + c.id + '\')">🧾</button></td>'
                             + '</tr>';
                     }
                     h += '</tbody>'
@@ -6940,7 +7248,8 @@ function buildRevenueList(arr) {
             document.getElementById("loginScreen").style.display = "flex";
             document.getElementById("sidebar").style.display = "none";
             document.getElementById("appWrap").style.display = "none";
-            document.getElementById("homePage").style.display = "none";
+            document.getElementById("homePage").style.display = "none"; document.getElementById("bootSkel").classList.remove("on");
+            document.getElementById("listPage").style.display = document.getElementById("rcPage").style.display = "none"; document.getElementById("rcFrame").srcdoc = ""; document.getElementById("dlWrap").innerHTML = ""; DL.sel = {}; DL.q = DL.ward = DL.area = DL.pkg = DL.typ = ""; DL.due = false; DL.page = 1;
             document.querySelector(".layout").style.display = "none";
             document.getElementById("mobileActionBar").style.display = "none";
             closeSidebar();
@@ -6952,7 +7261,7 @@ function buildRevenueList(arr) {
 
         // ─── INIT ───
         function initApp() {
-            thShow(true);
+            thShow(true); document.getElementById("bootSkel").classList.add("on");
             updateTotal();
             initEqTabOrder();
             cloudSync(function () {
@@ -6973,6 +7282,8 @@ function buildRevenueList(arr) {
                         }
                     }
                     if (!found) showHome();
+                } else if (savedPage === "list") {
+                    showList();
                 } else if (savedPage === "new") {
                     startNew();
                 } else {
@@ -6998,7 +7309,7 @@ function openMerge() {
     if (!currentUser || !isPrivileged()) { showPop("🔒 ডাটা মার্জ শুধু Admin/Coder করতে পারেন।", "warning"); return; }
     _mg = null; _mgd = null;
     document.getElementById("mgBody").innerHTML = '<div class="empty"><div class="ei">⏳</div><p>ডুপ্লিকেট খোঁজা হচ্ছে...</p></div>';
-    document.getElementById("mgFoot").innerHTML = '<button class="pbtn grey" onclick="closeMerge()">বন্ধ করুন</button>';
+    document.getElementById("mgFoot").innerHTML = '<button class="pbtn grey" onclick="closeMerge()">Close</button>';
     document.getElementById("mgBg").classList.add("on");
     cloudSync(mgDupRender);
 }
@@ -7053,7 +7364,7 @@ function mgDupRender() {
         h += '</tbody></table></div></div></div>';
     });
     document.getElementById("mgBody").innerHTML = h;
-    document.getElementById("mgFoot").innerHTML = (groups.length ? '<button class="pbtn green" onclick="mgDupApply()">✓ মার্জ করুন</button>' : '') + '<button class="pbtn grey" onclick="closeMerge()">বন্ধ করুন</button>';
+    document.getElementById("mgFoot").innerHTML = (groups.length ? '<button class="pbtn green" onclick="mgDupApply()">✓ মার্জ করুন</button>' : '') + '<button class="pbtn grey" onclick="closeMerge()">Close</button>';
 }
 function mgDupApply() {
     if (!currentUser || !isPrivileged() || !_mgd) return;
@@ -7152,7 +7463,7 @@ function mgRender() {
         h += '</tbody></table>';
     }
     document.getElementById("mgBody").innerHTML = h;
-    document.getElementById("mgFoot").innerHTML = (conf.length || news.length ? '<button class="pbtn green" onclick="mgApply()">✓ মার্জ করুন</button>' : '') + '<button class="pbtn blue" onclick="openMerge()">← ডুপ্লিকেট তালিকা</button><button class="pbtn grey" onclick="closeMerge()">বন্ধ করুন</button>';
+    document.getElementById("mgFoot").innerHTML = (conf.length || news.length ? '<button class="pbtn green" onclick="mgApply()">✓ মার্জ করুন</button>' : '') + '<button class="pbtn blue" onclick="openMerge()">← ডুপ্লিকেট তালিকা</button><button class="pbtn grey" onclick="closeMerge()">Close</button>';
 }
 function mgTog(cb, bodyId) { var b = document.getElementById(bodyId); if (b) b.style.display = cb.checked ? "" : "none"; var c = cb.closest ? cb.closest(".mg-card") : null; if (c) c.classList.toggle("mg-on", cb.checked); }
 function mgPeek(bodyId) { var b = document.getElementById(bodyId); if (b) b.style.display = b.style.display === "none" ? "" : "none"; }
@@ -7292,7 +7603,7 @@ function mgPendOpen(src, ex, kind, pid) {
     document.getElementById("mgBody").innerHTML = h;
     var mbtn = same ? '✓ মার্জ করে ' + (isP ? 'অনুমোদন' : 'সেভ') + ' করুন' : '🔀 তবুও মার্জ করুন';
     document.getElementById("mgFoot").innerHTML = '<button class="pbtn ' + (same ? 'green' : 'orange') + '" onclick="mgPendApply()">' + mbtn + '</button>' +
-        (isP ? '<button class="pbtn red" onclick="var p=_mgp&&_mgp.pid;closeMerge();rejectP(p)">✕ Pending বাতিল</button>' : '') + '<button class="pbtn grey" onclick="closeMerge()">বন্ধ করুন</button>';
+        (isP ? '<button class="pbtn red" onclick="var p=_mgp&&_mgp.pid;closeMerge();rejectP(p)">✕ Pending বাতিল</button>' : '') + '<button class="pbtn grey" onclick="closeMerge()">Close</button>';
     document.getElementById("mgBg").classList.add("on");
 }
 function mgPendNewLogin() {
@@ -7326,7 +7637,7 @@ function closePendingListRefresh() { try { closeVP(); showPending(); } catch (e)
 // ═══════ থিম কাস্টমাইজার ═══════
 var UI_DEF = { mode: "dark", primary: "#16a34a", skin: "default", semi: false, layout: "vertical", content: "wide", font: 100 };
 var UI = {};
-var TH_COLORS = [["#16a34a", "সবুজ"], ["#7367f0", "বেগুনি"], ["#0ea5e9", "নীল"], ["#f59e0b", "হলুদ"], ["#ef4444", "লাল"], ["#ec4899", "গোলাপি"]];
+var TH_COLORS = [["#16a34a", "Green"], ["#7367f0", "Purple"], ["#0ea5e9", "Blue"], ["#f59e0b", "Amber"], ["#ef4444", "Red"], ["#ec4899", "Pink"]];
 function thLoad() { UI = {}; Object.keys(UI_DEF).forEach(function (k) { UI[k] = UI_DEF[k]; }); try { var s = JSON.parse(localStorage.getItem("agni_ui") || "null"); if (s) Object.keys(UI_DEF).forEach(function (k) { if (s[k] !== undefined) UI[k] = s[k]; }); } catch (e) { } }
 function thSave() { try { localStorage.setItem("agni_ui", JSON.stringify(UI)); } catch (e) { } }
 function applyUI() {
@@ -7350,17 +7661,17 @@ function thWire(side, cw, bordered) {
 }
 function thOpt(k, v, inner, label, cls) { return '<button type="button" class="th-opt ' + (cls || "") + '" data-k="' + k + '" data-v="' + v + '">' + inner + (label ? '<span class="th-lb">' + label + '</span>' : '') + '</button>'; }
 function thBuild() {
-    var h = '<div class="th-hd"><div><b>থিম কাস্টমাইজার</b><small>বদলানো মাত্র সাথে সাথে দেখুন</small></div><div style="display:flex;gap:6px"><button type="button" class="th-ib" title="ডিফল্টে ফিরুন" onclick="thReset()">↺</button><button type="button" class="th-ib" onclick="thToggle()">✕</button></div></div><div class="th-bd">';
-    h += '<span class="th-tag">🎨 থিমিং</span><div class="th-h">প্রধান রং <small>(Primary Color)</small></div><div class="th-row">';
+    var h = '<div class="th-hd"><div><b>Theme Customizer</b><small>Changes show instantly</small></div><div style="display:flex;gap:6px"><button type="button" class="th-ib" title="Reset to default" onclick="thReset()">↺</button><button type="button" class="th-ib" onclick="thToggle()">✕</button></div></div><div class="th-bd">';
+    h += '<span class="th-tag">🎨 Theming</span><div class="th-h">Primary Color</div><div class="th-row">';
     TH_COLORS.forEach(function (c) { h += thOpt("primary", c[0], '<span class="th-sw" style="background:' + c[0] + '"></span>', "", ""); });
-    h += '<label class="th-opt" title="নিজের পছন্দের রং"><span class="th-ic">🎨</span><input type="color" id="thColor" oninput="thSet(\'primary\',this.value)"></label></div>';
-    h += '<div class="th-h">থিম <small>(Theme)</small></div><div class="th-row">' + thOpt("mode", "light", '<span class="th-ic">☀️</span>', "লাইট", "th-big") + thOpt("mode", "dark", '<span class="th-ic">🌙</span>', "ডার্ক", "th-big") + thOpt("mode", "system", '<span class="th-ic">🖥</span>', "সিস্টেম", "th-big") + '</div>';
-    h += '<div class="th-h">স্কিন <small>(Skins)</small></div><div class="th-row">' + thOpt("skin", "default", '<span class="th-ic">' + thWire(22, 80, false) + '</span>', "ডিফল্ট") + thOpt("skin", "bordered", '<span class="th-ic">' + thWire(22, 80, true) + '</span>', "বর্ডার") + '</div>';
-    h += '<div class="th-sw2"><span>সেমি-ডার্ক মেনু <small style="color:#94a3b8;font-weight:500">(লাইট থিমে)</small></span><label class="tgl"><input type="checkbox" id="thSemi" onchange="thSet(\'semi\',this.checked)"><span></span></label></div>';
-    h += '<span class="th-tag" style="margin-top:22px">📐 লেআউট</span><div class="th-h">মেনু <small>(Layout)</small></div><div class="th-row">' + thOpt("layout", "vertical", '<span class="th-ic">' + thWire(22, 76, false) + '</span>', "ভার্টিকাল") + thOpt("layout", "collapsed", '<span class="th-ic">' + thWire(9, 86, false) + '</span>', "ছোট মেনু") + '</div>';
-    h += '<div class="th-h">কনটেন্ট <small>(Content)</small></div><div class="th-row">' + thOpt("content", "compact", '<span class="th-ic">' + thWire(0, 62, false) + '</span>', "কমপ্যাক্ট") + thOpt("content", "wide", '<span class="th-ic">' + thWire(0, 98, false) + '</span>', "ওয়াইড") + '</div>';
-    h += '<span class="th-tag" style="margin-top:22px">🔤 লেখা</span><div class="th-h">ফন্ট সাইজ <small>(ড্যাশবোর্ড ও পপআপ)</small><span id="thFontV" style="float:right;font-weight:700"></span></div><input type="range" id="thFont" min="80" max="140" step="5" oninput="thSet(\'font\',Number(this.value))"><div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8"><span>৮০%</span><span>ডিফল্ট ১০০%</span><span>১৪০%</span></div>';
-    h += '<div class="th-note">ℹ️ এই পছন্দ শুধু এই ডিভাইসের ব্রাউজারে সেভ থাকে, অন্যদের স্ক্রিনে বদলায় না। অঙ্গীকারনামা ফর্ম ও প্রিন্টে থিমের কোনো প্রভাব পড়ে না।</div></div>';
+    h += '<label class="th-opt" title="Custom color"><span class="th-ic">🎨</span><input type="color" id="thColor" oninput="thSet(\'primary\',this.value)"></label></div>';
+    h += '<div class="th-h">Theme</div><div class="th-row">' + thOpt("mode", "light", '<span class="th-ic">☀️</span>', "Light", "th-big") + thOpt("mode", "dark", '<span class="th-ic">🌙</span>', "Dark", "th-big") + thOpt("mode", "system", '<span class="th-ic">🖥</span>', "System", "th-big") + '</div>';
+    h += '<div class="th-h">Skin</div><div class="th-row">' + thOpt("skin", "default", '<span class="th-ic">' + thWire(22, 80, false) + '</span>', "Default") + thOpt("skin", "bordered", '<span class="th-ic">' + thWire(22, 80, true) + '</span>', "Bordered") + '</div>';
+    h += '<div class="th-sw2"><span>Semi-dark menu <small style="color:#94a3b8;font-weight:500">(light theme)</small></span><label class="tgl"><input type="checkbox" id="thSemi" onchange="thSet(\'semi\',this.checked)"><span></span></label></div>';
+    h += '<span class="th-tag" style="margin-top:22px">📐 Layout</span><div class="th-h">Menu</div><div class="th-row">' + thOpt("layout", "vertical", '<span class="th-ic">' + thWire(22, 76, false) + '</span>', "Vertical") + thOpt("layout", "collapsed", '<span class="th-ic">' + thWire(9, 86, false) + '</span>', "Collapsed") + '</div>';
+    h += '<div class="th-h">Content</div><div class="th-row">' + thOpt("content", "compact", '<span class="th-ic">' + thWire(0, 62, false) + '</span>', "Compact") + thOpt("content", "wide", '<span class="th-ic">' + thWire(0, 98, false) + '</span>', "Wide") + '</div>';
+    h += '<span class="th-tag" style="margin-top:22px">🔤 Text</span><div class="th-h">Font size <small>(dashboard and pop-ups)</small><span id="thFontV" style="float:right;font-weight:700"></span></div><input type="range" id="thFont" min="80" max="140" step="5" oninput="thSet(\'font\',Number(this.value))"><div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8"><span>80%</span><span>Default 100%</span><span>140%</span></div>';
+    h += '<div class="th-note">ℹ️ Saved only in this browser. Other users, the agreement form and prints are not affected.</div></div>';
     document.getElementById("thPanel").innerHTML = h;
     document.getElementById("thPanel").addEventListener("click", function (e) { var b = e.target.closest ? e.target.closest(".th-opt[data-k]") : null; if (b) thSet(b.getAttribute("data-k"), b.getAttribute("data-v")); });
 }
@@ -7369,7 +7680,7 @@ function thSync() {
     Array.prototype.forEach.call(p.querySelectorAll(".th-opt[data-k]"), function (b) { b.classList.toggle("on", String(UI[b.getAttribute("data-k")]).toLowerCase() === b.getAttribute("data-v").toLowerCase()); });
     var c = document.getElementById("thColor"); if (c) c.value = /^#[0-9a-fA-F]{6}$/.test(UI.primary) ? UI.primary : UI_DEF.primary;
     var sm = document.getElementById("thSemi"); if (sm) sm.checked = !!UI.semi;
-    var f = document.getElementById("thFont"); if (f) f.value = UI.font; var fv = document.getElementById("thFontV"); if (fv) fv.textContent = toBn(UI.font) + "%";
+    var f = document.getElementById("thFont"); if (f) f.value = UI.font; var fv = document.getElementById("thFontV"); if (fv) fv.textContent = UI.font + "%";
 }
 function thSet(k, v) { if (k === "semi") v = !!v; UI[k] = v; thSave(); applyUI(); thSync(); }
 function thReset() { Object.keys(UI_DEF).forEach(function (k) { UI[k] = UI_DEF[k]; }); try { localStorage.removeItem("agni_ui"); } catch (e) { } applyUI(); thSync(); }
@@ -7639,7 +7950,7 @@ window.addEventListener("load", function () {
     <!--clean autocomplete সিস্টেম-->
     <script>
         // ── অ্যাপের সংস্করণ: নতুন আপডেট দিলে নিচের দুটো মান বদলান ──
-        var APP_VERSION = "2.4.4";
+        var APP_VERSION = "2.5.0";
         var APP_DATE = "2026-12-23";
         (function () {
             function fill() {
