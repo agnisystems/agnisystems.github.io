@@ -3694,6 +3694,43 @@
 #admBg .um-btn.danger { color: #fca5a5; border-color: rgba(239,68,68,.4); margin-left: auto; }
 #admBg .um-empty { padding: 24px; text-align: center; color: #8790aa; }
 </style>
+    <style>
+        /* ── টপবার (নতুন ডিজাইন) ── */
+        #appWrap #topbar { gap: 10px; padding: 0 20px; --nb-f: rgba(255,255,255,.055); --nb-b: rgba(255,255,255,.11); --nb-t: #cbd5e1; --nb-m: #94a3b8; --nb-s: #fff; box-shadow: none; border-bottom: 1px solid var(--nb-b); }
+        body.lg-light #appWrap #topbar { --nb-f: #fff; --nb-b: #cbd5e1; --nb-t: #334155; --nb-m: #64748b; --nb-s: #0f172a; background: #f1f5f9; }
+        #topbar .nb-search { position: relative; flex: 0 1 460px; min-width: 150px; height: 42px; }
+        #topbar .nb-mag { position: absolute; left: 14px; top: 0; bottom: 0; display: flex; align-items: center; color: var(--nb-m); pointer-events: none; }
+        #topbar #tbSearch { -webkit-appearance: none; appearance: none; box-sizing: border-box; display: block; width: 100% !important; max-width: none !important; height: 42px; padding: 0 78px 0 42px; border: 1px solid var(--nb-b) !important; border-radius: 12px; background: var(--nb-f) !important; color: var(--nb-s) !important; font: 500 14px "Hind Siliguri", sans-serif !important; outline: none; text-overflow: ellipsis; transition: border-color .15s, box-shadow .15s; }
+        #topbar #tbSearch::placeholder { color: var(--nb-m); opacity: 1; }
+        #topbar #tbSearch:focus { border-color: var(--pri) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--pri) 25%, transparent); }
+        #topbar #tbSearchGo { position: absolute; right: 5px; top: 5px; width: 32px; height: 32px; border: 0; border-radius: 9px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #fff; background: var(--pri); -webkit-tap-highlight-color: transparent; }
+        #topbar #tbSearchGo:hover { filter: brightness(1.12); }
+        #topbar .nb-kbd { position: absolute; right: 45px; top: 10px; min-width: 22px; height: 22px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1px solid var(--nb-b); border-radius: 6px; color: var(--nb-m); font: 600 12px "JetBrains Mono", monospace; pointer-events: none; }
+        #topbar .nb-search:focus-within .nb-kbd { display: none; }
+        #topbar .nb-gap { flex: 1 1 0; min-width: 0; }
+        #topbar .nb-nav { display: flex; align-items: center; flex-shrink: 0; height: 42px; box-sizing: border-box; padding: 0 4px; border: 1px solid var(--nb-b); border-radius: 12px; background: var(--nb-f); }
+        #topbar .nb-nav button { width: 32px; height: 32px; border: 0; border-radius: 9px; background: transparent; color: var(--nb-t); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        #topbar .nb-nav button:hover { background: var(--pri); color: #fff; }
+        #topbar .nb-nav input { width: 50px; height: 30px; border: 0; border-radius: 7px; background: transparent; color: var(--nb-s); text-align: right; padding: 0 4px; font: 700 14px "JetBrains Mono", monospace; outline: none; }
+        #topbar .nb-nav input:focus { box-shadow: inset 0 0 0 1.5px var(--pri); }
+        #topbar .nb-tot { color: var(--nb-m); font: 500 13px "JetBrains Mono", monospace; padding: 0 8px 0 2px; white-space: nowrap; } #topbar .nb-tot b { font-weight: 600; }
+        #topbar .nb-list, #topbar .nb-out { display: inline-flex; align-items: center; gap: 8px; height: 42px; box-sizing: border-box; padding: 0 15px; border: 1px solid var(--nb-b); border-radius: 12px; background: var(--nb-f); color: var(--nb-t); font: 600 13.5px "Hind Siliguri", sans-serif; white-space: nowrap; flex-shrink: 0; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+        #topbar .nb-list:hover { border-color: var(--pri); color: var(--nb-s); }
+        #topbar .nb-out:hover { background: #dc2626; border-color: #dc2626; color: #fff; }
+        #topbar .nb-sep { width: 1px; height: 24px; background: var(--nb-b); flex-shrink: 0; }
+        #topbar button:focus-visible { outline: 2px solid var(--pri); outline-offset: 2px; }
+        #topbar #syncBadge { height: 42px; box-sizing: border-box; gap: 7px !important; padding: 0 8px !important; border: 0; background: none; letter-spacing: 0; }
+        #topbar #syncBadge .sb-icon { width: 18px !important; height: 18px !important; } #topbar #syncBadge .sb-sub { display: none; }
+        @media (max-width: 1180px) { #topbar .nb-out span, #topbar .nb-kbd { display: none; } #topbar .nb-out { width: 42px; padding: 0; justify-content: center; } #topbar #tbSearch { padding-right: 44px; } }
+        @media (max-width: 1040px) { #topbar .nb-list span, #topbar .nb-sep { display: none; } #topbar .nb-list { width: 42px; padding: 0; justify-content: center; } }
+        @media (max-width: 860px) {
+            #appWrap #topbar { padding: 0 12px 0 64px; gap: 8px; max-width: 100vw; box-sizing: border-box; }
+            #topbar .nb-nav, #topbar .nb-gap { display: none; }
+            #topbar .nb-search { flex: 1 1 auto; min-width: 0; }
+            #topbar #tbSearch { padding-left: 36px; font-size: 16px !important; } #topbar .nb-mag { left: 11px; }
+            #topbar #syncBadge { display: inline-flex !important; padding: 0 2px !important; }
+        }
+    </style>
 </head>
 
 <body class="md-disabled">
@@ -3815,39 +3852,27 @@
 
     <div id="appWrap">
         <div id="topbar">
-
-            <!-- বাম স্পেস (ফাঁকা, flex:1) -->
-            <div style="flex:1;min-width:0"></div>
-
-            <!-- মাঝখানের items -->
-            <div class="tb-nav">
-                <button onclick="prevRec()">◀</button>
-                <input id="navId" value="1" />
-                <button onclick="nextRec()">▶</button>
-            </div>
-            <div style="position:relative;flex-shrink:1;min-width:0;">
-                <input type="search" id="tbSearch" placeholder="ID / নাম / মোবাইল / Login ID" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
-                    style="padding:6px 38px 6px 12px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:7px;color:#fff;font-size:13px;width:200px;max-width:100%;outline:none;font-family:'Hind Siliguri',sans-serif;flex-shrink:1;"
-                    onfocus="this.style.borderColor='var(--pri)'" onblur="this.style.borderColor=''"
+            <div class="nb-search">
+                <span class="nb-mag"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+                <input type="search" id="tbSearch" placeholder="গ্রাহক খুঁজুন: ID, নাম, মোবাইল বা Login ID" aria-label="গ্রাহক খুঁজুন" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
                     onkeydown="if(event.key==='Enter'){event.preventDefault();doTopSearch(this.value);this.blur();}" onsearch="if(this.value)doTopSearch(this.value)" />
-                <button type="button" id="tbSearchGo" aria-label="সার্চ" title="সার্চ" onclick="doTopSearch(document.getElementById('tbSearch').value)"
-                    style="position:absolute;right:3px;top:50%;transform:translateY(-50%);width:28px;height:26px;border:0;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;background:linear-gradient(135deg,#e63b2e,#f97316);-webkit-tap-highlight-color:transparent"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+                <kbd class="nb-kbd" title="কিবোর্ডে / চাপলে সরাসরি এখানে আসবেন">/</kbd>
+                <button type="button" id="tbSearchGo" aria-label="সার্চ" title="সার্চ" onclick="doTopSearch(document.getElementById('tbSearch').value)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             </div>
-            <div class="tb-sep"></div>
-            <button class="tb-btn ghost" onclick="showList()">📃 Data List</button>
-
-            <!-- ডান স্পেস (flex:1) — ডান গ্রুপকে ডানে ঠেলবে -->
-            <div style="flex:1;display:flex;justify-content:flex-end;align-items:center;gap:8px;">
-                <span id="syncBadge" class="syncing">
-                    <span class="sb-icon">↻</span>
-                    <span><span style="display:block;font-size:12px;font-weight:600">Connecting</span><span
-                            class="sb-sub">Please wait</span></span>
-                </span>
-                <div class="tb-sep"></div>
-                <button class="tb-logout-btn" onclick="doLogout()"><span class="tb-logout-txt">🚪 Log
-                        out</span></button>
+            <div class="nb-gap"></div>
+            <div class="nb-nav" role="group" aria-label="গ্রাহক নেভিগেশন">
+                <button type="button" onclick="prevRec()" title="আগের গ্রাহক" aria-label="আগের গ্রাহক"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                <input id="navId" value="1" inputmode="numeric" title="নম্বর লিখে Enter চাপুন" aria-label="গ্রাহকের ক্রম" />
+                <span class="nb-tot">/ <b id="navTot">0</b></span>
+                <button type="button" onclick="nextRec()" title="পরের গ্রাহক" aria-label="পরের গ্রাহক"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
             </div>
-
+            <button type="button" class="nb-list" onclick="showList()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Data List</span></button>
+            <span class="nb-sep"></span>
+            <span id="syncBadge" class="syncing">
+                <span class="sb-icon">↻</span>
+                <span><span style="display:block;font-size:12px;font-weight:600">Connecting</span><span class="sb-sub">Please wait</span></span>
+            </span>
+            <button type="button" class="nb-out" onclick="doLogout()" title="Log out" aria-label="Log out"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Log out</span></button>
         </div>
     </div>
 
@@ -4110,15 +4135,15 @@
                             <td>
                                 <select id="fWard" onchange="onWardChange()">
                                     <option value="">-- Please select --</option>
-                                    <option value="01">01</option>
-                                    <option value="02">02</option>
-                                    <option value="03">03</option>
-                                    <option value="04">04</option>
-                                    <option value="05">05</option>
-                                    <option value="06">06</option>
-                                    <option value="07">07</option>
-                                    <option value="08">08</option>
-                                    <option value="09">09</option>
+                                    <option value="01">Ward 01</option>
+                                    <option value="02">Ward 02</option>
+                                    <option value="03">Ward 03</option>
+                                    <option value="04">Ward 04</option>
+                                    <option value="05">Ward 05</option>
+                                    <option value="06">Ward 06</option>
+                                    <option value="07">Ward 07</option>
+                                    <option value="08">Ward 08</option>
+                                    <option value="09">Ward 09</option>
                                 </select>
                             </td>
                         </tr>
@@ -5140,7 +5165,7 @@ function wardForArea(v) {
 
 // ── এলাকা বাছাই: উপরে ওয়ার্ড নং, নিচে সেই ওয়ার্ডের এলাকাগুলো ──
 (function () {
-    var inp = document.getElementById("fArea"), box = null, sel = -1;
+    var inp = document.getElementById("fArea"), box = null, sel = -1, edit = false, busy = false, note = "";
     var st = document.createElement("style");
     st.textContent = "#arPick{position:fixed;z-index:2500;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 14px 40px rgba(15,23,42,.35);font-family:'Hind Siliguri',sans-serif;color:#1e293b}" +
         "#arPick .ar-h{position:sticky;top:0;background:#eef2ff;color:#3730a3;font-weight:700;font-size:13px;padding:6px 12px;border-bottom:1px solid #c7d2fe}" +
@@ -5148,18 +5173,23 @@ function wardForArea(v) {
         "#arPick .ar-l{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 11px}" +
         "#arPick .ar-a{border:1px solid #cbd5e1;background:#f8fafc;color:#1e293b;border-radius:16px;padding:5px 12px;font:600 13px 'Hind Siliguri',sans-serif;cursor:pointer}" +
         "#arPick .ar-a:hover,#arPick .ar-a.hi{background:#4f46e5;border-color:#4f46e5;color:#fff}#arPick .ar-a.cur{background:#16a34a;border-color:#16a34a;color:#fff}" +
+        "#arPick .ar-b{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;height:38px;box-sizing:border-box;padding:0 8px 0 12px;background:#1e293b;color:#e2e8f0;font-size:12px;font-weight:600}#arPick .ar-b span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+        "#arPick .ar-b button,#arPick .ar-f button{border:0;border-radius:7px;padding:5px 12px;font:700 12px 'Hind Siliguri',sans-serif;color:#fff;background:#2563eb;cursor:pointer;flex-shrink:0}#arPick .ar-b button.done,#arPick .ar-f button{background:#16a34a}#arPick.has-b .ar-h{top:38px}" +
+        "#arPick .ar-f{display:flex;gap:6px;padding:0 12px 11px}#arPick .ar-f input{flex:1;min-width:0;border:1px solid #cbd5e1;border-radius:8px;padding:6px 10px;font:500 13px 'Hind Siliguri',sans-serif;color:#1e293b;background:#fff;outline:none}#arPick .ar-f input:focus{border-color:#4f46e5}" +
+        "#arPick .ar-e{display:inline-flex;align-items:center;border:1px solid #cbd5e1;background:#f8fafc;border-radius:16px;padding:3px 4px 3px 12px;font-size:13px;font-weight:600;gap:6px}#arPick .ar-x{border:0;border-radius:50%;width:22px;height:22px;line-height:1;background:#fee2e2;color:#dc2626;font-weight:700;cursor:pointer}" +
         "#arPick .ar-n{padding:12px;font-size:12.5px;color:#64748b}";
     document.head.appendChild(st);
-    function hide() { if (box) box.style.display = "none"; sel = -1; }
+    function hide() { if (box) box.style.display = "none"; sel = -1; edit = false; }
     function shown() { return box && box.style.display === "block"; }
     function place() {
         // দেখা যাচ্ছে যেটুকু (মোবাইলে কিবোর্ড বাদ দিয়ে) শুধু তার ভেতরেই বসে
         var r = inp.getBoundingClientRect(), vv = window.visualViewport, L = vv ? vv.offsetLeft : 0, T = vv ? vv.offsetTop : 0, vw = vv ? vv.width : window.innerWidth, vh = vv ? vv.height : window.innerHeight;
-        if (r.bottom < T || r.top > T + vh) { hide(); return; }
+        if (!edit && (r.bottom < T || r.top > T + vh)) { hide(); return; }
         var w = Math.min(Math.max(r.width, 320), vw - 12), below = T + vh - r.bottom - 10, above = r.top - T - 10, up = below < 200 && above > below;
         box.style.width = w + "px"; box.style.left = Math.max(L + 6, Math.min(r.left, L + vw - w - 6)) + "px";
         box.style.maxHeight = Math.max(120, Math.min(340, up ? above : below)) + "px";
-        box.style.top = (up ? Math.max(T + 4, r.top - 4 - box.offsetHeight) : r.bottom + 4) + "px";
+        var tp = up ? r.top - 4 - box.offsetHeight : r.bottom + 4;
+        box.style.top = Math.max(T + 4, Math.min(tp, T + vh - box.offsetHeight - 4)) + "px";
     }
     function render(q) {
         q = String(q || "").trim().toLowerCase();
@@ -5170,23 +5200,39 @@ function wardForArea(v) {
         ks.forEach(function (w) {
             WARD_AREAS[w].forEach(function (a) { known[String(a).trim().toLowerCase()] = 1; });
             var list = WARD_AREAS[w].filter(function (a) { return !q || String(a).toLowerCase().indexOf(q) >= 0; });
-            if (list.length) h += '<div class="ar-h' + (w === cw ? " on" : "") + '">🏘️ ওয়ার্ড নং ' + escHtml(w) + (w === cw ? " ✓" : "") + '</div><div class="ar-l">' + list.map(function (a) { return chip(w, a); }).join("") + '</div>';
+            var hd = '<div class="ar-h' + (w === cw ? " on" : "") + '">🏘️ ' + escHtml(wardLbl(w)) + (w === cw ? " ✓" : "") + '</div>';
+            if (edit) h += hd + (WARD_AREAS[w].length ? '<div class="ar-l">' + WARD_AREAS[w].map(function (a) { return '<span class="ar-e">' + escHtml(a) + '<button type="button" class="ar-x" title="তালিকা থেকে সরান" data-w="' + escAttr(w) + '" data-a="' + escAttr(a) + '">✕</button></span>'; }).join("") + '</div>' : '<div class="ar-n">এখনো কোনো এলাকা নেই</div>') +
+                '<div class="ar-f"><input type="text" autocomplete="off" maxlength="60" placeholder="' + escAttr(wardLbl(w)) + '-এ নতুন এলাকা" data-w="' + escAttr(w) + '"><button type="button" class="ar-add">＋ যোগ</button></div>';
+            else if (list.length) h += hd + '<div class="ar-l">' + list.map(function (a) { return chip(w, a); }).join("") + '</div>';
         });
         // আগে হাতে লেখা এলাকা, যেগুলো কোনো ওয়ার্ডের তালিকায় নেই
         var other = [], seen = {};
         DB.forEach(function (c) { var a = String(c.area || "").trim(), k = a.toLowerCase(); if (a.length < 2 || known[k] || seen[k] || (q && k.indexOf(q) < 0)) return; seen[k] = 1; other.push(a); });
-        if (other.length) h += '<div class="ar-h">📍 অন্যান্য (ওয়ার্ডের তালিকায় নেই)</div><div class="ar-l">' + other.sort().map(function (a) { return chip("", a); }).join("") + '</div>';
-        box.innerHTML = h || '<div class="ar-n">এই নামে কোনো এলাকা নেই। চাইলে এভাবেই লিখে রাখতে পারেন।</div>';
+        if (other.length && !edit) h += '<div class="ar-h">📍 অন্যান্য (ওয়ার্ডের তালিকায় নেই)</div><div class="ar-l">' + other.sort().map(function (a) { return chip("", a); }).join("") + '</div>';
+        var bar = isPrivileged() ? '<div class="ar-b"><span>' + escHtml(note || (edit ? "নাম লিখে ＋ যোগ চাপুন" : "এলাকা বেছে নিন")) + '</span><button type="button" class="ar-ed' + (edit ? " done" : "") + '">' + (edit ? "✔ শেষ" : "✏️ Edit") + '</button></div>' : "";
+        box.classList.toggle("has-b", !!bar); note = "";
+        box.innerHTML = bar + (h || '<div class="ar-n">এই নামে কোনো এলাকা নেই। চাইলে এভাবেই লিখে রাখতে পারেন।</div>');
         sel = -1;
     }
     function open(q) {
         if (inp.readOnly || document.body.classList.contains("user-view")) return;
         if (!box) {
             box = document.createElement("div"); box.id = "arPick"; document.body.appendChild(box);
-            box.addEventListener("mousedown", function (e) { e.preventDefault(); });
-            box.addEventListener("click", function (e) { var b = e.target.closest(".ar-a"); if (b) pick(b); });
+            box.addEventListener("mousedown", function (e) { if (e.target.tagName !== "INPUT") e.preventDefault(); });
+            box.addEventListener("click", function (e) {
+                var b = e.target.closest("button"); if (!b) return;
+                if (b.classList.contains("ar-a")) pick(b);
+                else if (b.classList.contains("ar-ed")) { edit = !edit; if (!edit) inp.focus(); render(""); box.scrollTop = 0; place(); }
+                else if (b.classList.contains("ar-add")) addArea(b.parentNode.querySelector("input"));
+                else if (b.classList.contains("ar-x")) delArea(b.getAttribute("data-w"), b.getAttribute("data-a"));
+            });
+            box.addEventListener("keydown", function (e) {
+                if (e.target.tagName !== "INPUT") return;
+                if (e.key === "Enter") { e.preventDefault(); addArea(e.target); } else if (e.key === "Escape") { e.stopPropagation(); hide(); }
+            });
+            document.addEventListener("mousedown", function (e) { if (edit && shown() && !busy && e.target !== inp && !box.contains(e.target) && !e.target.closest("#popBg")) hide(); });
         }
-        render(q); box.style.display = "block"; box.scrollTop = 0; place();
+        edit = false; render(q); box.style.display = "block"; box.scrollTop = 0; place();
     }
     function pick(b) {
         var w = b.getAttribute("data-w");
@@ -5194,10 +5240,42 @@ function wardForArea(v) {
         if (w) document.getElementById("fWard").value = w;
         hide(); fCheck();
     }
-    inp.addEventListener("focus", function () { open(""); });
+    // অন্য কেউ এর মধ্যে তালিকা বদলে থাকলে সেটা যেন না মোছে: আগে সার্ভারের তালিকা এনে তার ওপর বদল বসায়
+    function change(w, fn, ok) {
+        if (busy || !isPrivileged() || stNeedOnline()) return;
+        busy = true; var old = WARD_AREAS, top = box.scrollTop;
+        fsdb.collection("settings").doc("site").get().then(function (sn) {
+            var d = sn.exists ? sn.data() : {}, W = {}, src = d.wards && Object.keys(d.wards).length ? wardsUpgrade(d.wards, d.wardsFix) : old;
+            Object.keys(src).forEach(function (k) { W[k] = src[k].slice(); });
+            if (!W[w]) W[w] = [];
+            fn(W[w]); WARD_AREAS = W;
+            return stPersist();
+        }).then(function () { note = ok; }, function (e) {
+            WARD_AREAS = old;
+            if (e && e.code === "permission-denied") showPop("🔒 Firebase Rules-এ Admin-এর এলাকা বদলানোর অনুমতি এখনো দেওয়া নেই। Coder-কে জানান।", "error"); else stFail(e);
+        }).then(function () {
+            busy = false; if (!shown() || !edit) return;
+            render(""); box.scrollTop = top;
+            var f = Array.prototype.filter.call(box.querySelectorAll(".ar-f input"), function (x) { return x.getAttribute("data-w") === w; })[0];
+            if (f && window.innerWidth > 860) f.focus({ preventScroll: true });
+        });
+    }
+    function addArea(f) {
+        var w = f.getAttribute("data-w"), v = f.value.trim().replace(/\s+/g, " "); if (!v) { f.focus(); return; }
+        var same = function (a) { return String(a).trim().toLowerCase() === v.toLowerCase(); };
+        if (WARD_AREAS[w].some(same)) { showPop(escHtml(v) + " এই ওয়ার্ডে আগেই আছে।", "warning"); return; }
+        var o = Object.keys(WARD_AREAS).filter(function (k) { return WARD_AREAS[k].some(same); })[0];
+        if (o && !confirm('"' + v + '" ' + wardLbl(o) + "-এ আগেই আছে। " + wardLbl(w) + "-এও যোগ করবেন?")) return;
+        change(w, function (l) { if (!l.some(same)) l.push(v); }, "✅ " + v + " যোগ হয়েছে");
+    }
+    function delArea(w, a) {
+        if (!confirm('"' + a + '" ' + wardLbl(w) + "-এর তালিকা থেকে সরাবেন?\n(গ্রাহকদের ডাটা মোছা হবে না)")) return;
+        change(w, function (l) { var i = l.indexOf(a); if (i >= 0) l.splice(i, 1); }, "🗑 " + a + " সরানো হয়েছে");
+    }
+    inp.addEventListener("focus", function () { if (!(edit && shown())) open(""); });
     inp.addEventListener("click", function () { if (!shown()) open(""); });
     inp.addEventListener("input", function () { open(inp.value); });
-    inp.addEventListener("blur", function () { setTimeout(function () { if (document.activeElement !== inp) hide(); }, 150); });
+    inp.addEventListener("blur", function () { setTimeout(function () { if (document.activeElement !== inp && !edit) hide(); }, 150); });
     inp.addEventListener("keydown", function (e) {
         if (!shown()) return;
         if (e.key === "Escape") { hide(); e.stopPropagation(); return; }
@@ -5211,7 +5289,7 @@ function wardForArea(v) {
     if (window.visualViewport) ["resize", "scroll"].forEach(function (n) { window.visualViewport.addEventListener(n, function () { if (shown()) place(); }); });
     document.addEventListener("scroll", function (e) { if (shown() && e.target !== box) place(); }, true);
 })();
-        function sync2(s, m) { var el = document.getElementById("syncBadge"); el.className = s; var icons = { synced: '<span class="sb-dot"></span>', syncing: "↻", error: "✕" }; var subs = { synced: "Live sync", syncing: "Please wait", error: "Check connection" }; var mains = { synced: "Connected", syncing: "Syncing", error: "Disconnected" }; el.innerHTML = '<span class="sb-icon">' + icons[s] + '</span><span><span style="display:block;font-size:12px;font-weight:600">' + mains[s] + '</span><span class="sb-sub">' + subs[s] + '</span></span>'; }
+        function sync2(s, m) { var el = document.getElementById("syncBadge"); el.className = s; el.title = s === "synced" ? "সার্ভারের সাথে সংযুক্ত" : s === "syncing" ? "সিঙ্ক হচ্ছে" : "সংযোগ নেই"; var icons = { synced: '<span class="sb-dot"></span>', syncing: "↻", error: "✕" }; var subs = { synced: "Live sync", syncing: "Please wait", error: "Check connection" }; var mains = { synced: "Connected", syncing: "Syncing", error: "Disconnected" }; el.innerHTML = '<span class="sb-icon">' + icons[s] + '</span><span><span style="display:block;font-size:12px;font-weight:600">' + mains[s] + '</span><span class="sb-sub">' + subs[s] + '</span></span>'; }
         function flat(o) { var f = {}; Object.keys(o).forEach(function (k) { f[k] = (o[k] == null) ? "" : o[k]; }); return f; }
         function nowStr() { var d = new Date(); return d.toLocaleDateString("en-GB") + ", " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }); }
         var FIELD_LABELS = { name: "নাম", login: "লগইন ID", pass: "পাসওয়ার্ড", mobile: "মোবাইল", recharge: "রিচার্জ", nid: "NID", dob: "জন্ম তারিখ", house: "বাসা নং", area: "এলাকা", ward: "ওয়ার্ড নং", thana: "থানা", conn: "সংযোগ তারিখ", remark: "মন্তব্য", customer_type: "গ্রাহক ধরন", package_type: "প্যাকেজ", splitter_type: "Splitter", totalPrice: "মোট মূল্য", eRm: "রাউটার মডেল", eRq: "রাউটার সংখ্যা", eRs: "রাউটার Serial", eRp: "রাউটার মূল্য", eC1m: "ক্যাবল১ মডেল", eC1q: "ক্যাবল১ সংখ্যা", eC1s: "ক্যাবল১ Serial", eC1p: "ক্যাবল১ মূল্য", eC2m: "ক্যাবল২ মডেল", eC2q: "ক্যাবল২ সংখ্যা", eC2s: "ক্যাবল২ Serial", eC2p: "ক্যাবল২ মূল্য", eOm: "ONU মডেল", eOq: "ONU সংখ্যা", eOs: "ONU Serial", eOp: "ONU মূল্য", eTq: "TJ Box সংখ্যা", eTs: "TJ Box (2) সংখ্যা", eTsSerial: "TJ Box (2) Serial", eTp: "TJ Box (2) মূল্য", eTsB: "TJ Box (4/8) Serial", eTpB: "TJ Box (4/8) মূল্য", eTm: "ONU মডেল", eROm: "Replace ONU মডেল", eROq: "Replace ONU সংখ্যা", eROs: "Replace ONU Serial", eROp: "Replace ONU মূল্য", eSq: "Splitter সংখ্যা", eT4: "TJ Box (4) সংখ্যা", eT8: "TJ Box (8) সংখ্যা", ePm: "প্যাচকোড মডেল", ePq: "প্যাচকোড সংখ্যা", ePs: "প্যাচকোড Serial", ePp: "প্যাচকোড মূল্য", eSs: "Splitter Serial", eSp: "Splitter মূল্য", porishod: "পরিশোধ", totPrice: "বাকি" };
@@ -5225,7 +5303,7 @@ function wardForArea(v) {
             var settled = false, offline = !navigator.onLine;
             _pendingW++; if (window.updNet) updNet();
             var p = op();
-            var finish = function (ok) { if (!settled) { settled = true; clearTimeout(t); if (cb) cb(ok); return true; } return false; };
+            var finish = function (ok) { if (!settled) { settled = true; clearTimeout(t); if (document.getElementById("syncBadge").className === "syncing") sync2(ok ? "synced" : "error", ""); if (cb) cb(ok); return true; } return false; };
             var t = setTimeout(function () {
                 if (finish(true) && !navigator.onLine) showPop("📴 অফলাইনে সেভ হয়েছে। ইন্টারনেট এলে নিজে সিঙ্ক হবে।", "info");
                 else if (settled && navigator.onLine) { /* ধীর নেটে আগেই সফল ধরা হয়েছে */ }
@@ -5294,7 +5372,7 @@ function wardForArea(v) {
         function nextId() { var all = DB.concat(TRASH).concat(PENDING), max = 0; for (var i = 0; i < all.length; i++) { var n = Number(all[i].id) || 0; if (n > max) max = n; } return String(max + 1).padStart(4, "0"); }
         function updateBadges() {
             document.getElementById("sBadgeList").textContent = DB.length;
-            var sbTot = document.getElementById("sbTot"); if (sbTot) sbTot.textContent = DB.length;
+            var nt = document.getElementById("navTot"); if (nt) nt.textContent = DB.length; var sbTot = document.getElementById("sbTot"); if (sbTot) sbTot.textContent = DB.length;
             var pc = PENDING.length;
             document.getElementById("sBadgePend").textContent = pc;
             var ec = EREQS.length;
@@ -6334,6 +6412,12 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
         document.getElementById("lbtn").addEventListener("click", doGoogleLogin);
         document.getElementById("tbSearch").addEventListener("keydown", function (e) { if (e.key === "Enter") doTopSearch(this.value); });
 
+        // "/" চাপলে সার্চ ঘরে যায় (অন্য কোনো ঘরে লেখার সময় নয়)
+        document.addEventListener("keydown", function (e) {
+            if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || !currentUser || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || "")) || document.querySelector(".pop-bg.on")) return;
+            e.preventDefault(); document.getElementById("tbSearch").focus();
+        });
+
         // ─── HOMEPAGE ───
         var _charts = {};
         function showHome() {
@@ -7253,11 +7337,12 @@ function siteApply() {
     var th = document.getElementById("fThana"); if (th && (!th.value || th.value === th.getAttribute("value"))) { th.value = SITE.thana; th.setAttribute("value", SITE.thana); }
     siteFillWardSelect(); updateAreaDatalist(""); ptRender();
 }
+function wardLbl(k) { return /^ward/i.test(k) ? k : "Ward " + k; }
 function siteFillWardSelect() {
     var sel = document.getElementById("fWard"); if (!sel) return;
     var cv = sel.value, ks = Object.keys(WARD_AREAS).sort();
-    sel.innerHTML = '<option value="">-- Please select --</option>' + ks.map(function (k) { return '<option value="' + escHtml(k) + '">' + escHtml(k) + '</option>'; }).join("");
-    if (cv && ks.indexOf(cv) < 0) sel.innerHTML += '<option value="' + escHtml(cv) + '">' + escHtml(cv) + '</option>';
+    sel.innerHTML = '<option value="">-- Please select --</option>' + ks.map(function (k) { return '<option value="' + escHtml(k) + '">' + escHtml(wardLbl(k)) + '</option>'; }).join("");
+    if (cv && ks.indexOf(cv) < 0) sel.innerHTML += '<option value="' + escHtml(cv) + '">' + escHtml(wardLbl(cv)) + '</option>';
     sel.value = cv;
 }
 // ── প্যাকেজ ও দাম (n = Mbps, p = মাসিক টাকা)। Coder/Admin ফর্মের ✏️ থেকে বদলালে settings/site-এ সেভ হয় ──
@@ -7384,7 +7469,7 @@ function renderSiteWards() {
 function stNeedOnline() { if (!navigator.onLine) { showPop("📴 ইন্টারনেট ছাড়া এটা করা যাবে না।", "warning"); return true; } return false; }
 function stPersist(okMsg) {
     // শুধু wards ফিল্ড বদলায়, বাকি সেটিংস অক্ষত
-    return fsdb.collection("settings").doc("site").set({ wards: WARD_AREAS, wardsFix: 1 }, { merge: true }).then(function () {
+    return fsdb.collection("settings").doc("site").set({ wards: WARD_AREAS, wardsFix: 1 }, { mergeFields: ["wards", "wardsFix"] }).then(function () {
         try { var c = JSON.parse(localStorage.getItem("agniSite") || "{}"); c.wards = WARD_AREAS; c.wardsFix = 1; localStorage.setItem("agniSite", JSON.stringify(c)); } catch (e) { }
         siteFillWardSelect(); updateAreaDatalist(""); renderSiteWards(); if (okMsg) showPop(okMsg, "success");
     });
@@ -7496,7 +7581,7 @@ window.addEventListener("load", function () {
     <!--clean autocomplete সিস্টেম-->
     <script>
         // ── অ্যাপের সংস্করণ: নতুন আপডেট দিলে নিচের দুটো মান বদলান ──
-        var APP_VERSION = "2.3.9";
+        var APP_VERSION = "2.4.1";
         var APP_DATE = "2026-12-23";
         (function () {
             function fill() {
