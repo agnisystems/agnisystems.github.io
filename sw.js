@@ -1,9 +1,8 @@
 // Agni Systems — Service Worker (অফলাইনে অ্যাপ চালানোর জন্য)
 // অ্যাপ আপডেট দিলে নিচের VERSION সংখ্যা বাড়ান।
-var VERSION = "agni-v9";
+var VERSION = "agni-v10";
 var CORE = ["./", "index.html", "manifest.json", "agni-patch.js", "logo.png", "encrypted.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 var CDN = [
-  "https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js",
   "https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js",
   "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js",
   "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js",
