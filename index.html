@@ -4028,6 +4028,7 @@
         <!-- DATA LIST (ফুল পেজ) -->
         <div id="listPage" class="pg">
             <div class="pg-h"><h2>Data List</h2><span id="dlCnt"></span><span class="pg-sp"></span>
+                <button type="button" class="pg-b red" id="dlAllDel" style="display:none" onclick="deleteAllData()">Delete All Users</button>
                 <button type="button" class="pg-b" id="dlExp" onclick="dlExport('xlsx')"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10.500l5 5 5-5M4 20h16"/></svg>Excel</button>
                 <button type="button" class="pg-b" id="dlCsv" onclick="dlExport('csv')"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10.500l5 5 5-5M4 20h16"/></svg>CSV</button>
                 <button type="button" class="pg-b" id="dlPrt" onclick="dlPrint()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6Z"/></svg>Print / PDF</button></div>
@@ -4039,7 +4040,7 @@
             <div class="dl-fl" id="dlFl"><select id="dlSt" aria-label="Status"></select><select id="dlWard" aria-label="Ward"></select><select id="dlArea" aria-label="Area"></select><select id="dlPkg" aria-label="Package"></select><select id="dlTyp" aria-label="Type"></select><label><input type="checkbox" id="dlDue"> Due only</label><button type="button" class="pg-b" id="dlReset">Reset</button></div>
             <div class="dl-sel" id="dlSel"><span id="dlSelN"></span><span class="pg-sp"></span><button type="button" class="pg-b red" id="dlSelDel">Move to Trash</button><button type="button" class="pg-b" id="dlSelClr">Clear</button></div>
             <div class="dl-w" id="dlWrap"></div>
-            <div class="dl-ft"><span id="dlInfo"></span><span class="pg-sp"></span><button type="button" class="pg-b red" id="dlAllDel" style="display:none" onclick="deleteAllData()">Delete All</button><div class="dl-pg" id="dlPages"></div></div>
+            <div class="dl-ft"><span id="dlInfo"></span><span class="pg-sp"></span><div class="dl-pg" id="dlPages"></div></div>
             <iframe id="dlFrame" title="Print" aria-hidden="true" tabindex="-1" style="position:fixed;left:-9999px;top:0;width:1100px;height:700px;border:0;visibility:hidden"></iframe>
         </div>
 
@@ -4807,6 +4808,20 @@
         </div>
     </div>
 
+    <div class="pop-bg" id="daBg" style="z-index:3000">
+        <div class="pop" style="max-width:460px;width:96vw">
+            <div class="pop-hdr"><h3>Delete All Users</h3><button class="pop-x" onclick="daClose()">✕</button></div>
+            <div class="pop-body">
+                <div style="font-size:15px;margin-bottom:12px">Data List-এর <b id="daN"></b> জন গ্রাহকের সবাই মুছে যাবে।</div>
+                <label class="ai-o"><input type="radio" name="daM" value="trash" checked onchange="daUpd()"><span><b>Trash-এ পাঠান</b><br>পরে Restore All দিয়ে ফেরানো যাবে।</span></label>
+                <label class="ai-o"><input type="radio" name="daM" value="ever" onchange="daUpd()"><span><b>চিরতরে মুছুন</b><br>সাইট থেকে আর ফেরানো যাবে না।</span></label>
+                <div class="ai-s" style="margin:10px 0">মোছার আগে সব তথ্যের একটা JSON কপি নিজে ডাউনলোড হবে। Sales Bill ও Gmail ইউজার মুছবে না।</div>
+                <label for="daT" style="display:block;font-size:13.5px;margin-bottom:5px">নিশ্চিত করতে <b>DELETE</b> লিখুন</label>
+                <input id="daT" autocomplete="off" autocapitalize="characters" spellcheck="false" oninput="daUpd()" style="width:100%;box-sizing:border-box;height:42px;padding:0 12px;border:1px solid rgba(100,116,139,.5);border-radius:8px;background:#fff;color:#0f172a;font-size:16px">
+            </div>
+            <div class="pop-foot"><button class="pbtn grey" onclick="daClose()">Cancel</button><button class="pbtn red" id="daGo" onclick="daRun()"></button></div>
+        </div>
+    </div>
     <div class="pop-bg" id="aiBg" style="z-index:3000">
         <div class="pop" style="max-width:680px;width:96vw">
             <div class="pop-hdr"><h3>Import Customers</h3><button class="pop-x" onclick="aiClose()">✕</button></div>
@@ -7531,27 +7546,33 @@ document.getElementById("areaTotalBadge").textContent = DB.length + " জন";
 
 
         // ── Coder: Delete All ──
-        function deleteAllData() {
-            if (!currentUser || currentUser.role !== "coder") return;
+        var _daBusy = false;
+        function deleteAllData() { if (isCoderUser() && !stNeedOnline()) cloudSync(daOpen); }
+        function daOpen() {
+            if (!_dataReady) { showPop("⏳ গ্রাহক তালিকা এখনো লোড হয়নি। একটু পরে আবার চেষ্টা করুন।", "warning"); return; }
             if (!DB.length) { showPop("কোনো ডাটা নেই।", "warning"); return; }
-            if (!confirm("⚠️ সব " + DB.length + " টি ডাটা Trash-এ পাঠাবেন?")) return;
-            var items = DB.slice();
-            var done = 0;
-            items.forEach(function (rec) {
-                var id = rec.id;
-                TRASH.push(rec);
-                fbSet("trash", id, rec, function () { });
-                fbDel("customers", id, function () {
-                    done++;
-                    if (done === items.length) {
-                        DB = [];
-                        updateBadges();
-                        showPop("🗑️ সব " + done + " টি Trash-এ পাঠানো হয়েছে।\n♻ Trash থেকে Restore করতে পারবেন।", "success");
-                        closeLP();
-                        goDisabled();
-                    }
-                });
-            });
+            document.getElementById("daN").textContent = DB.length; document.getElementById("daT").value = ""; document.querySelector('[name="daM"][value="trash"]').checked = true;
+            daUpd(); document.getElementById("daBg").classList.add("on");
+        }
+        function daEver() { return document.querySelector('[name="daM"]:checked').value === "ever"; }
+        function daUpd() { var g = document.getElementById("daGo"), ok = document.getElementById("daT").value.trim().toUpperCase() === "DELETE" && !_daBusy; g.disabled = !ok; g.style.opacity = ok ? "" : ".5"; if (!_daBusy) g.textContent = daEver() ? "চিরতরে মুছুন" : "Trash-এ পাঠান"; }
+        function daClose() { if (!_daBusy) document.getElementById("daBg").classList.remove("on"); }
+        // অনেক রেকর্ড ভাগে ভাগে লেখে। প্রতিটা ভাগ একসাথে সফল বা একসাথে ব্যর্থ হয়, তাই মাঝপথে কারও তথ্য হারায় না
+        function batchAll(items, size, fn, prog) {
+            var ok = 0, step = function () { if (ok >= items.length) return Promise.resolve(ok); if (prog) prog(ok); var p = items.slice(ok, ok + size), b = fsdb.batch(); p.forEach(function (x) { fn(b, x); }); return b.commit().then(function () { ok += p.length; return step(); }); };
+            return step().catch(function (e) { e.done = ok; throw e; });
+        }
+        function daRun() {
+            if (_daBusy || !isCoderUser() || stNeedOnline() || document.getElementById("daT").value.trim().toUpperCase() !== "DELETE") return;
+            var ever = daEver(), items = DB.slice(), g = document.getElementById("daGo"), cu = fsdb.collection("customers"), tr = fsdb.collection("trash");
+            doExport(); closePop(); _daBusy = true; daUpd();
+            var end = function (e) {
+                _daBusy = false; daClose(); DL.sel = {}; curId = null;
+                cloudSync(function () { updateBadges(); showList(); });
+                if (!e) showPop(ever ? "🗑️ " + items.length + " জন চিরতরে মুছে গেছে।" : "🗑️ " + items.length + " জন Trash-এ গেছে।\nTrash-এ থাকা ID ফাইল থেকে Import হয় না। আবার Import করতে চাইলে আগে Trash খালি করুন।", "success");
+                else { console.error(e); showPop((e.done || 0) + " / " + items.length + " জন মোছা হয়েছে, তারপর আটকে গেছে (" + escHtml(e.code || e.message || "") + ")। আবার চেষ্টা করলে বাকিগুলো মুছবে।", "error"); }
+            };
+            batchAll(items, ever ? 400 : 100, function (b, c) { var id = String(c.id); if (!ever) b.set(tr.doc(id), flat(c)); b.delete(cu.doc(id)); }, function (n) { g.textContent = "মুছছে " + n + " / " + items.length; }).then(function () { end(); }, end);
         }
 
         // ── Coder: Empty Trash ──
@@ -7668,28 +7689,18 @@ document.getElementById("areaTotalBadge").textContent = DB.length + " জন";
         }
 
         // ── Coder: Restore All Trash ──
-        function restoreAllTrash() {
+        function restoreAllTrash() { if (isCoderUser() && !stNeedOnline()) cloudSync(restoreAllNow); }   // আগে সর্বশেষ তালিকা আনে, যাতে নতুন গ্রাহকের ID-র উপর কিছু না বসে
+        function restoreAllNow() {
             if (!currentUser || currentUser.role !== "coder") return;
             if (!TRASH.length) { showPop("Trash খালি।", "info"); return; }
             if (!confirm("Trash-এর সব " + TRASH.length + " টি রেকর্ড Restore করবেন?")) return;
-            var items = TRASH.slice();
-            var done = 0;
-            items.forEach(function (rec) {
-                var oldId = rec.id, newId = nextId(), nr = {};
-                Object.keys(rec).forEach(function (k) { nr[k] = rec[k]; });
-                nr.id = newId;
-                fbSet("customers", newId, nr, function () { });
-                fbDel("trash", oldId, function () { });
-                for (var i = 0; i < TRASH.length; i++) { if (String(TRASH[i].id) === String(oldId)) { TRASH.splice(i, 1); break; } }
-                DB.push(nr);
-                done++;
-                if (done === items.length) {
-                    DB.sort(function (a, b) { return (Number(a.id) || 0) - (Number(b.id) || 0); });
-                    updateBadges();
-                    showPop("♻ সব " + done + " টি Restore হয়েছে।", "success");
-                    closeLP();
-                }
-            });
+            // আগের ID খালি থাকলে সেটাই থাকে, অন্য কেউ নিয়ে থাকলে তবেই নতুন ID
+            var used = {}, max = 0, see = function (id) { used[String(id)] = 1; max = Math.max(max, Number(id) || 0); }; DB.concat(PENDING, TRASH).forEach(function (c) { see(c.id); }); used = {}; DB.concat(PENDING).forEach(function (c) { used[String(c.id)] = 1; });
+            var moved = 0, jobs = TRASH.map(function (rec) { var nr = Object.assign({}, rec); if (used[String(rec.id)]) { nr.id = String(++max).padStart(4, "0"); moved++; } used[String(nr.id)] = 1; return { old: String(rec.id), r: nr }; });
+            closeLP(); showPop("♻ Restore হচ্ছে...", "info");
+            batchAll(jobs, 100, function (b, j) { b.set(fsdb.collection("customers").doc(String(j.r.id)), flat(j.r)); b.delete(fsdb.collection("trash").doc(j.old)); }).then(function () {
+                cloudSync(function () { updateBadges(); if (pgNow() === "list") dlRender(); }); showPop("♻ সব " + jobs.length + " টি Restore হয়েছে।" + (moved ? "\n" + moved + " জনের আগের ID অন্যের হয়ে গেছে, তাই নতুন ID হয়েছে।" : ""), "success");
+            }, function (e) { cloudSync(function () { updateBadges(); }); showPop((e.done || 0) + " / " + jobs.length + " টি Restore হয়েছে, তারপর আটকে গেছে। আবার চেষ্টা করুন।", "error"); });
         }
 
 
@@ -8520,7 +8531,7 @@ window.addEventListener("load", function () {
     <!--clean autocomplete সিস্টেম-->
     <script>
         // ── অ্যাপের সংস্করণ: নতুন আপডেট দিলে নিচের দুটো মান বদলান ──
-        var APP_VERSION = "2.7.1";
+        var APP_VERSION = "2.7.2";
         var APP_DATE = "2026-12-23";
         (function () {
             function fill() {
