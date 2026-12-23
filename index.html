@@ -5057,7 +5057,7 @@
         var DB = [], TRASH = [], PENDING = [], EREQS = [], cur = -1, curId = null, pageMode = "disabled";
 var _vpBackState = null;
 var _fullPageBack = null;
-        var EQ = ["eRm", "eRq", "eRs", "eRp", "eC1m", "eC1q", "eC1s", "eC1p", "eC2m", "eC2q", "eC2s", "eC2p", "eTm", "eOq", "eOs", "eOp", "eTs", "eTp", "eT4", "eT8", "eTsB", "eTpB", "eROm", "eROq", "eROs", "eROp", "eSq", "eSs", "eSp"];
+        var EQ = ["eRm", "eRq", "eRs", "eRp", "eC1m", "eC1q", "eC1s", "eC1p", "eC2m", "eC2q", "eC2s", "eC2p", "eTm", "eOq", "eOs", "eOp", "eTs", "eTp", "eT4", "eT8", "eTsB", "eTpB", "eROm", "eROq", "eROs", "eROp", "eSq", "eSs", "eSp", "eTsSerial"];
 // ─── WARD ↔ AREA MAP (পঞ্চগড় পৌরসভা) ───
 var WARD_AREAS = {
     "01": ["Dokarpara", "Mithapur", "কায়েত পাড়া", "Molani Bodapara"],
@@ -6923,7 +6923,7 @@ function _mg0skip() { return 0; }
 
 // ═══════ এডিট মোড: কী বদলাচ্ছে তা স্পষ্ট দেখানো ═══════
 var _snap = null, _dirtyN = 0;
-var FM_TEXT = ["fId", "fName", "fLogin", "fPass", "fMob", "fRch", "fNid", "fDob", "fHouse", "fArea", "fThana", "fConn", "fRem", "fPorishod", "fWard"].concat(EQ, ["eTsSerial"]);
+var FM_TEXT = ["fId", "fName", "fLogin", "fPass", "fMob", "fRch", "fNid", "fDob", "fHouse", "fArea", "fThana", "fConn", "fRem", "fPorishod", "fWard"].concat(EQ);
 function fVals() {
     var v = {}; FM_TEXT.forEach(function (id) { var e = document.getElementById(id); if (e) v[id] = e.value; });
     var ct = document.querySelector('[name="ct"]:checked'); v.ct = ct ? ct.value : "";
@@ -6973,6 +6973,14 @@ function fRevert() {
     if (rec) { fSet(rec); fSnap(); }
 }
 window.addEventListener("beforeunload", function (e) { if (_dirtyN > 0) { e.preventDefault(); e.returnValue = ""; } });
+// ── সংখ্যার ঘর: শুধু সংখ্যা লিখলে শেষে একক বসে। ক্যাবল = M (মিটার), বাকি সব = P (পিস) ──
+var QTY_UNIT = { eRq: "P", eC1q: "M", eC2q: "M", eOq: "P", eTs: "P", eT4: "P", eT8: "P", eROq: "P", eSq: "P" };
+function qtyFix(id) {
+    var el = document.getElementById(id); if (!el) return;
+    var m = el.value.trim().replace(/[০-৯]/g, function (c) { return "০১২৩৪৫৬৭৮৯".indexOf(c); }).match(/^(\d+(?:\.\d+)?)\s*[PM]?$/i);
+    if (m) el.value = m[1] + " " + QTY_UNIT[id];   // অন্য কিছু লেখা থাকলে হাত দেয় না
+}
+Object.keys(QTY_UNIT).forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener("change", function () { qtyFix(id); }); });
 window.addEventListener("load", function () { var mb = document.getElementById("mgBody"); if (mb) mb.addEventListener("change", mgResUpd); var pg = document.getElementById("page1"); if (pg) { document.getElementById("ptRow").addEventListener("change", ptPick); pg.addEventListener("input", fCheck); pg.addEventListener("change", fCheck); } });
 
 // ── ডুপ্লিকেট লগইন আইডি পেলে: মার্জ করে একটি রেকর্ড রাখা (Admin/Coder) ──
@@ -7350,7 +7358,7 @@ window.addEventListener("load", function () {
     <!--clean autocomplete সিস্টেম-->
     <script>
         // ── অ্যাপের সংস্করণ: নতুন আপডেট দিলে নিচের দুটো মান বদলান ──
-        var APP_VERSION = "2.3.5";
+        var APP_VERSION = "2.3.6";
         var APP_DATE = "2026-12-23";
         (function () {
             function fill() {
