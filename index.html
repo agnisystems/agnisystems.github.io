@@ -3731,6 +3731,62 @@
             #topbar #syncBadge { display: inline-flex !important; padding: 0 2px !important; }
         }
     </style>
+    <style>
+        /* ── সাইডবার (নতুন ডিজাইন) ── */
+        #sidebar { --s-t: rgba(255,255,255,.68); --s-m: rgba(255,255,255,.42); --s-s: #fff; --s-h: rgba(255,255,255,.07); --s-b: rgba(255,255,255,.09); overflow: hidden; box-shadow: none; border-right-color: var(--s-b); }
+        body.lg-light #sidebar { --s-t: #475569; --s-m: #7c8aa0; --s-s: #0f172a; --s-h: #eaeff5; --s-b: #d8e0ea; background: #fff; border-right-color: var(--s-b); box-shadow: none; }
+        html.semi-dark body.lg-light #sidebar { --s-t: rgba(255,255,255,.68); --s-m: rgba(255,255,255,.42); --s-s: #fff; --s-h: rgba(255,255,255,.07); --s-b: rgba(255,255,255,.09); background: #0f172a; }
+        #sidebar .sb-brand { flex-shrink: 0; display: flex; flex-direction: row; align-items: center; gap: 11px; height: 70px; box-sizing: border-box; padding: 0 14px; margin: 0; border-bottom: 1px solid var(--s-b); background: none; cursor: pointer; text-align: left; }
+        #sidebar .sb-logo, #sidebar .sb-brand .sb-logo { width: 58px; height: 42px; box-sizing: border-box; padding: 3px; margin: 0; border-radius: 10px; background: #fff; border: 1px solid var(--s-b); box-shadow: none; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        #sidebar .sb-logo img { width: 100% !important; height: 100% !important; object-fit: contain; }
+        #sidebar .sb-bt { min-width: 0; } #sidebar .sb-brand-txt { font-size: 13.5px; font-weight: 700; line-height: 1.3; letter-spacing: 0; color: var(--s-s); text-align: left; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+        #sidebar .sb-brand-sub { margin: 1px 0 0; font-size: 11px; line-height: 1.3; letter-spacing: 0; color: var(--s-m); text-align: left; }
+        #sidebar .sb-cta { flex-shrink: 0; padding: 14px 12px 4px; } #sidebar .sb-cta:not(:has(.sb-item:not([style*="none"]))) { padding: 0; }
+        #sidebar .sb-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 4px 12px 14px; scrollbar-width: thin; scrollbar-color: var(--s-b) transparent; -webkit-overflow-scrolling: touch; }
+        #sidebar .sb-grp:not(:has(.sb-item:not([style*="none"]))) { display: none; }
+        #sidebar .sb-sec { padding: 14px 10px 6px; margin: 0; font-size: 11.5px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--s-m); }
+        #sidebar #sdAdmin { display: none !important; }
+        #sidebar .sb-item { width: 100%; box-sizing: border-box; min-height: 40px; gap: 11px; margin: 0 0 2px; padding: 0 10px; border: 0; border-radius: 10px; background: none; color: var(--s-t); font: 500 13.5px "Hind Siliguri", sans-serif; text-align: left; cursor: pointer; transition: background .15s, color .15s; }
+        #sidebar .sb-item:hover { background: var(--s-h); color: var(--s-s); }
+        #sidebar .sb-item.active { background: color-mix(in srgb, var(--pri) 17%, transparent); color: var(--s-s); font-weight: 600; } #sidebar .sb-item.active .sb-ico { color: var(--pri); }
+        #sidebar .sb-ico { width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0; }
+        #sidebar .sb-tx { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        #sidebar .sb-badge { margin: 0; min-width: 22px; box-sizing: border-box; padding: 2px 7px; border-radius: 999px; font: 700 11px/1.5 "JetBrains Mono", monospace; text-align: center; background: var(--s-h); color: var(--s-t); }
+        #sidebar .sb-badge.red { background: #dc2626; color: #fff; } #sidebar .sb-badge.gold { background: #f59e0b; color: #1f1300; }
+        #sidebar .sb-item.new-item { min-height: 44px; margin: 0; justify-content: center; gap: 8px; border-radius: 12px; background: var(--pri); color: #fff; font-size: 14.5px; font-weight: 700; } #sidebar .sb-item.new-item:hover { background: var(--pri2); color: #fff; } #sidebar .sb-item.new-item .sb-tx { flex: 0 1 auto; }
+        #sidebar .sb-foot { flex-shrink: 0; display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-top: 1px solid var(--s-b); }
+        #sidebar #sbAvatarCircle { width: 38px; height: 38px; box-sizing: border-box; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+        #sidebar .sb-user { flex: 1 1 auto; min-width: 0; padding: 0; margin: 0; border: 0; background: none; } #sidebar .sb-un { display: flex; align-items: center; gap: 4px; }
+        #sidebar .sb-uname { min-width: 0; font-size: 13.5px; font-weight: 700; color: var(--s-s); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #sidebar #sbVerifiedTick { display: inline-flex; flex-shrink: 0; }
+        #sidebar .sb-urole { margin: 1px 0 0; font-size: 11px; color: var(--s-m); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+        #sidebar .sb-exit { width: 36px; height: 36px; flex-shrink: 0; border: 0; border-radius: 10px; background: none; color: var(--s-m); display: flex; align-items: center; justify-content: center; cursor: pointer; } #sidebar .sb-exit:hover { background: #dc2626; color: #fff; }
+        #sidebar button:focus-visible { outline: 2px solid var(--pri); outline-offset: 1px; }
+        @media screen and (min-width: 861px) {
+            :root { --sb-width: 236px; }
+            #mainContent { margin-left: var(--sb-width); }   /* আগে পেজের বাঁ অংশ সাইডবারের নিচে চাপা পড়ত */
+            html.sb-collapsed #sidebar:hover { width: 236px; }
+            html.sb-collapsed #sidebar:not(:hover) .sb-brand { padding: 0; justify-content: center; } html.sb-collapsed #sidebar:not(:hover) .sb-bt, html.sb-collapsed #sidebar:not(:hover) .sb-tx, html.sb-collapsed #sidebar:not(:hover) .sb-exit { display: none; }
+            html.sb-collapsed #sidebar:not(:hover) .sb-logo { width: 46px !important; }
+            html.sb-collapsed #sidebar:not(:hover) .sb-item { padding: 0; } html.sb-collapsed #sidebar:not(:hover) .sb-scroll { scrollbar-width: none; } html.sb-collapsed #sidebar:not(:hover) .sb-grp + .sb-grp { border-top: 1px solid var(--s-b); margin-top: 8px; padding-top: 8px; }
+            html.sb-collapsed #sidebar:not(:hover) .sb-foot { justify-content: center; padding: 11px 0; }
+        }
+        @media (max-width: 860px) {
+            #sidebar { width: min(300px, 85vw); } #sidebar .sb-brand { padding-left: 66px; } #sidebar .sb-item { min-height: 44px; font-size: 14.5px; }
+        }
+    </style>
+    <style>
+        /* ── হোমের নিচের অংশ: ফাঁকা জায়গা ভরাট ── */
+        .hx-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; } .hx-side .hm-isp-card { padding: 15px 16px 8px; } .hx-side .hx-grow { flex: 1 1 auto; }
+        .hx-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; } .hx-h .hm-card-title { margin: 0; }
+        .hx-h button { padding: 4px 6px; border: 0; background: none; color: rgba(255,255,255,.55); font: 600 11.5px "Hind Siliguri", sans-serif; cursor: pointer; white-space: nowrap; border-radius: 6px; } .hx-h button:hover { color: var(--pri); }
+        .hx-r { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 6px; border: 0; border-top: 1px solid rgba(255,255,255,.06); background: none; color: #fff; font-family: "Hind Siliguri", sans-serif; text-align: left; cursor: pointer; } .hx-r:first-child { border-top: 0; } .hx-r:hover { background: rgba(255,255,255,.05); }
+        .hx-m { flex: 1 1 auto; min-width: 0; } .hx-m b, .hx-m small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .hx-m b { font-size: 13px; font-weight: 600; } .hx-m small { margin-top: 1px; font-size: 11.5px; color: rgba(255,255,255,.5); }
+        .hx-v { flex-shrink: 0; font-size: 11.5px; color: rgba(255,255,255,.5); } .hx-v.due { font: 700 13px "JetBrains Mono", monospace; color: #f87171; } .hx-e { padding: 14px 6px 16px; font-size: 12.5px; color: rgba(255,255,255,.5); }
+        body.lg-light .hx-h button, body.lg-light .hx-m small, body.lg-light .hx-v, body.lg-light .hx-e { color: #64748b; } body.lg-light .hx-r { color: #1e293b; border-top-color: #eef2f7; } body.lg-light .hx-r:hover { background: #f1f5f9; } body.lg-light .hx-v.due { color: #dc2626; }
+        .hm-wardarea-row > .hm-isp-card { display: flex; flex-direction: column; min-width: 0; } #wardList { flex: 1 1 auto; justify-content: space-between; }
+        #areaList { flex: 1 1 280px; min-height: 280px; height: 0; overflow-y: auto; padding-right: 6px; scrollbar-width: thin; scrollbar-color: rgba(148,163,184,.45) transparent; } #areaList .pkg-item { flex-shrink: 0; }
+        @media (max-width: 860px) { #areaList { flex: none; height: auto; min-height: 0; max-height: 320px; } }
+    </style>
 </head>
 
 <body class="md-disabled">
@@ -3767,86 +3823,57 @@
     </div>
 
     <div id="sidebar">
-        <!-- OLD sb-logo, sb-brand-txt, sb-brand-sub মুছে দিন, নতুন layout: -->
         <div class="sb-brand" onclick="goDisabled();closeSidebar();" title="Home">
-            <div style="display:flex;align-items:center;gap:11px;width:100%;">
-                <div class="sb-logo" id="sbLogo"
-                    style="width:80px;height:50px;border-radius:10px;flex-shrink:0;margin:0;">
-                    <img class="js-logo" src="logo.png" alt="Logo" style="width:78px;height:48px;object-fit:contain;border-radius:6px;"
-                        onerror="this.parentElement.innerHTML='🔥'" />
-                    <span class="sb-home-dot">🏠</span>
-                </div>
-                <div style="flex:1;min-width:0;">
-                    <div class="sb-brand-txt js-brand" style="text-align:left;font-size:12px;letter-spacing:.3px;">AGNI SYSTEMS
-                    </div>
-                    <div class="sb-brand-sub js-brandsub" style="text-align:left;margin-top:1px;font-size:10px;">Management Portal
-                    </div>
-                </div>
+            <div class="sb-logo" id="sbLogo"><img class="js-logo" src="logo.png" alt="Logo" onerror="this.parentElement.innerHTML='🔥'" /></div>
+            <div class="sb-bt">
+                <div class="sb-brand-txt js-brand">AGNI SYSTEMS</div>
+                <div class="sb-brand-sub js-brandsub">Management Portal</div>
             </div>
         </div>
-        <div class="sb-user" style="padding:12px 13px;">
-            <div style="display:flex;align-items:center;gap:10px;">
-                <!-- Avatar circle with initials -->
-                <div id="sbAvatarCircle"
-                    style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0;border:2px solid rgba(99,102,241,.4);">
-                    AA</div>
-                <div style="flex:1;min-width:0;">
-                    <!-- Name + verified tick -->
-                    <div style="display:flex;align-items:center;gap:5px;">
-                        <span class="sb-uname" id="sbUname" style="font-size:13px;">-</span>
-                        <span id="sbVerifiedTick"
-                            style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:16px;height:16px;">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#1d9bf0"
+        <div class="sb-cta">
+            <button type="button" class="sb-item new-item" onclick="startNew();closeSidebar();" title="Add New"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="sb-tx">Add New</span></button>
+        </div>
+        <nav class="sb-scroll" aria-label="মেনু">
+        <div class="sb-grp">
+            <div class="sb-sec">মেইন মেনু</div>
+            <button type="button" class="sb-item" id="sHome" onclick="goDisabled();closeSidebar();" title="Home"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5"/></svg></span><span class="sb-tx">Home</span></button>
+            <button type="button" class="sb-item" onclick="showList();closeSidebar();" title="Data List"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span class="sb-tx">Data List</span><span class="sb-badge green" id="sBadgeList">0</span></button>
+            <button type="button" class="sb-item" onclick="showRecent();closeSidebar();" title="Recently Added"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="sb-tx">Recently Added</span></button>
+            <button type="button" class="sb-item" onclick="showRecentEdits();closeSidebar();" title="Recently Edited"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="sb-tx">Recently Edited</span></button>
+            <button type="button" class="sb-item" id="sMyReqs" style="display:none" onclick="showMyApproved();closeSidebar();" title="Approved"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg></span><span class="sb-tx">Approved</span><span class="sb-badge green" id="sBadgeMyApr">0</span></button>
+            <button type="button" class="sb-item" id="sPend" style="display:none" onclick="showPending();closeSidebar();" title="Pending"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3v4l5 5 5-5V3M7 21v-4l5-5 5 5v4"/></svg></span><span class="sb-tx">Pending</span><span class="sb-badge red" id="sBadgePend">0</span></button>
+            <button type="button" class="sb-item" id="sEditReq" style="display:none" onclick="showEditReqs();closeSidebar();" title="Edit Requests"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4ZM8 9h8M8 12h5"/></svg></span><span class="sb-tx">Edit Requests</span><span class="sb-badge gold" id="sBadgeER">0</span></button>
+        </div>
+        <div class="sb-grp">
+            <div class="sb-sec">ডাটা ও রিপোর্ট</div>
+            <button type="button" class="sb-item" id="sExcel" style="display:none" onclick="doExcel();closeSidebar();" title="Excel Export"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4ZM4 10h16M10 4v16"/></svg></span><span class="sb-tx">Excel Export</span></button>
+            <button type="button" class="sb-item" id="sReport" style="display:none" onclick="openReport();closeSidebar();" title="রিপোর্ট প্রিন্ট"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6Z"/></svg></span><span class="sb-tx">রিপোর্ট প্রিন্ট</span></button>
+            <button type="button" class="sb-item" id="sExport" style="display:none" onclick="doExport();closeSidebar();" title="JSON Export"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></svg></span><span class="sb-tx">JSON Export</span></button>
+            <button type="button" class="sb-item" id="sImport" style="display:none" onclick="doImport();closeSidebar();" title="Import"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 8.5l5-5 5 5M4 20h16"/></svg></span><span class="sb-tx">Import</span></button>
+            <button type="button" class="sb-item" id="sMerge" style="display:none" onclick="openMerge();closeSidebar();" title="ডাটা মার্জ"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v5c0 4 5 3 5 7v4M17 4v5c0 4-5 3-5 7"/></svg></span><span class="sb-tx">ডাটা মার্জ</span></button>
+            <button type="button" class="sb-item" id="sTrash" style="display:none" onclick="showTrash();closeSidebar();" title="Trash"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></span><span class="sb-tx">Trash</span></button>
+        </div>
+        <div class="sb-grp">
+            <div class="sb-div" id="sdAdmin" style="display:none"></div>
+            <div class="sb-sec" id="ssAdmin" style="display:none">Admin</div>
+            <button type="button" class="sb-item" id="sAdmin" style="display:none" onclick="openAdmin();closeSidebar();" title="Gmail Access"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.500-1 8-4 8-9V6ZM9 12l2 2 4-4"/></svg></span><span class="sb-tx">Gmail Access</span></button>
+            <button type="button" class="sb-item" id="sSite" style="display:none" onclick="openSite();closeSidebar();" title="সাইট সেটিংস"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span><span class="sb-tx">সাইট সেটিংস</span></button>
+        </div>
+        </nav>
+        <div class="sb-foot">
+            <div id="sbAvatarCircle">AA</div>
+            <div class="sb-user">
+                <div class="sb-un"><span class="sb-uname" id="sbUname">-</span><span id="sbVerifiedTick"><svg width="15" height="15" viewBox="0 0 24 24" fill="#1d9bf0"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path
                                     d="M12 2l2.4 2.1 3.1-.5 1.1 2.9 2.9 1.1-.5 3.1L23 12l-2.1 2.4.5 3.1-2.9 1.1-1.1 2.9-3.1-.5L12 23l-2.4-2.1-3.1.5-1.1-2.9-2.9-1.1.5-3.1L1 12l2.1-2.4-.5-3.1 2.9-1.1 1.1-2.9 3.1.5z" />
                                 <path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round"
                                     stroke-linejoin="round" fill="none" />
-                            </svg>
-                        </span>
-                    </div>
-                    <div style="display:flex;align-items:center;gap:6px;margin-top:3px;flex-wrap:wrap;">
-
-                        <span class="sb-urole" id="sbUrole" style="font-size:11px;margin:0;">-</span>
-
-                    </div>
-                </div>
+                            </svg></span></div>
+                <div class="sb-urole" id="sbUrole">-</div>
             </div>
+            <button type="button" class="sb-exit" onclick="doLogout()" title="Log out" aria-label="Log out"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
         </div>
-        <div class="sb-sec">মেইন মেনু</div>
-        <div class="sb-item" onclick="goDisabled();closeSidebar();"><span class="sb-ico">🏠</span> Home</div>
-        <div class="sb-item new-item" onclick="startNew();closeSidebar();"><span class="sb-ico">✚</span> Add New</div>
-        <div class="sb-item" onclick="showList();closeSidebar();"><span class="sb-ico">📋</span> Data List <span
-                class="sb-badge green" id="sBadgeList">0</span></div>
-        <div class="sb-item" onclick="showRecent();closeSidebar();"><span class="sb-ico">🆕</span> Recently Added</div>
-        <div class="sb-item" onclick="showRecentEdits();closeSidebar();"><span class="sb-ico">📝</span> Recently Edited</div>
-        <div class="sb-item" id="sMyReqs" style="display:none" onclick="showMyApproved();closeSidebar();"><span
-                class="sb-ico">✅</span> Approved <span class="sb-badge green" id="sBadgeMyApr">0</span></div>
-        <div class="sb-div"></div>
-        <div class="sb-sec">ডাউনলোড</div>
-        <div class="sb-item" id="sExcel" style="display:none" onclick="doExcel();closeSidebar();"><span
-                class="sb-ico">📊</span> Excel Export</div>
-        <div class="sb-item" id="sReport" style="display:none" onclick="openReport();closeSidebar();"><span
-                class="sb-ico">🖨</span> রিপোর্ট প্রিন্ট</div>
-        <div class="sb-item" id="sExport" style="display:none" onclick="doExport();closeSidebar();"><span
-                class="sb-ico">⬇</span> JSON Export</div>
-        <div class="sb-item" id="sImport" style="display:none" onclick="doImport();closeSidebar();"><span
-                class="sb-ico">⬆</span> Import</div>
-        <div class="sb-item" id="sMerge" style="display:none" onclick="openMerge();closeSidebar();"><span class="sb-ico">🔀</span> ডাটা মার্জ</div>
-        <div class="sb-item" id="sTrash" style="display:none" onclick="showTrash();closeSidebar();"><span
-                class="sb-ico">🚮</span> Trash</div>
-        <div class="sb-div" id="sdAdmin" style="display:none"></div>
-        <div class="sb-sec" id="ssAdmin" style="display:none">Admin</div>
-        <div class="sb-item" id="sPend" style="display:none" onclick="showPending();closeSidebar();"><span
-                class="sb-ico">⌛</span> Pending <span class="sb-badge red" id="sBadgePend">0</span></div>
-        <div class="sb-item" id="sEditReq" style="display:none" onclick="showEditReqs();closeSidebar();"><span
-                class="sb-ico">✍🏻</span> Edit Requests <span class="sb-badge gold" id="sBadgeER">0</span></div>
-        <div class="sb-item" id="sAdmin" style="display:none" onclick="openAdmin();closeSidebar();"><span
-                class="sb-ico">⚙</span> Gmail Access</div>
-        <div class="sb-item" id="sSite" style="display:none" onclick="openSite();closeSidebar();"><span
-                class="sb-ico">🛠</span> সাইট সেটিংস</div>
-        <div class="sb-div"></div>
-        <div class="sb-logout"><button onclick="doLogout()">🚪 Log out</button></div>
         <input type="file" id="impFile" accept=".json" style="display:none" />
     </div>
 
@@ -3977,7 +4004,7 @@
                             <div class="hm-card-title">📍 এলাকা ভিত্তিক লাইন</div>
                             <div class="hm-card-badge" id="areaTotalBadge">0 জন</div>
                         </div>
-                        <div class="pkg-list" id="areaList" style="max-height:280px;overflow-y:auto;padding-right:4px"></div>
+                        <div class="pkg-list" id="areaList"></div>
                     </div>
                 </div>
 
@@ -4015,6 +4042,16 @@
                             </thead>
                             <tbody id="recentTbody"></tbody>
                         </table>
+                    </div>
+                </div>
+                <div class="hx-side">
+                    <div class="hm-isp-card">
+                        <div class="hx-h"><div class="hm-card-title">💸 সবচেয়ে বেশি বাকি</div><button type="button" onclick="showBakiList()">সব দেখুন →</button></div>
+                        <div id="hxDue"></div>
+                    </div>
+                    <div class="hm-isp-card hx-grow">
+                        <div class="hx-h"><div class="hm-card-title">📝 সাম্প্রতিক এডিট</div><button type="button" onclick="showRecentEdits()">সব দেখুন →</button></div>
+                        <div id="hxEdit"></div>
                     </div>
                 </div>
             </div>
@@ -5666,17 +5703,36 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             var m = String(e.time || "").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\D+(\d{1,2}):(\d{2}))?/);
             return m ? new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0)).getTime() : 0;
         }
+        function allEdits() {
+            var arr = [];
+            DB.forEach(function (c) {
+                (c.auditLog || []).forEach(function (e) {
+                    if (!e || e.action !== "updated" || (e.changes && !e.changes.length)) return;   // কিছু না বদলে শুধু Save চাপলে ধরা হয় না
+                    arr.push({ id: c.id, name: c.name, mobile: c.mobile, login: c.login, package_type: c.package_type, area: c.area, _e: e, _ms: auditMs(e) });
+                });
+            });
+            return arr.sort(function (a, b) { return b._ms - a._ms; });
+        }
+        // হোমের ডান পাশের দুটি কার্ড: বেশি বাকি ও সাম্প্রতিক এডিট
+        function hxRow(id, name, sub, right, cls) {
+            return '<button type="button" class="hx-r" data-id="' + escAttr(id) + '"><span class="hx-m"><b>' + escHtml(name || "—") + '</b><small>' + sub + '</small></span><span class="hx-v ' + cls + '">' + right + '</span></button>';
+        }
+        function renderHomeSide() {
+            var due = DB.filter(function (c) { return Number(c.totPrice) > 0; }).sort(function (a, b) { return Number(b.totPrice) - Number(a.totPrice); }).slice(0, 4);
+            document.getElementById("hxDue").innerHTML = due.map(function (c) { return hxRow(c.id, c.name, "#" + escHtml(c.id) + (c.mobile ? " · " + escHtml(c.mobile) : ""), "৳" + Number(c.totPrice), "due"); }).join("") || '<div class="hx-e">কারও বাকি নেই ✓</div>';
+            document.getElementById("hxEdit").innerHTML = allEdits().slice(0, 4).map(function (x) {
+                var f = (x._e.changes || []).map(function (k) { return k.field || k.key; }).filter(Boolean), what = f.length ? f.slice(0, 2).join(", ") + (f.length > 2 ? " +" + (f.length - 2) : "") : "তথ্য";
+                return hxRow(x.id, x.name, escHtml(auditWho(x._e).display || "—") + " · " + escHtml(what), x._ms ? relAgo(x._ms) : "", "ago");
+            }).join("") || '<div class="hx-e">এখনো কোনো এডিট নেই</div>';
+        }
+        document.querySelector(".hx-side").addEventListener("click", function (e) {
+            var b = e.target.closest(".hx-r"); if (!b) return;
+            var id = b.getAttribute("data-id"); if (isPrivileged()) openVP(id, "list"); else openFullPage(id);
+        });
         function showRecentEdits() {
             cloudSync(function () {
-                var arr = [];
-                DB.forEach(function (c) {
-                    (c.auditLog || []).forEach(function (e) {
-                        if (!e || e.action !== "updated" || (e.changes && !e.changes.length)) return;   // কিছু না বদলে শুধু Save চাপলে ধরা হয় না
-                        arr.push({ id: c.id, name: c.name, mobile: c.mobile, login: c.login, package_type: c.package_type, area: c.area, _e: e, _ms: auditMs(e) });
-                    });
-                });
-                var total = arr.length;
-                arr.sort(function (a, b) { return b._ms - a._ms; }); arr = arr.slice(0, RE_MAX);
+                var arr = allEdits(), total = arr.length;
+                arr = arr.slice(0, RE_MAX);
                 _lm = "edits"; _la = arr;
                 document.getElementById("lpTtl").textContent = "📝 সাম্প্রতিক এডিট — " + (total > RE_MAX ? "সর্বশেষ " + RE_MAX + " টি (মোট " + total + ")" : total + " টি");
                 document.getElementById("lpBody").innerHTML = buildList(arr, "edits");
@@ -6421,13 +6477,14 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
         // ─── HOMEPAGE ───
         var _charts = {};
         function showHome() {
-            localStorage.setItem("agni_page", "home");
+            localStorage.setItem("agni_page", "home"); document.getElementById("sHome").classList.add("active");
             document.getElementById("homePage").style.display = "block";
             document.querySelector(".layout").style.display = "none";
             document.getElementById("mobileActionBar").style.display = "none";
             if (!DB.length) { cloudSync(function () { renderHome(); }); } else { renderHome(); }
         }
         function hideHome() {
+            document.getElementById("sHome").classList.remove("active");
             document.getElementById("homePage").style.display = "none";
             document.querySelector(".layout").style.display = "flex";
             // Show mobile action bar when on form page
@@ -6523,7 +6580,7 @@ document.getElementById("areaTotalBadge").textContent = DB.length + " জন";
             var homeUsers = typeCount["Home"] || 0, officeUsers = typeCount["Office"] || 0, messUsers = typeCount["Mess"] || 0;
             var sysHtml = '<div class="isp-row"><span class="ir-label">🏠 Home গ্রাহক</span><span class="ir-val" style="color:#8b5cf6">' + homeUsers + '</span></div>' + '<div class="isp-row"><span class="ir-label">🏢 Office গ্রাহক</span><span class="ir-val" style="color:#3b82f6">' + officeUsers + '</span></div>' + '<div class="isp-row"><span class="ir-label">🛏 Mess গ্রাহক</span><span class="ir-val" style="color:#10b981">' + messUsers + '</span></div>' + '<div class="isp-row"><span class="ir-label">📊 মোট রেকর্ড</span><span class="ir-val" style="color:#f59e0b">' + DB.length + '</span></div>' + '<div class="isp-row"><span class="ir-label">🗑️ Trash</span><span class="ir-val" style="color:#6b7280">' + TRASH.length + '</span></div>' + '<div class="isp-row"><span class="ir-label">🌐 Firebase</span><span class="ir-val"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:rgba(16,185,129,.2);margin-right:5px;vertical-align:middle"><span style="width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 6px #34d399;display:inline-block;animation:pulse-green 2s infinite"></span></span>Live</span></div>';
             document.getElementById("ispSysInfo").innerHTML = sysHtml;
-            var recent = DB.slice().reverse().slice(0, 8);
+            var recent = DB.slice().reverse().slice(0, 10);
             var typeColors = { Home: "#8b5cf6", Office: "#3b82f6", Mess: "#10b981" };
             var tbody = recent.map(function (c) { var tc = typeColors[c.customer_type] || "#6b7280"; return '<tr>' + '<td style="font-family:JetBrains Mono,monospace;color:#8b5cf6;font-weight:700">' + (c.id || "") + '</td>' + '<td style="font-weight:600;color:' + textMain + '">' + escHtml(c.name || "—") + '</td>' + '<td><span style="background:rgba(22,163,74,.15);color:#4ade80;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700">' + (c.package_type || "—") + '</span></td>' + '<td><span style="background:' + tc + '22;color:' + tc + ';padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700">' + (c.customer_type || "—") + '</span></td>' + '<td style="color:' + textDim + ';font-size:11px">' + (c.conn || "—") + '</td>' + '<td style="text-align:right;font-family:JetBrains Mono,monospace;color:#10b981;font-weight:700">৳' + (c.totalPrice || 0) + '</td>' + '</tr>'; }).join("");
             document.getElementById("recentTbody").innerHTML = tbody || '<tr><td colspan="6" style="text-align:center;color:' + textDim + ';padding:20px">কোনো ডাটা নেই</td></tr>';
@@ -6531,6 +6588,7 @@ document.getElementById("areaTotalBadge").textContent = DB.length + " জন";
             var revItems = [{ lbl: "মোট আয়", val: "৳" + totalRevenue, c: "#10b981" }, { lbl: "গড় আয়", val: "৳" + avgRev, c: "#3b82f6" }, { lbl: "এই মাসের আয়", val: "৳" + (monthRevenue[thisMonth] || 0), c: "#8b5cf6" }, { lbl: "গত মাসের আয়", val: "৳" + (monthRevenue[lastMonth] || 0), c: "#f59e0b" }];
             document.getElementById("revSummary").innerHTML = revItems.map(function (r) { return '<div class="sys-row"><span class="sys-label">' + r.lbl + '</span><span class="sys-val" style="color:' + r.c + ';font-family:JetBrains Mono,monospace">' + r.val + '</span></div>'; }).join("");
             var qs = [{ lbl: "সক্রিয় গ্রাহক", val: DB.length, c: "#4ade80" }, { lbl: "Edit Requests", val: EREQS.length, c: "#fbbf24" }, { lbl: "Pending", val: PENDING.length, c: "#f87171" }, { lbl: "Trash", val: TRASH.length, c: "#6b7280" }];
+            renderHomeSide();
             document.getElementById("quickStats").innerHTML = qs.map(function (r) { return '<div class="sys-row"><span class="sys-label">' + r.lbl + '</span><span class="sys-val" style="color:' + r.c + '">' + r.val + '</span></div>'; }).join("");
         }
 
@@ -7581,7 +7639,7 @@ window.addEventListener("load", function () {
     <!--clean autocomplete সিস্টেম-->
     <script>
         // ── অ্যাপের সংস্করণ: নতুন আপডেট দিলে নিচের দুটো মান বদলান ──
-        var APP_VERSION = "2.4.1";
+        var APP_VERSION = "2.4.4";
         var APP_DATE = "2026-12-23";
         (function () {
             function fill() {
