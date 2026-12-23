@@ -3835,10 +3835,16 @@
         .dl-e { padding: 46px 16px; text-align: center; color: var(--p-m); font-size: 15px; }
         .dl-c { padding: 12px 14px; border-bottom: 1px solid var(--p-b); } .dl-c:last-child { border-bottom: 0; } .dl-c.sel { background: color-mix(in srgb, var(--pri) 20%, transparent); } .dl-c .t { display: flex; align-items: center; gap: 8px; } .dl-c .t b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--p-s); font-size: 15px; } .dl-c .s { margin-top: 3px; font-size: 13px; color: var(--p-m); line-height: 1.55; overflow-wrap: anywhere; } .dl-c .dl-a { margin: 8px 0 0; gap: 4px; flex-wrap: wrap; } .dl-c .dl-i { width: 40px; height: 40px; }
         #rcPage iframe { display: block; width: 100%; max-width: 820px; height: calc(100vh - 175px); min-height: 420px; margin: 0 auto; border: 1px solid var(--p-b); border-radius: 12px; background: #fff; } #rcPage .pg-h { max-width: 820px; margin-left: auto; margin-right: auto; }
-        #ctBtns { display: none; gap: 6px; } #ctBtns.on { display: flex; } #ctBtns button { flex: 1; min-width: 0; padding: 9px 2px; border: 0; border-radius: 9px; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; } #ctBtns button:hover { filter: brightness(1.12); }
+        .ai-n { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; } .ai-n div { padding: 10px; border-radius: 10px; background: rgba(100,116,139,.13); font-size: 12px; } .ai-n b { display: block; font-size: 21px; line-height: 1.25; }
+        .ai-h { margin: 18px 0 6px; font-size: 14px; font-weight: 700; } .ai-s { font-size: 12.5px; opacity: .8; margin-bottom: 6px; } .ai-o { display: flex; gap: 9px; align-items: flex-start; padding: 6px 0; font-size: 13.5px; cursor: pointer; } .ai-o input { width: 18px; height: 18px; flex: none; margin: 1px 0 0; }
+        .ai-r { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; align-items: center; padding: 5px 0; border-top: 1px solid rgba(100,116,139,.2); font-size: 13.5px; } .ai-r small { opacity: .7; } .ai-r select { width: 100%; min-width: 0; height: 38px; padding: 0 8px; border: 1px solid rgba(100,116,139,.45); border-radius: 8px; background: #fff; color: #0f172a; font: 14px "Hind Siliguri", sans-serif; } .ai-r.no select { border: 2px solid #d97706; }
+        .ai-w { margin-top: 10px; padding: 9px 11px; border-radius: 9px; background: #fef3c7; color: #78350f; font-size: 12.5px; overflow-wrap: anywhere; }
+        #ctBtns { display: none; grid-template-columns: 1fr 1fr; gap: 6px; } #ctBtns.on { display: grid; } #ctBtns button { min-width: 0; padding: 9px 2px; border: 0; border-radius: 9px; color: #fff; font: 600 12.5px "Hind Siliguri", sans-serif; white-space: nowrap; cursor: pointer; } #ctBtns #ctDel { grid-column: span 2; } #ctBtns button:hover { filter: brightness(1.12); }
+        html.no-pwa #pwaBtn { display: none !important; }
+        .dl-i.tx { width: auto; gap: 5px; padding: 0 10px; font-size: 13px; font-weight: 600; white-space: nowrap; } .dl-c .dl-a.tx { display: grid; gap: 6px; margin: 10px 0 0; } .dl-c .dl-a.tx .dl-i { width: 100% !important; height: 38px; margin: 0; padding: 0 4px; border: 1px solid var(--p-b); } .dl-c .dl-a.tx .dl-ed { border-color: transparent; } .dl-c .dl-a.tx.odd .dl-i:first-child { grid-column: span 2; }
         @media (max-width: 860px) {
             .dl-w { max-height: none; overflow: visible; } .pg-h h2 { font-size: 19px; } .dl-q { flex-basis: 100%; max-width: none; } .dl-q input { font-size: 16px; height: 42px; } .dl-q svg { top: 12px; } .pg-b { height: 42px; } .dl-ft { justify-content: center; text-align: center; padding-bottom: 20px; } .dl-ft .pg-sp { display: none; }
-            #rcPage iframe { height: calc(100vh - 230px); } #mobileActionBar .mab-btn { min-width: 0; padding: 10px 3px; }
+            #rcPage iframe { height: calc(100vh - 230px); } #mobileActionBar { gap: 6px; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); } #mobileActionBar .mab-btn { min-width: 0; height: 40px; padding: 0 2px; font-size: clamp(10px, 3.2vw, 13px); letter-spacing: -.1px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #mainContent .layout { padding-bottom: 70px; }
         }
         /* ── Sales Bills ── */
         .sl-n { max-width: 960px; margin: 0 auto; } .pg h3 { margin: 0 0 10px; font-size: 15px; font-weight: 700; color: var(--p-s); } .pg .pg-b[disabled] { cursor: default; }
@@ -3854,6 +3860,7 @@
         .sl-act { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding-bottom: 30px; } .sl-act .pg-b { height: 44px; padding: 0 20px; } #slErr { color: var(--p-due); font-size: 14px; font-weight: 600; } #slErr:not(:empty) + #slHint { display: none; } #slHint, #slVMsg { font-size: 14px; color: var(--p-m); } #slVMsg:not(:empty) { margin-bottom: 12px; }
         .sl-vb { display: flex; flex-wrap: wrap; gap: 8px; } #slFrame { display: block; width: 100%; height: 640px; box-sizing: border-box; border: 1px solid var(--p-b); border-radius: 12px; background: #fff; margin-bottom: 12px; } #slPayBox { display: none; flex-wrap: wrap; align-items: flex-end; gap: 10px; } #slPayBox label { flex: 1 1 150px; } #slPayBox .pg-b { height: 42px; } #slVLog div { padding: 6px 0; font-size: 14px; } #slVLog div b { color: var(--p-s); } #slVLog span { color: var(--p-m); }
         @media (max-width: 860px) { .sl-sum div { padding: 9px 11px; } .sl-sum b { font-size: 16px; } .sl-who { grid-template-columns: 1fr; } .sl-who div + div { border-left: 0; border-top: 1px solid var(--p-b); } .sl-g { grid-template-columns: 1fr; } .sl-n input, .sl-n select { font-size: 16px; } .sl-hd { display: none; } .sl-ln:not(.sl-hd) { grid-template-columns: 1fr 1fr 1fr 36px; padding-bottom: 10px; border-bottom: 1px solid var(--p-b); } .sl-ln:not(.sl-hd) .n { grid-column: 1 / 4; } .sl-ln:not(.sl-hd) .dl-i { grid-row: 1; grid-column: 4; } .sl-pay { grid-template-columns: 1fr; gap: 12px; } .sl-tot { align-self: auto; } .sl-act .pg-sp { display: none; } .sl-act .pg-b { flex: 1; } #slErr, #slHint { flex-basis: 100%; } #slFrame { height: 520px; } }
+        @media screen and (max-width: 860px) { .a4-col, .a4-page { min-width: 0; } .sig-wrap { gap: 14px; contain: inline-size; } .sig-box { width: auto; flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; } }   /* আগে স্বাক্ষরের দাগের জন্য পুরো ফর্ম পাশে সরে যেত */
         @media print { .pg, #bootSkel, #ctBtns { display: none !important; } }
     </style>
     <style>
@@ -3985,7 +3992,7 @@
             </div>
             <button type="button" class="sb-exit" onclick="doLogout()" title="Log out" aria-label="Log out"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
         </div>
-        <input type="file" id="impFile" accept=".json" style="display:none" />
+        <input type="file" id="impFile" accept=".json,.csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display:none" />
     </div>
 
     <div id="appWrap">
@@ -4051,7 +4058,7 @@
                 <div class="sl-tabs" id="slTabs"></div>
                 <div class="dl-bar"><div class="dl-q"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg><input type="search" id="slQ" placeholder="Search bill no, customer, mobile, item" aria-label="Search bills" autocomplete="off" spellcheck="false" enterkeyhint="search"></div><span class="dl-sz"><select id="slMon" aria-label="Month"></select><select id="slUsr" aria-label="Seller"></select></span></div>
                 <div class="dl-w" id="slWrap" style="max-height:none"></div>
-                <div class="dl-ft"><span id="slInfo"></span><span class="pg-sp"></span><div class="dl-pg" id="slPages"></div></div>
+                <div class="dl-ft"><span id="slInfo"></span><span class="pg-sp"></span><button type="button" class="pg-b red" id="slClr" style="display:none" onclick="slPurge()">Delete All Forever</button><div class="dl-pg" id="slPages"></div></div>
             </div>
             <div id="slForm" class="sl-n" style="display:none">
                 <div class="pg-h"><button type="button" class="pg-b" onclick="slBack()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back</button><h2 id="slFTtl">New Bill</h2><span id="slFSub"></span></div>
@@ -4705,7 +4712,7 @@
                         <button class="rc-btn" id="btnBackFP" style="display:none;background:linear-gradient(135deg,#6366f1,#4f46e5)" onclick="backFromFullPage()">← Back</button>
                         <button class="rc-btn cancel" onclick="goDisabled()">✕ Cancel</button>
                         <button class="rc-btn print" onclick="window.print()">🖨 Print</button>
-                        <div id="ctBtns"><button type="button" style="background:#2563eb" title="Call" aria-label="Call" onclick="callCust(curId)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg></button><button type="button" style="background:#15803d" title="WhatsApp" aria-label="WhatsApp" onclick="waCust(curId)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8.500 8.500 0 0 1-12.600 7.400L3 21l2.100-5.400A8.500 8.500 0 1 1 21 11.500ZM8.500 11.500h.01M12.500 11.500h.01M16.500 11.500h.01"/></svg></button><button type="button" style="background:#475569" title="Receipt" aria-label="Receipt" onclick="openReceipt(curId)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2ZM9 8h6M9 12h6"/></svg></button><button type="button" id="ctSell" style="background:#c2410c" title="New Sales Bill" aria-label="New Sales Bill" onclick="slNew(curId)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.500 11h10L20 7H6M9 20h.01M16.500 20h.01"/></svg></button></div>
+                        <div id="ctBtns"><button type="button" style="background:#2563eb" onclick="callCust(curId)">Call</button><button type="button" style="background:#15803d" onclick="waCust(curId)">WhatsApp</button><button type="button" style="background:#475569" onclick="openReceipt(curId)">Receipt</button><button type="button" id="ctSell" style="background:#b45309" onclick="slNew(curId)">New Bill</button><button type="button" id="ctDel" style="background:#b91c1c" onclick="ctTrash()">Move to Trash</button></div>
                     </div>
                 </div>
             </div>
@@ -4716,17 +4723,17 @@
 
     <!-- Mobile Action Bar -->
     <div id="mobileActionBar">
-        <button class="mab-btn" style="background:#6366f1;display:none" id="mabBackFP" onclick="backFromFullPage()">←</button>
-        <button class="mab-btn" style="background:var(--pri);display:none" id="mabSave" onclick="doSave()">💾
-            Save</button>
-        <button class="mab-btn" style="background:#2563eb;display:none" id="mabEdit" onclick="enterEditMode()">✏️
-            Edit</button>
-        <button class="mab-btn" style="background:#ea580c;display:none" id="mabReq" onclick="sendReq()">📨</button>
-        <button class="mab-btn" style="background:#2563eb;display:none" id="mabCall" aria-label="Call" title="Call" onclick="callCust(curId)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg></button>
-        <button class="mab-btn" style="background:#15803d;display:none" id="mabWa" aria-label="WhatsApp" title="WhatsApp" onclick="waCust(curId)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8.500 8.500 0 0 1-12.600 7.400L3 21l2.100-5.400A8.500 8.500 0 1 1 21 11.500ZM8.500 11.500h.01M12.500 11.500h.01M16.500 11.500h.01"/></svg></button>
-        <button class="mab-btn" style="background:#475569;display:none" id="mabRc" aria-label="Receipt" title="Receipt" onclick="openReceipt(curId)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2ZM9 8h6M9 12h6"/></svg></button>
-        <button class="mab-btn" style="background:#64748b" onclick="goDisabled()">✕</button>
-        <button class="mab-btn" style="background:#dc2626" onclick="window.print()">🖨</button>
+        <button type="button" class="mab-btn" style="background:var(--pri);display:none" id="mabSave" onclick="doSave()">Save</button>
+        <button type="button" class="mab-btn" style="background:#2563eb;display:none" id="mabEdit" onclick="enterEditMode()">Edit</button>
+        <button type="button" class="mab-btn" style="background:#c2410c;display:none" id="mabReq" onclick="sendReq()">Edit Request</button>
+        <button type="button" class="mab-btn" style="background:#4f46e5;display:none" id="mabBackFP" onclick="backFromFullPage()">Back</button>
+        <button type="button" class="mab-btn" style="background:#2563eb;display:none" id="mabCall" onclick="callCust(curId)">Call</button>
+        <button type="button" class="mab-btn" style="background:#15803d;display:none" id="mabWa" onclick="waCust(curId)">WhatsApp</button>
+        <button type="button" class="mab-btn" style="background:#475569;display:none" id="mabRc" onclick="openReceipt(curId)">Receipt</button>
+        <button type="button" class="mab-btn" style="background:#b45309;display:none" id="mabSell" onclick="slNew(curId)">New Bill</button>
+        <button type="button" class="mab-btn" style="background:#0e7490" onclick="window.print()">Print</button>
+        <button type="button" class="mab-btn" style="background:#b91c1c;display:none" id="mabDel" onclick="ctTrash()">Trash</button>
+        <button type="button" class="mab-btn" style="background:#64748b" onclick="goDisabled()">Cancel</button>
     </div>
 
     <!-- Popups -->
@@ -4800,6 +4807,13 @@
         </div>
     </div>
 
+    <div class="pop-bg" id="aiBg" style="z-index:3000">
+        <div class="pop" style="max-width:680px;width:96vw">
+            <div class="pop-hdr"><h3>Import Customers</h3><button class="pop-x" onclick="aiClose()">✕</button></div>
+            <div class="pop-body" id="aiBody" style="max-height:70vh;overflow-y:auto;-webkit-overflow-scrolling:touch"></div>
+            <div class="pop-foot"><button class="pbtn grey" onclick="aiClose()">Cancel</button><button class="pbtn green" id="aiGo" onclick="aiSave()">Import</button></div>
+        </div>
+    </div>
     <div class="pop-bg" id="pkBg" style="z-index:3000">
         <div class="pop" style="max-width:420px;width:96vw">
             <div class="pop-hdr"><h3>📦 Packages & Prices</h3><button class="pop-x" onclick="pkClose()">✕</button></div>
@@ -4968,7 +4982,19 @@
         // ফর্মে সেভ করা গ্রাহক খোলা থাকলে কল / WhatsApp / রসিদ বাটন দেখায়
         function ctSync() {
             var c = curId && pageMode !== "new" && pageMode !== "disabled" ? recById(curId) : null;
-            document.getElementById("ctBtns").classList.toggle("on", !!c); document.getElementById("ctSell").style.display = isViewer() ? "none" : ""; ["mabCall", "mabWa", "mabRc"].forEach(function (i) { document.getElementById(i).style.display = c ? "block" : "none"; });
+            document.getElementById("ctBtns").classList.toggle("on", !!c); var sell = c && !isViewer(), del = c && isPrivileged(), sh = function (i, on) { document.getElementById(i).style.display = on ? "block" : "none"; };
+            sh("ctSell", sell); sh("ctDel", del); sh("mabSell", sell); sh("mabDel", del); ["mabCall", "mabWa", "mabRc"].forEach(function (i) { sh(i, c); }); mabGrid();
+        }
+        // মোবাইলের বার: ৫টির বেশি হলে দুই সারি; বিজোড় হলে প্রথম বাটন দুই ঘর নেয়, তাই দুই সারি সমান থাকে
+        function mabGrid() {
+            var v = Array.prototype.filter.call(document.getElementById("mobileActionBar").children, function (b) { b.style.gridColumn = ""; return b.style.display !== "none"; }), n = v.length, two = n > 5;
+            if (two && n % 2) v[0].style.gridColumn = "span 2";
+            document.getElementById("mobileActionBar").style.gridTemplateColumns = "repeat(" + (two ? Math.ceil(n / 2) : n) + ", minmax(0, 1fr))";
+        }
+        function ctTrash() {
+            var c = recById(curId), n = DB.length; if (!c || !isPrivileged()) return;
+            dlDelete([String(c.id)]); if (DB.length === n) return;
+            _dirtyN = 0; if (_dlBack) showList(true); else goDisabled();
         }
         function syncMobileBar() {
             var mab = document.getElementById("mobileActionBar");
@@ -4985,7 +5011,7 @@
             if (mabReq) mabReq.style.display = (bReq && bReq.style.display !== "none") || (bLoadEd && bLoadEd.style.display !== "none") ? "block" : "none";
             if (mabReq) {
                 var canStart = bLoadEd && bLoadEd.style.display !== "none";
-                mabReq.textContent = canStart ? "✏️ Start Edit" : "📨";
+                mabReq.textContent = canStart ? "Start Edit" : "Edit Request";
                 mabReq.onclick = canStart ? loadEditCur : sendReq;
             }
             var bBack = document.getElementById("btnBackFP");
@@ -5805,6 +5831,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
         function goDisabled() { if (_dirtyN > 0 && !confirm("⚠️ সেভ না করা " + _dirtyN + " টি পরিবর্তন আছে। বাদ দিয়ে বের হবেন?")) return; _dirtyN = 0; fClear(); cur = -1; curId = null; document.getElementById("hdrNum").textContent = "#" + String(DB.length + 1).padStart(4, "0"); setMode("disabled"); showHome(); }
         function backFromFullPage() {
             if (!_fullPageBack) { if (_dlBack) { if (history.state && history.state.p === "rec") history.back(); else showList(true); } return; }
+            if (!canLeaveForm()) return; _dirtyN = 0;
             var fb = _fullPageBack; _fullPageBack = null;
             var savedBack = _vpBackState;
             fClear(); cur = -1; curId = null;
@@ -6192,7 +6219,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             curId = null;
         }
         function openFullPage(id) { for (var i = 0; i < DB.length; i++) { if (String(DB[i].id) === String(id)) { cur = i; curId = id; fSet(DB[i]); hideHome(); setMode("view"); document.getElementById("navId").value = i + 1; closeLP(); window.scrollTo({ top: 0, behavior: "smooth" }); return; } } showPop("রেকর্ড পাওয়া যায়নি।", "error"); }
-        function viewFromVP(id) { for (var i = 0; i < DB.length; i++) { if (String(DB[i].id) === String(id)) { cur = i; curId = id; _fullPageBack = { id: id, mode: "list" }; fSet(DB[i]); hideHome(); var wasLight = document.body.classList.contains("lg-light"); document.body.className = "md-view user-view"; if (wasLight) document.body.classList.add("lg-light"); var ind = document.getElementById("modeInd"); ind.textContent = "👁 ভিউ"; ind.style.background = "#fef3c7"; ind.style.color = "#92400e";["bLock", "bPend", "bReq", "bOk"].forEach(function (b) { document.getElementById(b).classList.remove("show"); }); document.getElementById("btnSave").style.display = document.getElementById("btnReq").style.display = document.getElementById("btnLoadEdit").style.display = document.getElementById("btnEdit").style.display = "none"; document.getElementById("navId").value = i + 1; closeVP(); closeLP(); window.scrollTo({ top: 0, behavior: "smooth" }); syncMobileBar(); return; } } showPop("রেকর্ড পাওয়া যায়নি।", "error"); }
+        function viewFromVP(id) { for (var i = 0; i < DB.length; i++) { if (String(DB[i].id) === String(id)) { cur = i; curId = id; _fullPageBack = { id: id, mode: "list" }; fSet(DB[i]); hideHome(); setMode("view"); _fullPageBack = { id: id, mode: "list" }; document.getElementById("navId").value = i + 1; closeVP(); closeLP(); window.scrollTo({ top: 0, behavior: "smooth" }); syncMobileBar(); return; } } showPop("রেকর্ড পাওয়া যায়নি।", "error"); }
         function loadEditAndClose(id) { if (!canEditDirect() && !hasApprovedReq(id)) return; for (var i = 0; i < DB.length; i++) { if (String(DB[i].id) === String(id)) { cur = i; curId = id; fSet(DB[i]); hideHome(); setMode("edit"); document.getElementById("navId").value = i + 1; closeVP(); closeLP(); showPop("✏️ Edit মোড! পরিবর্তন করে Save করুন।", "info"); return; } } }
         function editFromVP(id) { for (var i = 0; i < DB.length; i++) { if (String(DB[i].id) === String(id)) { cur = i; curId = id; fSet(DB[i]); hideHome(); setMode("edit"); document.getElementById("navId").value = i + 1; closeVP(); closeLP(); window.scrollTo({ top: 0, behavior: "smooth" }); showPop("✏️ Edit মোড!", "info"); return; } } }
         function delFromVP(id) { if (!confirm("ID: " + id + " — ট্র্যাশে পাঠাবেন?")) return; for (var i = 0; i < DB.length; i++) { if (String(DB[i].id) === String(id)) { var rec = DB[i]; DB.splice(i, 1); TRASH.push(rec); fbDel("customers", id, function () { }); fbSet("trash", id, rec, function () { }); updateBadges(); showPop("🗑️ ট্র্যাশে পাঠানো হয়েছে।", "success"); closeVP(); goDisabled(); return; } } }
@@ -6295,8 +6322,150 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
         // ─── EXCEL / EXPORT / IMPORT ───
         function doExcel() { if (!currentUser || !isPrivileged()) return; cloudSync(function () { if (!DB.length) { showPop("ডাটা নেই", "warning"); return; } var h = ["#", "ID", "নাম", "Login", "Pass", "Mobile", "Type", "Package", "Recharge", "NID", "DOB", "House", "Area", "Thana", "Conn", "Remarks", "Router M", "Router Q", "Router S", "Router P", "Cable1 M", "Cable1 Q", "Cable1 S", "Cable1 P", "Cable2 M", "Cable2 Q", "Cable2 S", "Cable2 P", "ONU M", "ONU Q", "ONU S", "ONU P", "TJ Q", "TJ S", "TJ P", "TJ 4", "TJ 8", "PC M", "PC Q", "PC S", "PC P", "Splitter", "Spl S", "Spl P", "Total", "Created By", "Updated By", "Status"]; var rows = []; for (var i = 0; i < DB.length; i++) { var c = DB[i], log = c.auditLog || [], cb = log.length ? auditWho(log[0]).display : "", lu = log.length ? auditWho(log[log.length - 1]).display + " (" + log[log.length - 1].time + ")" : ""; rows.push([i + 1, c.id || "", c.name || "", c.login || "", c.pass || "", c.mobile || "", c.customer_type || "", c.package_type || "", c.recharge || "", c.nid || "", c.dob || "", c.house || "", c.area || "", c.thana || "", c.conn || "", c.remark || "", c.eRm || "", c.eRq || "", c.eRs || "", c.eRp || "", c.eC1m || "", c.eC1q || "", c.eC1s || "", c.eC1p || "", c.eC2m || "", c.eC2q || "", c.eC2s || "", c.eC2p || "", c.eOm || "", c.eOq || "", c.eOs || "", c.eOp || "", c.eTq || "", c.eTs || "", c.eTp || "", c.eT4 || "", c.eT8 || "", c.ePm || "", c.ePq || "", c.ePs || "", c.ePp || "", c.splitter_type || "", c.eSs || "", c.eSp || "", c.totalPrice || 0, cb, lu, acSt(c)]); } needLib(LIB_XLSX).then(function () { var wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet([h].concat(rows)); XLSX.utils.book_append_sheet(wb, ws, "Customers"); XLSX.writeFile(wb, "Agni-" + new Date().toISOString().slice(0, 10) + ".xlsx"); showPop("✅ Excel ডাউনলোড! " + rows.length + " জন।", "success"); }).catch(function (e) { console.error(e); showPop("Excel তৈরি করা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।", "error"); }); }); }
         function doExport() { if (!DB.length) { showPop("ডাটা নেই", "warning"); return; } var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(DB, null, 2)], { type: "application/json" })); a.download = "customers-" + new Date().toISOString().slice(0, 10) + ".json"; a.click(); showPop("✅ Export সম্পন্ন!", "success"); }
-        function doImport() { document.getElementById("impFile").click(); }
-        document.getElementById("impFile").addEventListener("change", function (e) { var file = e.target.files[0]; if (!file) return; var reader = new FileReader(); reader.onload = function (ev) { try { var imp = JSON.parse(ev.target.result); if (!Array.isArray(imp)) imp = [imp]; var n = 0; for (var i = 0; i < imp.length; i++) { var rec = imp[i]; if (!rec.id) continue; var exists = false; for (var j = 0; j < DB.length; j++) { if (String(DB[j].id) === String(rec.id)) { exists = true; break; } } if (!exists) { if (!rec.auditLog) rec.auditLog = [mkAudit("created")]; DB.push(rec); n++; fbSet("customers", rec.id, rec, function () { }); } } DB.sort(function (a, b) { return (Number(a.id) || 0) - (Number(b.id) || 0); }); updateBadges(); showPop(imp.length + " রেকর্ড ইম্পোর্ট, " + n + " নতুন।", "success"); } catch (err) { showPop("JSON Error: " + err.message, "error"); } }; reader.readAsText(file); e.target.value = ""; });
+        function doImport() { if (!isPrivileged() || !canLeaveForm()) return; document.getElementById("impFile").click(); }
+        document.getElementById("impFile").addEventListener("change", function (e) { var file = e.target.files[0]; if (!file) return; if (!/\.json$/i.test(file.name)) { aiPick(file); e.target.value = ""; return; } var reader = new FileReader(); reader.onload = function (ev) { try { var imp = JSON.parse(ev.target.result); if (!Array.isArray(imp)) imp = [imp]; var n = 0; for (var i = 0; i < imp.length; i++) { var rec = imp[i]; if (!rec.id) continue; var exists = false; for (var j = 0; j < DB.length; j++) { if (String(DB[j].id) === String(rec.id)) { exists = true; break; } } if (!exists) { if (!rec.auditLog) rec.auditLog = [mkAudit("created")]; DB.push(rec); n++; fbSet("customers", rec.id, rec, function () { }); } } DB.sort(function (a, b) { return (Number(a.id) || 0) - (Number(b.id) || 0); }); updateBadges(); showPop(imp.length + " রেকর্ড ইম্পোর্ট, " + n + " নতুন।", "success"); } catch (err) { showPop("JSON Error: " + err.message, "error"); } }; reader.readAsText(file); e.target.value = ""; });
+
+        // ─── Agni_Admin (ISP প্যানেলের .csv / .xlsx) থেকে ফর্ম পূরণ ───
+        // সফটওয়্যারের কলাম → ফর্মের ঘর।
+        // শুধু এই কলামগুলোই নেওয়া হয়: Area → "বাসা নং" ঘর, Net Bill → প্যাকেজ। ওয়ার্ড আর এলাকা হাতে বসানো হয়, Import কখনো ছোঁয় না।
+        var AI_COL = { id: ["custid", "customerid"], login: ["username", "loginid"], name: ["name"], mobile: ["mobile"], conn: ["created", "connected"], st: ["status"], area: ["area"], bill: ["netbill", "bill"], nid: ["nid"] };
+        var AI = null;
+        function aiKey(s) { return String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]/g, ""); }
+        function aiTxt(s) { s = String(s == null ? "" : s).replace(/\s+/g, " ").trim(); return /^(n\s*[\/\\]?\s*a|null|-+)$/i.test(s) ? "" : s; }   // N/A, N\A = ফাঁকা
+        function aiDate(v) {
+            if (typeof v === "number") { var o = v > 1000 && v < 80000 ? XLSX.SSF.parse_date_code(v) : null; return o ? String(o.d).padStart(2, "0") + "/" + String(o.m).padStart(2, "0") + "/" + o.y : ""; }
+            var s = aiTxt(v), m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s), y, mo, d;
+            if (m) { y = m[1]; mo = m[2]; d = m[3]; } else if ((m = /^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/.exec(s))) { y = m[3]; mo = m[2]; d = m[1]; } else return "";
+            return +mo >= 1 && +mo <= 12 && +d >= 1 && +d <= 31 ? d.padStart(2, "0") + "/" + mo.padStart(2, "0") + "/" + y : "";
+        }
+        // লম্বা NID আর শুরুর 0 যাতে না হারায় তাই CSV সরাসরি লেখা হিসেবে পড়া হয়
+        function aiCsv(s) {
+            var rows = [], row = [], c = "", q = false, i, ch; s = s.replace(/^\uFEFF/, "");
+            for (i = 0; i < s.length; i++) {
+                ch = s[i];
+                if (q) { if (ch === '"') { if (s[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+                else if (ch === '"' && c === "") q = true;
+                else if (ch === ",") { row.push(c); c = ""; }
+                else if (ch === "\n" || ch === "\r") { if (ch === "\r" && s[i + 1] === "\n") i++; row.push(c); rows.push(row); row = []; c = ""; }
+                else c += ch;
+            }
+            if (c || row.length) { row.push(c); rows.push(row); }
+            return rows;
+        }
+        function aiPick(file) {
+            if (!isPrivileged() || stNeedOnline()) return;
+            if (!_dataReady) { showPop("⏳ গ্রাহক তালিকা এখনো লোড হয়নি। একটু পরে আবার চেষ্টা করুন।", "warning"); return; }
+            var csv = /\.(csv|txt)$/i.test(file.name);
+            Promise.all([file.arrayBuffer(), csv ? 0 : needLib(LIB_XLSX)]).then(function (x) {
+                if (csv) return aiCsv(new TextDecoder("utf-8").decode(x[0]));
+                var wb = XLSX.read(x[0], { type: "array" }); return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: "" });
+            }).then(function (rows) { aiRead(rows, file.name); }).catch(function (e) { console.error(e); showPop(e && e.message === "lib" ? "Excel পড়ার অংশ লোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন, অথবা CSV ফাইলটা দিন।" : "ফাইলটা পড়া গেল না। প্যানেল থেকে আবার নামিয়ে চেষ্টা করুন।", "error"); });
+        }
+        function aiRead(rows, fname) {
+            var hi = -1, at = {};
+            for (var i = 0; i < Math.min(rows.length, 15) && hi < 0; i++) {
+                var ks = rows[i].map(aiKey); at = {};
+                Object.keys(AI_COL).forEach(function (f) { for (var j = 0; j < AI_COL[f].length; j++) { var p = ks.indexOf(AI_COL[f][j]); if (p >= 0) { at[f] = p; break; } } });
+                if (at.id != null && at.name != null && at.login != null) hi = i;
+            }
+            if (hi < 0) { showPop("এই ফাইলে <b>Cust ID</b>, <b>Username</b> আর <b>Name</b> কলাম পাওয়া যায়নি। Agni_Admin ফাইলটা দিন।", "error"); return; }
+            var out = [], seen = {}, w = { mob: [], nid: [], dup: 0 };
+            rows.slice(hi + 1).forEach(function (r) {
+                var g = function (f) { return at[f] == null || r[at[f]] == null ? "" : r[at[f]]; }, x = { id: aiTxt(g("id")), login: aiTxt(g("login")), name: aiTxt(g("name")) };
+                if (!x.id || !x.name || /[\/]/.test(x.id)) return;
+                if (seen[x.id]) { w.dup++; return; } seen[x.id] = 1;
+                x.mobile = aiTxt(g("mobile")).replace(/[\s-]/g, "").replace(/^\+?88(?=01)/, ""); if (/^1\d{9}$/.test(x.mobile)) x.mobile = "0" + x.mobile;
+                if (x.mobile && !/^01[3-9]\d{8}$/.test(x.mobile)) w.mob.push(x.id);
+                var n = g("nid"); if (typeof n === "number" && n > 9007199254740991) { w.nid.push(x.id); n = ""; } x.nid = aiTxt(n).replace(/\s/g, "");
+                x.conn = aiDate(g("conn")); x.house = aiTxt(g("area")); x._b = aiTxt(g("bill")).replace(/,/g, "").replace(/\.0+$/, "");
+                var s = aiTxt(g("st")).toLowerCase(); x.acStatus = s === "expired" ? "Expired" : s === "locked" ? "Locked" : s ? "Active" : "";
+                out.push(x);
+            });
+            if (!out.length) { showPop("ফাইলে কোনো গ্রাহক পাওয়া যায়নি।", "warning"); return; }
+            var mem = {}; try { mem = JSON.parse(localStorage.getItem("agniImpMap") || "{}"); } catch (e) { }
+            AI = { rows: out, w: w, f: fname, pkg: {}, pc: {}, mem: { b: mem.b || {} }, busy: false };
+            out.forEach(function (x) { if (x._b) AI.pc[x._b] = (AI.pc[x._b] || 0) + 1; });
+            // Net Bill = সাইটের যে প্যাকেজের দাম, সেই প্যাকেজ
+            Object.keys(AI.pc).forEach(function (b) {
+                var m = AI.mem.b[b], z = PKGS.filter(function (q) { return q.p && q.p === b; })[0];
+                AI.pkg[b] = m === "" || PKGS.some(function (q) { return q.n + " Mbps" === m; }) ? m : z ? z.n + " Mbps" : "";
+            });
+            aiDraw(); document.getElementById("aiBg").classList.add("on");
+        }
+        function aiOn(id) { var e = document.getElementById(id); return e ? e.checked : id !== "aiOver"; }
+        // কোন গ্রাহকের কী বদলাবে তার হিসাব (দেখানো আর সেভ দুটোই এটা দিয়ে)
+        function aiPlan() {
+            var P = { add: [], upd: [], same: 0, trash: [], pend: [], clash: [], byLogin: 0, st: 0 }, ids = {}, logins = {}, tr = {}, pe = {}, over = aiOn("aiOver"), fill = aiOn("aiFill"), stOn = aiOn("aiSt"), blank = function (v) { return aiTxt(v) === ""; };
+            DB.forEach(function (c) { ids[String(c.id)] = c; var l = String(c.login || "").trim().toLowerCase(); if (l) (logins[l] = logins[l] || []).push(c); });
+            TRASH.forEach(function (c) { tr[String(c.id)] = 1; }); PENDING.forEach(function (c) { pe[String(c.id)] = 1; });
+            var inFile = {}; AI.rows.forEach(function (x) { inFile[x.id] = 1; });
+            AI.rows.forEach(function (x) {
+                var d = { name: x.name, login: x.login, mobile: x.mobile, nid: x.nid, conn: x.conn, house: x.house, package_type: AI.pkg[x._b] || "" };
+                var c = ids[x.id], lg = x.login.toLowerCase();
+                if (!c && logins[lg]) { if (logins[lg].length === 1 && !inFile[String(logins[lg][0].id)]) { c = logins[lg][0]; P.byLogin++; } else { P.clash.push(x.id); return; } }
+                else if (c && !blank(c.login) && String(c.login).trim().toLowerCase() !== lg && aiKey(c.name) !== aiKey(x.name)) { P.clash.push(x.id); return; }   // একই ID, কিন্তু অন্য মানুষ
+                if (!c) {
+                    if (tr[x.id]) { P.trash.push(x.id); return; } if (pe[x.id]) { P.pend.push(x.id); return; }
+                    d.id = x.id; d.acStatus = x.acStatus || "Active"; ["area", "ward", "pass", "recharge", "dob", "thana", "remark", "customer_type", "splitter_type"].forEach(function (k) { d[k] = ""; }); d.totalPrice = 0; d.totPrice = "0"; P.add.push(d); return;
+                }
+                var u = {}, n = 0, put = function (k, v) { if (String(c[k] == null ? "" : c[k]).trim() !== v) { u[k] = v; n++; } };
+                Object.keys(d).forEach(function (k) { if (d[k] && (blank(c[k]) ? fill : over)) put(k, d[k]); });
+                if (stOn && x.acStatus && acSt(c) !== x.acStatus) { u.acStatus = x.acStatus; n++; P.st++; }
+                if (n) P.upd.push({ c: c, u: u }); else P.same++;
+            });
+            return P;
+        }
+        function aiCount() {
+            var P = aiPlan(), add = aiOn("aiAdd") ? P.add.length : 0, b = function (n, t) { return '<div><b>' + n + '</b>' + t + '</div>'; }, ls = function (a) { return a.slice(0, 12).map(escHtml).join(", ") + (a.length > 12 ? " ..." : ""); }, W = [];
+            document.getElementById("aiNum").innerHTML = b(AI.rows.length, "ফাইলে মোট") + b(add, "নতুন যোগ হবে") + b(P.upd.length, "আপডেট হবে") + b(P.st, "Status বদলাবে") + b(P.same, "আগের মতোই");
+            if (P.byLogin) W.push(P.byLogin + " জনের ID মেলেনি, Login ID দিয়ে মেলানো হয়েছে। সাইটের ID-ই থাকবে।");
+            if (P.clash.length) W.push(P.clash.length + " জন বাদ যাচ্ছে, কারণ সাইটে এই ID বা Login অন্য গ্রাহকের: " + ls(P.clash));
+            if (P.trash.length) W.push(P.trash.length + " জন Trash-এ আছে, তাই যোগ হবে না: " + ls(P.trash));
+            if (P.pend.length) W.push(P.pend.length + " জন Pending-এ আছে, তাই যোগ হবে না: " + ls(P.pend));
+            if (AI.w.mob.length) W.push(AI.w.mob.length + " জনের মোবাইল নম্বর ঠিক নেই, ফাইলে যা আছে তাই বসবে। ID: " + ls(AI.w.mob));
+            if (AI.w.nid.length) W.push(AI.w.nid.length + " জনের ১৭ সংখ্যার NID Excel ফাইল থেকে ঠিকমতো পড়া যায় না, তাই বসবে না। CSV ফাইল দিলে বসবে। ID: " + ls(AI.w.nid));
+            if (AI.w.dup) W.push("একই ID দুইবার আছে এমন " + AI.w.dup + " টি সারি বাদ।");
+            document.getElementById("aiWarn").innerHTML = W.map(function (x) { return '<div class="ai-w">' + x + '</div>'; }).join("");
+            var go = document.getElementById("aiGo"), n = add + P.upd.length; go.disabled = !n; go.textContent = n ? "Import (" + n + ")" : "কিছু বদলাবে না"; go.style.opacity = n ? "" : ".5";
+        }
+        function aiDraw() {
+            var op = function (id, on, t) { return '<label class="ai-o"><input type="checkbox" id="' + id + '"' + (on ? " checked" : "") + ' onchange="aiCount()"><span>' + t + '</span></label>'; };
+            var row = function (k, name, val, os) { return '<div class="ai-r' + (val ? "" : " no") + '"><div>৳' + escHtml(name) + ' <small>' + AI.pc[name] + ' জন</small></div><select data-k="' + k + '" data-n="' + escAttr(name) + '" aria-label="' + escAttr(name) + '">' + os + '</select></div>'; };
+            var opt = function (v, t, s) { return '<option value="' + escAttr(v) + '"' + (v === s ? " selected" : "") + '>' + escHtml(t) + '</option>'; };
+            document.getElementById("aiBody").innerHTML = '<div class="ai-s">' + escHtml(AI.f) + '</div><div class="ai-n" id="aiNum"></div>' +
+                '<div class="ai-h">কী কী করবে</div>' + op("aiAdd", 1, "সাইটে নেই এমন গ্রাহক যোগ করবে") + op("aiFill", 1, "আগের গ্রাহকদের ফাঁকা ঘর পূরণ করবে") + op("aiSt", 1, "Active / Expired / Locked আপডেট করবে") + op("aiOver", 0, "আগে লেখা ঘরও ফাইলের তথ্য দিয়ে বদলে দেবে") +
+                '<div id="aiWarn"></div>' +
+                '<div class="ai-h">Net Bill দেখে প্যাকেজ</div><div class="ai-s">কমলা ঘরের বিল কোনো প্যাকেজের দামের সাথে মেলেনি। বেছে না দিলে প্যাকেজ ফাঁকা থাকবে।</div>' + Object.keys(AI.pc).sort(function (a, b) { return (AI.pkg[a] ? 1 : 0) - (AI.pkg[b] ? 1 : 0) || a - b; }).map(function (b) { return row("b", b, AI.pkg[b], opt("", "ফাঁকা থাকবে", AI.pkg[b]) + PKGS.map(function (z) { return opt(z.n + " Mbps", z.n + " Mbps", AI.pkg[b]); }).join("")); }).join("") +
+                '<div class="ai-s" style="margin-top:14px">ফাইলের Area বসবে "বাসা নং এবং ফ্ল্যাট/তলা" ঘরে। ওয়ার্ড, এলাকা ও বাকি ঘর আপনি হাতে বসাবেন।</div>';
+            aiCount();
+        }
+        document.getElementById("aiBody").addEventListener("change", function (e) {
+            var s = e.target, k = s.getAttribute("data-k"); if (!k || !AI) return;
+            var n = s.getAttribute("data-n"); AI.pkg[n] = s.value; AI.mem.b[n] = s.value; s.closest(".ai-r").classList.toggle("no", !s.value);
+            try { localStorage.setItem("agniImpMap", JSON.stringify(AI.mem)); } catch (er) { } aiCount();
+        });
+        function aiClose() { if (AI && AI.busy) return; AI = null; document.getElementById("aiBg").classList.remove("on"); }
+        function aiSave() {
+            if (!AI || AI.busy || !isPrivileged() || stNeedOnline()) return;
+            var P = aiPlan(), jobs = [], cu = fsdb.collection("customers"), go = document.getElementById("aiGo");
+            if (aiOn("aiOver") && !confirm("⚠️ আগে লেখা নাম, মোবাইল, NID, বাসা নং, প্যাকেজও ফাইলের তথ্য দিয়ে বদলে যাবে।\n\nএগোবেন?")) return;
+            if (aiOn("aiAdd")) P.add.forEach(function (d) { jobs.push(function (b) { d.auditLog = [mkAudit("created")]; b.set(cu.doc(d.id), flat(d)); }); });
+            // আগের গ্রাহকের শুধু বদলানো ঘরগুলো লেখা হয়, তাই পাসওয়ার্ড আর সরঞ্জামের তথ্যে হাত পড়ে না
+            P.upd.forEach(function (x) { jobs.push(function (b) { x.u.auditLog = (x.c.auditLog || []).concat([mkAudit("updated", x.c, Object.assign({}, x.c, x.u))]); b.update(cu.doc(String(x.c.id)), x.u); }); });
+            if (!jobs.length) return;
+            var tot = jobs.length, ok = 0; AI.busy = true; go.disabled = true;
+            var step = function () {
+                if (ok >= tot) return Promise.resolve(); go.textContent = "সেভ হচ্ছে " + ok + " / " + tot;
+                var part = jobs.slice(ok, ok + 100), b = fsdb.batch(); part.forEach(function (f) { f(b); }); return b.commit().then(function () { ok += part.length; return step(); });
+            };
+            var end = function (e) {
+                if (AI) AI.busy = false; aiClose();
+                cloudSync(function () { updateBadges(); showList(); });
+                if (!e) showPop("✅ " + (aiOn2 ? P.add.length : 0) + " জন নতুন যোগ হয়েছে, " + P.upd.length + " জনের তথ্য আপডেট হয়েছে।", "success");
+                else { console.error(e); showPop(ok + " / " + tot + " জন সেভ হয়েছে, তারপর আটকে গেছে (" + escHtml(e.code || e.message || "") + ")।\nএকই ফাইল আবার Import করুন, বাকিগুলো সেভ হবে।", "error"); }
+            }, aiOn2 = aiOn("aiAdd");
+            step().then(function () { end(); }, end);
+        }
 
         // ─── ADMIN ───
         // ─── ইউজার ম্যানেজমেন্ট: Coder / Admin / Editor / Viewer ───
@@ -6623,7 +6792,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
         function closePop() { document.getElementById("popBg").classList.remove("on"); }
 
         // ─── SEARCH ───
-        function doTopSearch(q) { q = String(q || "").trim().toLowerCase(); if (!q) return; var doSearch = function () { var filtered = DB.filter(function (c) { return [c.id, c.name, c.mobile, c.login].some(function (f) { return f != null && String(f).toLowerCase().indexOf(q) >= 0; }); }); if (!filtered.length) { showPop("কোনো ফলাফল পাওয়া যায়নি।", "warning"); document.getElementById("tbSearch").value = ""; return; } if (filtered.length === 1) { var idx = -1; for (var i = 0; i < DB.length; i++) { if (String(DB[i].id) === String(filtered[0].id)) { idx = i; break; } } cur = idx >= 0 ? idx : 0; curId = filtered[0].id; _fullPageBack = null; fSet(filtered[0]); hideHome(); var wasLight = document.body.classList.contains("lg-light"); document.body.className = "md-view user-view"; if (wasLight) document.body.classList.add("lg-light"); var ind = document.getElementById("modeInd"); ind.textContent = "👁 ভিউ"; ind.style.background = "#fef3c7"; ind.style.color = "#92400e";["bLock", "bPend", "bReq", "bOk"].forEach(function (b) { document.getElementById(b).classList.remove("show"); }); document.getElementById("btnSave").style.display = document.getElementById("btnReq").style.display = document.getElementById("btnLoadEdit").style.display = document.getElementById("btnEdit").style.display = "none"; document.getElementById("navId").value = cur + 1; document.getElementById("tbSearch").value = ""; window.scrollTo({ top: 0, behavior: "smooth" }); syncMobileBar(); return; } _lm = "list"; _la = filtered; document.getElementById("lpTtl").textContent = "🔍 Search Results (" + filtered.length + ")"; document.getElementById("lpBody").innerHTML = buildList(filtered, "list"); document.getElementById("lsIn").value = q; document.getElementById("lpBg").classList.add("on"); document.getElementById("tbSearch").value = ""; }; if (DB.length > 0) { doSearch(); } else { cloudSync(function () { doSearch(); }); } }
+        function doTopSearch(q) { q = String(q || "").trim().toLowerCase(); if (!q) return; var doSearch = function () { var filtered = DB.filter(function (c) { return [c.id, c.name, c.mobile, c.login].some(function (f) { return f != null && String(f).toLowerCase().indexOf(q) >= 0; }); }); var ex = filtered.filter(function (c) { return String(c.id).toLowerCase() === q || String(c.login || "").trim().toLowerCase() === q; }); if (ex.length === 1) filtered = ex; if (!filtered.length) { showPop("কোনো ফলাফল পাওয়া যায়নি।", "warning"); document.getElementById("tbSearch").value = ""; return; } if (filtered.length === 1) { if (!canLeaveForm()) return; var idx = -1; for (var i = 0; i < DB.length; i++) { if (String(DB[i].id) === String(filtered[0].id)) { idx = i; break; } } cur = idx >= 0 ? idx : 0; curId = filtered[0].id; _fullPageBack = null; fSet(filtered[0]); hideHome(); setMode("view"); document.getElementById("navId").value = cur + 1; document.getElementById("tbSearch").value = ""; window.scrollTo({ top: 0, behavior: "smooth" }); syncMobileBar(); return; } _lm = "list"; _la = filtered; document.getElementById("lpTtl").textContent = "🔍 Search Results (" + filtered.length + ")"; document.getElementById("lpBody").innerHTML = buildList(filtered, "list"); document.getElementById("lsIn").value = q; document.getElementById("lpBg").classList.add("on"); document.getElementById("tbSearch").value = ""; }; if (DB.length > 0) { doSearch(); } else { cloudSync(function () { doSearch(); }); } }
 
         // ─── EVENTS ───
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closePop(); closeLP(); closeVP(); closeAdm(); closeSidebar(); } });
@@ -6720,9 +6889,9 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             document.querySelector(".layout").style.display = p === "form" ? "flex" : "none";
             document.getElementById("listPage").style.display = p === "list" ? "block" : "none";
             document.getElementById("rcPage").style.display = p === "receipt" ? "block" : "none"; document.getElementById("salesPage").style.display = p === "sales" ? "block" : "none";
-            document.getElementById("mobileActionBar").style.display = p === "form" && window.innerWidth <= 860 ? "flex" : "none";
+            document.getElementById("mobileActionBar").style.display = p === "form" && window.innerWidth <= 860 ? "grid" : "none";
             document.getElementById("bootSkel").classList.remove("on");
-            document.documentElement.classList.toggle("pg-full", p !== "home" && p !== "form"); document.getElementById("sSales").classList.toggle("active", p === "sales"); document.getElementById("sHome").classList.toggle("active", p === "home"); document.getElementById("sList").classList.toggle("active", p === "list");
+            document.documentElement.classList.toggle("no-pwa", p !== "home"); document.documentElement.classList.toggle("pg-full", p !== "home" && p !== "form"); document.getElementById("sSales").classList.toggle("active", p === "sales"); document.getElementById("sHome").classList.toggle("active", p === "home"); document.getElementById("sList").classList.toggle("active", p === "list");
         }
         function pgNow() { return document.getElementById("salesPage").style.display === "block" ? "sales" : document.getElementById("rcPage").style.display === "block" ? "receipt" : document.getElementById("listPage").style.display === "block" ? "list" : document.querySelector(".layout").style.display === "flex" ? "form" : "home"; }
         // ফর্মে সেভ না করা কিছু থাকলে জিজ্ঞেস করে
@@ -6765,10 +6934,13 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
         }
         function dlIco(d) { return '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
         var DI = { sell: '<path d="M3 4h2l2.500 11h10L20 7H6M9 20h.01M16.500 20h.01"/>', open: '<path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>', call: '<path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/>', wa: '<path d="M21 11.500a8.500 8.500 0 0 1-12.600 7.400L3 21l2.100-5.400A8.500 8.500 0 1 1 21 11.500ZM8.500 11.500h.01M12.500 11.500h.01M16.500 11.500h.01"/>', rc: '<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2ZM9 8h6M9 12h6"/>', edit: '<path d="M12 20h9M16.500 3.500a2.100 2.100 0 0 1 3 3L7 19l-4 1 1-4Z"/>', req: '<path d="m22 2-7 20-4-9-9-4ZM22 2 11 13"/>', wait: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', del: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>' };
+        // মোবাইলে লেখাসহ বাটনগুলো সমান মাপে সাজায়
+        function dlRow(h) { var n = (h.match(/<button/g) || []).length, two = n > 4; return '<div class="dl-a tx' + (two && n % 2 ? " odd" : "") + '" style="grid-template-columns:repeat(' + (two ? Math.ceil(n / 2) : Math.max(3, n)) + ',minmax(0,1fr))">' + h + '</div>'; }
         function dlBtns(c) {
-            var b = function (a, ic, t, cls, off) { return '<button type="button" class="dl-i ' + (cls || "") + '" data-act="' + a + '" title="' + t + '" aria-label="' + t + '"' + (off ? " disabled" : "") + '>' + dlIco(DI[ic]) + '</button>'; };
-            var m = !mobIntl(c.mobile), h = b("open", "open", "Open") + b("call", "call", "Call", "", m) + b("wa", "wa", "WhatsApp", "wa", m) + b("rc", "rc", "Receipt") + (isViewer() ? "" : b("sell", "sell", "New Sales Bill")), id = String(c.id);
-            var ed = '<button type="button" class="dl-i dl-ed" data-act="edit" title="Edit">' + dlIco(DI.edit) + 'Edit</button>';
+            var mob = window.innerWidth <= 860, SH = { "New Sales Bill": "New Bill", "Move to Trash": "Trash", "Send Edit Request": "Request", "Waiting for approval": "Waiting" };
+            var b = function (a, ic, t, cls, off) { var w = mob || a === "open"; return '<button type="button" class="dl-i ' + (cls || "") + (w ? " tx" : "") + '" data-act="' + a + '" title="' + t + '" aria-label="' + t + '"' + (off ? " disabled" : "") + '>' + (mob ? "" : dlIco(DI[ic])) + (w ? SH[t] || t : "") + '</button>'; };
+            var m = !mobIntl(c.mobile), h = b("open", "open", "View") + b("call", "call", "Call", "", m) + b("wa", "wa", "WhatsApp", "wa", m) + b("rc", "rc", "Receipt") + (isViewer() ? "" : b("sell", "sell", "New Sales Bill")), id = String(c.id);
+            var ed = '<button type="button" class="dl-i dl-ed" data-act="edit" title="Edit">' + (mob ? "" : dlIco(DI.edit)) + 'Edit</button>';
             if (isPrivileged()) return ed + h + b("del", "del", "Move to Trash", "del");
             if (isViewer()) return h;
             if (canEditDirect()) return ed + h;
@@ -6804,7 +6976,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             if (!n) W.innerHTML = '<div class="dl-e">' + (DB.length ? "এই খোঁজে কোনো গ্রাহক পাওয়া যায়নি।" : "কোনো গ্রাহক নেই।") + '</div>';
             else if (window.innerWidth <= 860) W.innerHTML = view.map(function (c) {
                 var d = Number(c.totPrice) || 0;
-                return '<div class="dl-c' + (DL.sel[c.id] ? " sel" : "") + '" data-id="' + escAttr(c.id) + '"><div class="t">' + cb(c) + '<b>' + escHtml(c.name || "—") + '</b>' + (d > 0 ? '<span class="dl-due">৳' + d + ' due</span>' : "") + '</div><div class="s">' + acIco(c, 14) + ' ' + acSt(c) + ' · #' + escHtml(c.id) + [c.login, c.package_type, c.mobile, c.area, c.ward ? wardLbl(c.ward) : ""].filter(Boolean).map(function (v) { return " · " + escHtml(v); }).join("") + '</div><div class="dl-a">' + dlBtns(c) + '</div></div>';
+                return '<div class="dl-c' + (DL.sel[c.id] ? " sel" : "") + '" data-id="' + escAttr(c.id) + '"><div class="t">' + cb(c) + '<b>' + escHtml(c.name || "—") + '</b>' + (d > 0 ? '<span class="dl-due">৳' + d + ' due</span>' : "") + '</div><div class="s">' + acIco(c, 14) + ' ' + acSt(c) + ' · #' + escHtml(c.id) + [c.login, c.package_type, c.mobile, c.area, c.ward ? wardLbl(c.ward) : ""].filter(Boolean).map(function (v) { return " · " + escHtml(v); }).join("") + '</div>' + dlRow(dlBtns(c)) + '</div>';
             }).join("");
             else {
                 var all = view.length && view.every(function (c) { return DL.sel[c.id]; });
@@ -6971,7 +7143,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
         function slRender() {
             var W = slEl("slWrap"); slEl("slNew").style.display = isViewer() ? "none" : ""; slEl("slXls").style.display = slBoss() ? "" : "none";
             if (!SL.ready) {
-                slEl("slInfo").textContent = ""; slEl("slSum").innerHTML = slEl("slPages").innerHTML = "";
+                slEl("slClr").style.display = "none"; slEl("slInfo").textContent = ""; slEl("slSum").innerHTML = slEl("slPages").innerHTML = "";
                 W.innerHTML = SL.err ? '<div class="dl-e">' + (SL.err === "permission-denied" ? "🔒 Sales Bill এখনো চালু হয়নি। Firebase Rules-এ <b>sales</b>-এর অনুমতি যোগ করতে হবে।" : "বিলগুলো আনা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।") + '<br><button type="button" class="pg-b" style="margin-top:14px" onclick="slStart();slRender()">Try again</button></div>'
                     : '<div style="padding:12px">' + new Array(6).join('<div class="sk" style="height:38px;margin-bottom:8px;border-radius:9px"></div>') + '</div>'; return;
             }
@@ -6984,9 +7156,15 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             slEl("slUsr").innerHTML = '<option value="">All sellers</option>' + Object.keys(us).sort(function (a, b) { return String(us[a]).localeCompare(us[b]); }).map(function (k) { return '<option value="' + escAttr(k) + '">' + escHtml(us[k]) + '</option>'; }).join(""); slEl("slUsr").value = SL.usr;
             var rows = slRows(), sz = 50, pages = Math.max(1, Math.ceil(rows.length / sz)); SL.page = Math.min(Math.max(1, SL.page), pages);
             var from = (SL.page - 1) * sz, view = rows.slice(from, from + sz), boss = slBoss();
-            var act = function (b) { return '<span class="dl-a"><button type="button" class="dl-i" data-act="open" title="Open" aria-label="Open">' + dlIco(DI.open) + '</button>' + (boss && b.status === "pending" ? '<button type="button" class="dl-i wa" data-act="ok" title="Approve" aria-label="Approve">' + dlIco('<path d="m5 12.500 4.500 4.500L19 7.500"/>') + '</button><button type="button" class="dl-i del" data-act="no" title="Reject" aria-label="Reject">' + dlIco('<path d="M18 6 6 18M6 6l12 12"/>') + '</button>' : "") + (boss ? b.status === "deleted" ? '<button type="button" class="dl-i wa" data-act="res" title="Restore" aria-label="Restore">' + dlIco('<path d="M4 10h11a5 5 0 0 1 0 10h-4M8 6l-4 4 4 4"/>') + '</button>' : '<button type="button" class="dl-i del" data-act="del" title="Delete" aria-label="Delete">' + dlIco(DI.del) + '</button>' : "") + '</span>'; };
+            var mob = window.innerWidth <= 860, bt = function (a, ic, l, cls) { var w = mob || a === "open"; return '<button type="button" class="dl-i ' + (cls || "") + (w ? " tx" : "") + '" data-act="' + a + '" title="' + l + '" aria-label="' + l + '">' + (mob ? "" : dlIco(ic)) + (w ? l : "") + '</button>'; };
+            var act = function (b) {
+                var h = bt("open", DI.open, "View") + (boss && b.status === "pending" ? bt("ok", '<path d="m5 12.500 4.500 4.500L19 7.500"/>', "Approve", "wa") + bt("no", '<path d="M18 6 6 18M6 6l12 12"/>', "Reject", "del") : "") +
+                    (boss ? b.status === "deleted" ? bt("res", '<path d="M4 10h11a5 5 0 0 1 0 10h-4M8 6l-4 4 4 4"/>', "Restore", "wa") + (isCoderUser() ? bt("purge", DI.del, "Delete Forever", "del") : "") : bt("del", DI.del, "Delete", "del") : "");
+                return mob ? dlRow(h) : '<span class="dl-a">' + h + '</span>';
+            };
+            slEl("slClr").style.display = isCoderUser() && SL.tab === "deleted" && SALES.some(function (b) { return b.status === "deleted"; }) ? "" : "none";
             if (!rows.length) W.innerHTML = '<div class="dl-e">' + (SALES.length ? "এখানে কোনো বিল নেই।" : isViewer() ? "এখনো কোনো বিল নেই।" : "এখনো কোনো বিল নেই। <b>New Bill</b> চেপে প্রথম বিলটি বানান।") + '</div>';
-            else if (window.innerWidth <= 860) W.innerHTML = view.map(function (b) { return '<div class="dl-c" data-no="' + escAttr(b.no) + '"><div class="t"><b>' + escHtml(b.name) + '</b>' + slChip(b) + '</div><div class="s">' + escHtml(b.no) + ' · ' + escHtml(slDate(b.date)) + '<br>Billed by ' + escHtml(b.byName) + (b.apName ? ' · Approved by ' + escHtml(b.apName) : "") + '<br>' + escHtml(slItemsTxt(b)) + '</div><div class="sl-mr"><span>Total <b>' + slM(b.total) + '</b></span>' + (b.due > 0 && (b.status === "approved" || b.status === "pending") ? '<span class="dl-due">Due ' + slM(b.due) + '</span>' : "") + act(b) + '</div></div>'; }).join("");
+            else if (window.innerWidth <= 860) W.innerHTML = view.map(function (b) { return '<div class="dl-c" data-no="' + escAttr(b.no) + '"><div class="t"><b>' + escHtml(b.name) + '</b>' + slChip(b) + '</div><div class="s">' + escHtml(b.no) + ' · ' + escHtml(slDate(b.date)) + '<br>Billed by ' + escHtml(b.byName) + (b.apName ? ' · Approved by ' + escHtml(b.apName) : "") + '<br>' + escHtml(slItemsTxt(b)) + '</div><div class="sl-mr"><span>Total <b>' + slM(b.total) + '</b></span>' + (b.due > 0 && (b.status === "approved" || b.status === "pending") ? '<span class="dl-due">Due ' + slM(b.due) + '</span>' : "") + '</div>' + act(b) + '</div>'; }).join("");
             else W.innerHTML = '<table class="dl-t"><thead><tr><th class="c1">Bill No</th><th>Date</th><th>Customer</th><th>Items</th><th class="n">Total</th><th class="n">Paid</th><th class="n">Due</th><th>Status</th><th>Billed by</th><th>Approved by</th><th class="ca">Action</th></tr></thead><tbody>' + view.map(function (b) {
                 return '<tr data-no="' + escAttr(b.no) + '"><td class="c1"><span class="dl-id">' + escHtml(b.no) + '</span></td><td>' + escHtml(slDate(b.date)) + '</td><td class="nm">' + escHtml(b.name) + (b.custId ? ' <span class="dl-z">#' + escHtml(b.custId) + '</span>' : "") + '</td><td class="rm" title="' + escAttr(slItemsTxt(b)) + '">' + escHtml(slItemsTxt(b)) + '</td><td class="n"><b>' + slM(b.total) + '</b></td><td class="n">' + slM(b.paid) + '</td><td class="n">' + (b.status !== "approved" && b.status !== "pending" ? '<span class="dl-z">—</span>' : b.due > 0 ? '<span class="dl-due">' + slM(b.due) + '</span>' : '<span class="dl-z">0</span>') + '</td><td>' + slChip(b) + '</td><td>' + escHtml(b.byName) + '</td><td>' + (b.apName ? escHtml(b.apName) : '<span class="dl-z">—</span>') + '</td><td class="ca">' + act(b) + '</td></tr>';
             }).join("") + '</tbody></table>';
@@ -7086,7 +7264,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             var boss = slBoss(), P = b.status === "pending", A = b.status === "approved", btn = function (f, cls, t) { return '<button type="button" class="pg-b ' + cls + '" onclick="' + f + '">' + t + '</button>'; }, q = "'" + escAttr(b.no) + "'";
             slEl("slVTtl").textContent = b.no; slEl("slVSt").innerHTML = slChip(b);
             slEl("slVBtn").innerHTML = (P && boss ? btn("slApprove(" + q + ")", "main", "✓ Approve") + btn("slReject(" + q + ")", "red", "✕ Reject") : "") + (P && (boss || b.by === currentUser.username) ? btn("slEdit(" + q + ")", "", "Edit") : "") +
-                (A ? (boss && b.due > 0 ? btn("slPayUI()", "main", "＋ Receive Payment") : "") + btn("slWa(" + q + ")", "wa", "WhatsApp") + btn("slPrint()", "", "Print / PDF") + "" : "") + (boss ? b.status === "deleted" ? btn("slRestore(" + q + ")", "main", "Restore") : btn("slDelete(" + q + ")", "red", "Delete") : "") + (!P && !A && !isViewer() ? btn("slCopy(" + q + ")", "", "Copy to New Bill") : "");
+                (A ? (boss && b.due > 0 ? btn("slPayUI()", "main", "＋ Receive Payment") : "") + btn("slWa(" + q + ")", "wa", "WhatsApp") + btn("slPrint()", "", "Print / PDF") + "" : "") + (boss ? b.status === "deleted" ? btn("slRestore(" + q + ")", "main", "Restore") + (isCoderUser() ? btn("slPurge([" + q + "])", "red", "Delete Forever") : "") : btn("slDelete(" + q + ")", "red", "Delete") : "") + (!P && !A && !isViewer() ? btn("slCopy(" + q + ")", "", "Copy to New Bill") : "");
             slEl("slVMsg").textContent = P ? (boss ? "অনুমোদনের আগে পণ্য, দাম ও পরিশোধ মিলিয়ে নিন।" : "Admin-এর অনুমোদনের অপেক্ষায়। অনুমোদন হলে প্রিন্ট ও WhatsApp করা যাবে।") : b.status !== "approved" ? "কারণ: " + (b.reason || "লেখা নেই") : "";
             if (!same) slEl("slPayBox").style.display = "none"; if (!(b.due > 0)) slEl("slPayBox").style.display = "none";
             slEl("slFrame").srcdoc = slHtml(b);
@@ -7110,6 +7288,17 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             var b = slBy(no); if (!b || !slBoss() || b.status === "deleted") return;
             var w = prompt("🗑️ " + no + " — " + b.name + " (" + slM(b.total) + ")\nডিলিট করলে হিসাব থেকে বাদ যাবে, পরে Deleted ট্যাব থেকে ফেরানো যাবে।\n\nডিলিট করার কারণ লিখুন:"); if (w === null) return; if (!w.trim()) { showPop("ডিলিট করতে হলে কারণ লিখতে হবে।", "warning"); return; }
             slChange(no, b.status, function (o) { return { status: "deleted", prev: o.status, reason: w.trim(), log: (o.log || []).concat(slLog("deleted", w.trim())) }; }, "🗑️ " + no + " ডিলিট হয়েছে।");
+        }
+        // Coder: Deleted ট্যাবের বিল চিরতরে মোছা (Rules-এও শুধু Coder, আর শুধু "deleted" বিল)
+        function slPurge(nos) {
+            if (!isCoderUser() || SL.busy) return;
+            nos = (nos || SALES.filter(function (b) { return b.status === "deleted"; }).map(function (b) { return b.no; })).filter(function (n) { var b = slBy(n); return b && b.status === "deleted"; });
+            if (!nos.length || stNeedOnline() || !confirm("⚠️ " + (nos.length === 1 ? nos[0] : nos.length + " টি বিল") + " চিরতরে মুছে যাবে, ইতিহাসসহ। আর কোনোভাবেই ফেরানো যাবে না।\n\nমুছবেন?")) return;
+            slBusy(true); var ok = 0, bad = null;
+            Promise.all(nos.map(function (n) { return fsdb.collection("sales").doc(n).delete().then(function () { ok++; SALES = SALES.filter(function (b) { return b.no !== n; }); }, function (e) { bad = e; }); })).then(function () {
+                slBusy(false); slBadge(); if (SL.view === "view" && ok) showSales(true); else if (pgNow() === "sales" && SL.view === "list") slRender();
+                if (!bad) showPop("🗑️ " + ok + " টি বিল চিরতরে মোছা হয়েছে।", "success"); else if (bad.code === "permission-denied") showPop("🔒 Firebase Rules-এ বিল চিরতরে মোছার অনুমতি এখনো দেওয়া নেই। নতুন Rules বসিয়ে Publish করুন।", "error"); else stFail(bad);
+            });
         }
         function slRestore(no) { var b = slBy(no); if (!b || !confirm(no + " আবার ফিরিয়ে আনবেন?")) return; slChange(no, "deleted", function (o) { return { status: SL_ST[o.prev] && o.prev !== "deleted" ? o.prev : "pending", log: (o.log || []).concat(slLog("restored")) }; }, "✅ " + no + " ফিরিয়ে আনা হয়েছে।"); }
         function slPayUI() { var b = slBy(SL.no); slEl("slPayBox").style.display = "flex"; slEl("slPayAmt").value = b.due; slEl("slPayAmt").focus(); slEl("slPayAmt").select(); }
@@ -7145,7 +7334,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             slEl("slUsr").addEventListener("change", function () { SL.usr = this.value; SL.page = 1; slRender(); });
             slEl("slTabs").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) { SL.tab = b.getAttribute("data-tab"); SL.page = 1; slRender(); } });
             slEl("slPages").addEventListener("click", function (e) { var b = e.target.closest("[data-pg]"); if (b) { SL.page = Number(b.getAttribute("data-pg")); slRender(); window.scrollTo(0, 0); } });
-            slEl("slWrap").addEventListener("click", function (e) { var r = e.target.closest("[data-no]"), a = e.target.closest("[data-act]"); if (!r) return; var no = r.getAttribute("data-no"), k = a ? a.getAttribute("data-act") : "open"; if (k === "ok") slApprove(no); else if (k === "no") slReject(no); else if (k === "del") slDelete(no); else if (k === "res") slRestore(no); else slOpen(no); });
+            slEl("slWrap").addEventListener("click", function (e) { var r = e.target.closest("[data-no]"), a = e.target.closest("[data-act]"); if (!r) return; var no = r.getAttribute("data-no"), k = a ? a.getAttribute("data-act") : "open"; if (k === "ok") slApprove(no); else if (k === "no") slReject(no); else if (k === "del") slDelete(no); else if (k === "res") slRestore(no); else if (k === "purge") slPurge([no]); else slOpen(no); });
             slEl("slForm").addEventListener("input", function (e) {
                 if (e.target.id === "slCq") { slSuggest(); return; } SL.dirty = true; slEl("slErr").textContent = "";
                 if (e.target.classList.contains("n") && e.target.parentNode.className === "sl-ln") {   // আগে বিক্রি হওয়া পণ্য হলে শেষ দামটা বসায়
@@ -7935,7 +8124,7 @@ function fBar(n, names) {
     if (!b.contains("md-disabled")) { bar.style.display = "flex"; bar.style.background = bg; bar.style.color = col; bar.style.borderColor = bd; bar.innerHTML = html; }
     var sv = document.getElementById("btnSave"), mv = document.getElementById("mabSave");
     if (sv) { sv.textContent = "💾 Save" + (n ? " (" + n + ")" : ""); sv.classList.toggle("pulse", n > 0); }
-    if (mv) { mv.textContent = "💾 Save" + (n ? " (" + n + ")" : ""); mv.classList.toggle("pulse", n > 0); }
+    if (mv) { mv.textContent = "Save" + (n ? " (" + n + ")" : ""); mv.classList.toggle("pulse", n > 0); }
 }
 function fRevert() {
     if (!_dirtyN || !confirm(_dirtyN + " টি পরিবর্তন বাদ দিয়ে আগের তথ্য ফিরিয়ে আনবেন?")) return;
@@ -8310,7 +8499,7 @@ window.addEventListener("load", function () {
             if (tb) tb.style.left = window.innerWidth <= 860 ? "0" : "var(--sb-width)";
             if (!mab) return;
             if (!currentUser || pgNow() !== "form") { mab.style.display = "none"; }
-            else if (window.innerWidth <= 860) { mab.style.display = "flex"; }
+            else if (window.innerWidth <= 860) { mab.style.display = "grid"; }
             else { mab.style.display = "none"; }
         });
 
@@ -8331,7 +8520,7 @@ window.addEventListener("load", function () {
     <!--clean autocomplete সিস্টেম-->
     <script>
         // ── অ্যাপের সংস্করণ: নতুন আপডেট দিলে নিচের দুটো মান বদলান ──
-        var APP_VERSION = "2.6.4";
+        var APP_VERSION = "2.7.1";
         var APP_DATE = "2026-12-23";
         (function () {
             function fill() {
