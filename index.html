@@ -3787,19 +3787,25 @@
         @media (max-width: 860px) { #areaList { flex: none; height: auto; min-height: 0; max-height: 320px; } }
     </style>
     <style>
-        /* ── লোডিং (লগইন ফিরিয়ে আনার সময়) ── */
-        #boot { display: none; position: absolute; inset: 0; z-index: 5; flex-direction: column; align-items: center; justify-content: center; gap: 30px; background: radial-gradient(60% 50% at 50% 42%, #14233f 0%, #0b1220 70%); }
-        #loginScreen.resuming > #boot { display: flex; visibility: visible; } #loginScreen.resuming::after { content: none !important; }
-        .bt-w { position: relative; width: 148px; height: 148px; display: flex; align-items: center; justify-content: center; }
-        .bt-w i { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid #22c55e; opacity: 0; animation: btWave 2.7s cubic-bezier(.2,.6,.35,1) infinite; } .bt-w i:nth-child(2) { animation-delay: .9s; } .bt-w i:nth-child(3) { animation-delay: 1.8s; }
-        .bt-r { position: absolute; inset: 14px; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 32%, #22c55e 62%, #38bdf8 82%, transparent 83%); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); animation: btSpin 1.25s linear infinite; }
-        .bt-l { position: relative; width: 88px; height: 88px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 34px rgba(34,197,94,.28); animation: btBreath 2.7s ease-in-out infinite; } .bt-l img { width: 68px; height: 52px; object-fit: contain; }
-        .bt-t { text-align: center; font-family: "Hind Siliguri", sans-serif; } .bt-t b { display: block; color: #fff; font-size: 17px; font-weight: 700; } .bt-t span { display: block; margin-top: 4px; font-size: 13px; color: #93a4bd; }
-        .bt-b { width: 190px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden; margin: 16px auto 0; } .bt-b::after { content: ""; display: block; width: 45%; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #22c55e, #38bdf8); animation: btBar 1.35s ease-in-out infinite; }
-        @keyframes btWave { 0% { transform: scale(.62); opacity: .75; } 100% { transform: scale(1.75); opacity: 0; } } @keyframes btSpin { to { transform: rotate(360deg); } } @keyframes btBreath { 50% { transform: scale(1.045); } } @keyframes btBar { 0% { transform: translateX(-105%); } 100% { transform: translateX(235%); } }
+        /* ── লোডিং: workflow এনিমেশন + অক্ষর চারপাশ থেকে এসে জোড়া লাগে, তারপর আলো জ্বলে ── */
+        #boot { display: none; position: fixed; inset: 0; z-index: 10000; overflow: hidden; flex-direction: column; align-items: center; justify-content: center; gap: 26px; background: radial-gradient(circle, rgba(148,163,184,.16) 1px, transparent 1.4px) 0 0 / 26px 26px, radial-gradient(70% 60% at 50% 42%, #16233c 0%, #0b1220 75%); transition: opacity .35s, transform .35s; }
+        #boot.go { display: flex; } #boot.out { opacity: 0; transform: scale(1.03); pointer-events: none; }
+        .wf { position: relative; width: min(600px, 94vw); aspect-ratio: 480 / 286; } .wf svg { width: 100%; height: 100%; display: block; overflow: visible; }
+        .wf .nd { fill: #131f35; stroke: #64748b; stroke-width: 1.6; transition: stroke .35s; } .wf .ic { fill: none; stroke: #e2e8f0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .wf text { fill: #cbd5e1; font: 600 13.5px "Hind Siliguri", sans-serif; text-anchor: middle; }
+        .wf .wr { fill: none; stroke: #475569; stroke-width: 1.6; transition: stroke .35s; } .wf .ds { stroke-dasharray: 4 5; } .wf .pl { fill: none; stroke: #4ade80; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 9 91; stroke-dashoffset: 9; animation: wfFlow 1.15s linear infinite; } .wf .pl.b { stroke: #38bdf8; }
+        .wf .g { opacity: 0; transform-box: fill-box; transform-origin: center; animation: wfPop .42s cubic-bezier(.2,.9,.3,1.25) forwards; animation-delay: var(--d, 0s); }
+        .wf .lg { position: absolute; left: 36.6%; top: 23%; width: 26.8%; height: 30.2%; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1.6px #64748b; opacity: 0; animation: wfPop .42s cubic-bezier(.2,.9,.3,1.25) .12s forwards; transition: box-shadow .35s; } .wf .lg img { width: 82%; height: 78%; object-fit: contain; }
+        .on .wf .nd, .on .wf .wr { stroke: #22c55e; } .on .wf .lg { box-shadow: 0 0 0 2px #22c55e, 0 0 38px rgba(34,197,94,.5); }
+        .dv { position: relative; padding: 0 12px; text-align: center; white-space: nowrap; font: 600 clamp(17px, 4.9vw, 25px)/1.4 "Hind Siliguri", sans-serif; color: #7f8da3; transition: color .3s, text-shadow .3s; } .dv a { color: inherit; text-decoration: none; font-weight: 700; transition: color .3s, text-shadow .3s; }
+        .dv i { display: inline-block; font-style: normal; white-space: pre; opacity: 0; animation: dvIn .95s cubic-bezier(.16,.84,.28,1) forwards; animation-delay: var(--d); }
+        .on .dv { color: #e2e8f0; animation: dvOn .42s steps(1) 1; } .on .dv a { color: #4ade80; text-shadow: 0 0 20px rgba(74,222,128,.65); } .dv a:focus-visible { outline: 2px solid #4ade80; outline-offset: 4px; border-radius: 4px; }
+        .dv::after { content: ""; display: block; height: 2px; width: 0; margin: 7px auto 0; border-radius: 2px; background: linear-gradient(90deg, transparent, #22c55e, #38bdf8, transparent); transition: width .45s; } .on .dv::after { width: 100%; }
+        @keyframes wfFlow { to { stroke-dashoffset: -91; } } @keyframes wfPop { 0% { opacity: 0; transform: scale(.55); } 100% { opacity: 1; transform: none; } }
+        @keyframes dvIn { 0% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(2); } 30% { opacity: 1; } 100% { opacity: 1; transform: none; } } @keyframes dvOn { 0% { opacity: 1; } 18% { opacity: .25; } 34% { opacity: 1; } 52% { opacity: .4; } 70% { opacity: 1; } }
+        @media (max-width: 860px) { #boot { gap: 34px; } }
+        @media (prefers-reduced-motion: reduce) { .wf .g, .wf .lg, .dv i { animation: none; opacity: 1; } .wf .pl { animation-duration: 4s; } .on .dv, .sk { animation: none; } }
         /* ডাটা আসার আগে পেজের ছায়া */
         html.pg-full #thTab { display: none !important; } #bootSkel { display: none; max-width: 1180px; margin: 6px auto; } #bootSkel.on { display: block; } .sk { border-radius: 14px; background: linear-gradient(100deg, rgba(148,163,184,.10) 30%, rgba(148,163,184,.22) 50%, rgba(148,163,184,.10) 70%) 0 0 / 220% 100%; animation: skMove 1.3s linear infinite; } .sk-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 12px 0; } @keyframes skMove { to { background-position: -220% 0; } }
-        @media (prefers-reduced-motion: reduce) { .bt-w i, .bt-r, .bt-l, .sk { animation: none; } .bt-b::after { animation-duration: 3s; } }
 
         /* ── ফুল পেজ: Data List ও রসিদ ── */
         .pg { display: none; --p-c: #1e293b; --p-c2: #243247; --p-f: rgba(255,255,255,.055); --p-b: rgba(255,255,255,.11); --p-t: #cbd5e1; --p-m: #94a3b8; --p-s: #fff; --p-acc: #4ade80; --p-due: #f87171; color: var(--p-t); font-family: "Hind Siliguri", sans-serif; }
@@ -3842,9 +3848,42 @@
     <!-- Overlay -->
     <div id="sbOverlay" onclick="closeSidebar()"></div>
 
+    <div id="boot" role="status" aria-label="Loading">
+        <div class="wf"><svg viewBox="0 0 480 286" aria-hidden="true"><path class="wr " d="M86 109H176"/><path class="pl " pathLength="100" d="M86 109H176" style="animation-delay:0.00s"/><path class="wr " d="M304 109C350 109 346 58 394 58"/><path class="pl " pathLength="100" d="M304 109C350 109 346 58 394 58" style="animation-delay:-0.31s"/><path class="wr " d="M304 109C350 109 346 156 394 156"/><path class="pl b" pathLength="100" d="M304 109C350 109 346 156 394 156" style="animation-delay:-0.62s"/><path class="wr ds" d="M208 152C208 186 170 172 170 208"/><path class="pl b" pathLength="100" d="M208 152C208 186 170 172 170 208" style="animation-delay:-0.93s"/><path class="wr ds" d="M240 152V208"/><path class="pl " pathLength="100" d="M240 152V208" style="animation-delay:-1.24s"/><path class="wr ds" d="M272 152C272 186 310 172 310 208"/><path class="pl b" pathLength="100" d="M272 152C272 186 310 172 310 208" style="animation-delay:-1.55s"/><g class="g" style="--d:0s"><rect class="nd" x="26" y="79" width="60" height="60" rx="13"/><g class="ic" transform="translate(44 97)"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-7 8-7s8 3 8 7"/></g><text x="56" y="157">Login</text></g><g class="g" style="--d:0.22s"><rect class="nd" x="394" y="30" width="56" height="56" rx="13"/><g class="ic" transform="translate(410 46)"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></g><text x="422" y="104">Customers</text></g><g class="g" style="--d:0.3s"><rect class="nd" x="394" y="128" width="56" height="56" rx="13"/><g class="ic" transform="translate(410 144)"><path d="M4 20V4M4 20h16M9 16v-4M13 16V8M17 16v-6"/></g><text x="422" y="202">Reports</text></g><g class="g" style="--d:0.34s"><circle class="nd" cx="170" cy="232" r="24"/><g class="ic" transform="translate(158 220)"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6ZM9 12l2 2 4-4"/></g><text x="170" y="274">Security</text></g><g class="g" style="--d:0.4s"><circle class="nd" cx="240" cy="232" r="24"/><g class="ic" transform="translate(228 220)"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/></g><text x="240" y="274">Data</text></g><g class="g" style="--d:0.46s"><circle class="nd" cx="310" cy="232" r="24"/><g class="ic" transform="translate(298 220)"><path d="M20 11a8 8 0 0 0-14-4L3 10M3 4v6h6M4 13a8 8 0 0 0 14 4l3-3M21 20v-6h-6"/></g><text x="310" y="274">Sync</text></g></svg><div class="lg"><img class="js-logo" src="logo.png" alt=""></div></div>
+        <div class="dv" id="bootDev"><span>Developed by </span><a href="https://wa.me/8801786945337" target="_blank" rel="noopener" aria-label="Arafat Ahmed">Arafat Ahmed</a></div>
+    </div>
+    <script>
+        // লোডিং পর্দা: অক্ষর জোড়া লাগা (~১.৪ সে.) শেষ হলে আলো জ্বলে, তারপর সাইট খোলে। এই সময়ে পেছনে ডাটা নামতেই থাকে।
+        (function () {
+            var b = document.getElementById("boot"), sid = null; try { sid = localStorage.getItem("agni_sid"); } catch (e) { }
+            if (!sid) { b.remove(); return; }
+            var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, t0 = Date.now(), done = false, n = 0;
+            Array.prototype.forEach.call(document.getElementById("bootDev").children, function (el) {
+                var s = el.textContent; el.textContent = "";
+                s.split("").forEach(function (c) {
+                    var i = document.createElement("i"), a = (n * 137.5 + Math.random() * 40) * Math.PI / 180, R = Math.max(window.innerWidth, window.innerHeight) * .62;   // প্রতিটি অক্ষর আলাদা দিক থেকে
+                    i.textContent = c; i.setAttribute("aria-hidden", "true");
+                    i.style.cssText = "--x:" + Math.round(Math.cos(a) * R) + "px;--y:" + Math.round(Math.sin(a) * R) + "px;--r:" + Math.round(Math.random() * 540 - 270) + "deg;--d:" + (n++ * .018).toFixed(3) + "s"; el.appendChild(i);
+                });
+            });
+            b.classList.add("go");
+            var onAt = calm ? 0 : 1400, minMs = calm ? 0 : 2000;
+            setTimeout(function () { b.classList.add("on"); }, onAt);
+            function close(wait) {
+                if (done) return; done = true;
+                setTimeout(function () { b.classList.add("out"); setTimeout(function () { b.remove(); }, 380); }, wait);
+            }
+            window.addEventListener("DOMContentLoaded", function () {
+                var ls = document.getElementById("loginScreen"), chk = function () {
+                    if (ls.style.display === "none") close(Math.max(0, minMs - (Date.now() - t0)));   // লগইন ঠিক আছে
+                    else if (!ls.classList.contains("resuming")) close(0);   // আবার লগইন লাগবে
+                };
+                new MutationObserver(chk).observe(ls, { attributes: true, attributeFilter: ["class", "style"] }); chk();
+            });
+        })();
+    </script>
     <div id="loginScreen">
         <script>try { if (localStorage.getItem("agni_sid")) { var _ls = document.getElementById("loginScreen"); _ls.classList.add("resuming"); setTimeout(function () { _ls.classList.remove("resuming"); }, 10000); } } catch (e) { }</script>
-        <div id="boot" role="status" aria-label="Loading"><div class="bt-w"><i></i><i></i><i></i><div class="bt-r"></div><div class="bt-l"><img class="js-logo" src="logo.png" alt=""></div></div><div class="bt-t"><b class="js-brand">AGNI SYSTEMS</b><span>Loading your dashboard</span><div class="bt-b"></div></div></div>
         <div class="grid-bg"></div>
         <div class="glow-top"></div>
         <div class="glow-bl"></div>
@@ -7950,7 +7989,7 @@ window.addEventListener("load", function () {
     <!--clean autocomplete সিস্টেম-->
     <script>
         // ── অ্যাপের সংস্করণ: নতুন আপডেট দিলে নিচের দুটো মান বদলান ──
-        var APP_VERSION = "2.5.0";
+        var APP_VERSION = "2.5.1";
         var APP_DATE = "2026-12-23";
         (function () {
             function fill() {
