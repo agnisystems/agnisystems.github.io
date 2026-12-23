@@ -16,7 +16,6 @@
   //  1. Config
   // ──────────────────────────────────────────────
   var AC_FIELDS = [
-    { id: "fArea",  dbKey: "area",   label: "এলাকা"       },
     { id: "fThana", dbKey: "thana",  label: "থানা"         },
     { id: "fHouse", dbKey: "house",  label: "বাসা"         },
     { id: "fRem",   dbKey: "remark", label: "মন্তব্য"      },

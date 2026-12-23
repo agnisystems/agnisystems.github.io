@@ -3558,6 +3558,10 @@
         /* ═══ থিম কাস্টমাইজার ═══ */
         #thTab { display: none; position: fixed; right: 0; top: 42%; z-index: 1300; width: 42px; height: 42px; border: 0; border-radius: 12px 0 0 12px; background: var(--pri); color: #fff; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.35); -webkit-tap-highlight-color: transparent; }
         #thTab svg { transition: transform .5s; } #thTab:hover svg { transform: rotate(90deg); }
+        .rcl-item.re-item { flex-wrap: wrap; }
+        .re-ch { flex: 1 1 100%; grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+        .re-c { font-size: 12px; line-height: 1.5; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 3px 9px; color: #334155; overflow-wrap: anywhere; }
+        .re-c b { color: #475569; } .re-c s { color: #dc2626; } .re-c i { color: #15803d; font-style: normal; font-weight: 700; }
         #thPanel { position: fixed; top: 0; right: 0; bottom: 0; width: 340px; max-width: 92vw; z-index: 4500; background: #1e293b; color: #e2e8f0; transform: translateX(106%); transition: transform .28s ease; box-shadow: -10px 0 40px rgba(0,0,0,.45); display: flex; flex-direction: column; font-family: "Hind Siliguri", sans-serif; }
         #thPanel.on { transform: none; }
         #thPanel .th-hd { padding: 14px 18px; border-bottom: 1px solid rgba(148,163,184,.22); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -3583,7 +3587,7 @@
         body.lg-light #thPanel .th-opt { background: #fff; } body.lg-light #thPanel .th-opt.on { background: #f8fafc; }
         body.lg-light #thPanel .th-hd, body.lg-light #thPanel .th-opt { border-color: #e2e8f0; } body.lg-light #thPanel .th-opt.on { border-color: var(--pri); }
         body.lg-light #thPanel .th-tag { background: #eef2ff; color: #4f46e5; }
-        @media print { #thTab, #thPanel, #ptEdit { display: none !important; } }
+        @media print { #thTab, #thPanel, #ptEdit, #arPick { display: none !important; } }
         /* স্কিন: Bordered */
         html.skin-bordered .hm-card, html.skin-bordered .hm-stat, html.skin-bordered .hm-isp-card, html.skin-bordered .hm-recent, html.skin-bordered .hm-welcome, html.skin-bordered .hm-req-card { box-shadow: none !important; border: 1px solid rgba(148,163,184,.5) !important; }
         /* কনটেন্ট: Compact */
@@ -3778,6 +3782,7 @@
         <div class="sb-item" onclick="showList();closeSidebar();"><span class="sb-ico">📋</span> Data List <span
                 class="sb-badge green" id="sBadgeList">0</span></div>
         <div class="sb-item" onclick="showRecent();closeSidebar();"><span class="sb-ico">🆕</span> Recently Added</div>
+        <div class="sb-item" onclick="showRecentEdits();closeSidebar();"><span class="sb-ico">📝</span> Recently Edited</div>
         <div class="sb-item" id="sMyReqs" style="display:none" onclick="showMyApproved();closeSidebar();"><span
                 class="sb-ico">✅</span> Approved <span class="sb-badge green" id="sBadgeMyApr">0</span></div>
         <div class="sb-div"></div>
@@ -4121,9 +4126,8 @@
                         <tr>
                             <td class="tbl-lbl"><label for="fArea">এলাকা (Area):</label></td>
                             <td>
-                                <input type="text" id="fArea" list="areaDatalist" autocomplete="off"
+                                <input type="text" id="fArea" autocomplete="off"
                                     oninput="onAreaInput()" onchange="onAreaChange()" />
-                                <datalist id="areaDatalist"></datalist>
                             </td>
                         </tr>
                         
@@ -5119,19 +5123,98 @@ function onWardChange() {
 
 function onAreaChange() {
     var v = document.getElementById("fArea").value;
-    var w = findWardByArea(v);
+    var w = wardForArea(v);
     if (w) { document.getElementById("fWard").value = w; updateAreaDatalist(w); }
 }
 
 function onAreaInput() {
     var v = document.getElementById("fArea").value.trim();
-    var w = findWardByArea(v);
+    var w = wardForArea(v);
     if (w) document.getElementById("fWard").value = w;
 }
+// একই নামের এলাকা দুই ওয়ার্ডে থাকলে (যেমন Puraton Panchagarh) বেছে নেওয়া ওয়ার্ডটাই থাকে
+function wardForArea(v) {
+    var cw = document.getElementById("fWard").value, a = String(v || "").trim();
+    return cw && WARD_AREAS[cw] && WARD_AREAS[cw].indexOf(a) >= 0 ? cw : findWardByArea(a);
+}
+
+// ── এলাকা বাছাই: উপরে ওয়ার্ড নং, নিচে সেই ওয়ার্ডের এলাকাগুলো ──
+(function () {
+    var inp = document.getElementById("fArea"), box = null, sel = -1;
+    var st = document.createElement("style");
+    st.textContent = "#arPick{position:fixed;z-index:2500;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 14px 40px rgba(15,23,42,.35);font-family:'Hind Siliguri',sans-serif;color:#1e293b}" +
+        "#arPick .ar-h{position:sticky;top:0;background:#eef2ff;color:#3730a3;font-weight:700;font-size:13px;padding:6px 12px;border-bottom:1px solid #c7d2fe}" +
+        "#arPick .ar-h.on{background:#dcfce7;color:#166534;border-color:#86efac}" +
+        "#arPick .ar-l{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 11px}" +
+        "#arPick .ar-a{border:1px solid #cbd5e1;background:#f8fafc;color:#1e293b;border-radius:16px;padding:5px 12px;font:600 13px 'Hind Siliguri',sans-serif;cursor:pointer}" +
+        "#arPick .ar-a:hover,#arPick .ar-a.hi{background:#4f46e5;border-color:#4f46e5;color:#fff}#arPick .ar-a.cur{background:#16a34a;border-color:#16a34a;color:#fff}" +
+        "#arPick .ar-n{padding:12px;font-size:12.5px;color:#64748b}";
+    document.head.appendChild(st);
+    function hide() { if (box) box.style.display = "none"; sel = -1; }
+    function shown() { return box && box.style.display === "block"; }
+    function place() {
+        // দেখা যাচ্ছে যেটুকু (মোবাইলে কিবোর্ড বাদ দিয়ে) শুধু তার ভেতরেই বসে
+        var r = inp.getBoundingClientRect(), vv = window.visualViewport, L = vv ? vv.offsetLeft : 0, T = vv ? vv.offsetTop : 0, vw = vv ? vv.width : window.innerWidth, vh = vv ? vv.height : window.innerHeight;
+        if (r.bottom < T || r.top > T + vh) { hide(); return; }
+        var w = Math.min(Math.max(r.width, 320), vw - 12), below = T + vh - r.bottom - 10, above = r.top - T - 10, up = below < 200 && above > below;
+        box.style.width = w + "px"; box.style.left = Math.max(L + 6, Math.min(r.left, L + vw - w - 6)) + "px";
+        box.style.maxHeight = Math.max(120, Math.min(340, up ? above : below)) + "px";
+        box.style.top = (up ? Math.max(T + 4, r.top - 4 - box.offsetHeight) : r.bottom + 4) + "px";
+    }
+    function render(q) {
+        q = String(q || "").trim().toLowerCase();
+        var cw = document.getElementById("fWard").value, cur = inp.value.trim(), known = {}, h = "";
+        var chip = function (w, a) { return '<button type="button" tabindex="-1" class="ar-a' + (cur === String(a).trim() && (!w || !cw || w === cw) ? " cur" : "") + '" data-w="' + escAttr(w) + '" data-a="' + escAttr(a) + '">' + escHtml(a) + '</button>'; };
+        var ks = Object.keys(WARD_AREAS).sort();
+        if (cw && WARD_AREAS[cw]) ks = [cw].concat(ks.filter(function (k) { return k !== cw; }));   // বাছা ওয়ার্ড সবার উপরে
+        ks.forEach(function (w) {
+            WARD_AREAS[w].forEach(function (a) { known[String(a).trim().toLowerCase()] = 1; });
+            var list = WARD_AREAS[w].filter(function (a) { return !q || String(a).toLowerCase().indexOf(q) >= 0; });
+            if (list.length) h += '<div class="ar-h' + (w === cw ? " on" : "") + '">🏘️ ওয়ার্ড নং ' + escHtml(w) + (w === cw ? " ✓" : "") + '</div><div class="ar-l">' + list.map(function (a) { return chip(w, a); }).join("") + '</div>';
+        });
+        // আগে হাতে লেখা এলাকা, যেগুলো কোনো ওয়ার্ডের তালিকায় নেই
+        var other = [], seen = {};
+        DB.forEach(function (c) { var a = String(c.area || "").trim(), k = a.toLowerCase(); if (a.length < 2 || known[k] || seen[k] || (q && k.indexOf(q) < 0)) return; seen[k] = 1; other.push(a); });
+        if (other.length) h += '<div class="ar-h">📍 অন্যান্য (ওয়ার্ডের তালিকায় নেই)</div><div class="ar-l">' + other.sort().map(function (a) { return chip("", a); }).join("") + '</div>';
+        box.innerHTML = h || '<div class="ar-n">এই নামে কোনো এলাকা নেই। চাইলে এভাবেই লিখে রাখতে পারেন।</div>';
+        sel = -1;
+    }
+    function open(q) {
+        if (inp.readOnly || document.body.classList.contains("user-view")) return;
+        if (!box) {
+            box = document.createElement("div"); box.id = "arPick"; document.body.appendChild(box);
+            box.addEventListener("mousedown", function (e) { e.preventDefault(); });
+            box.addEventListener("click", function (e) { var b = e.target.closest(".ar-a"); if (b) pick(b); });
+        }
+        render(q); box.style.display = "block"; box.scrollTop = 0; place();
+    }
+    function pick(b) {
+        var w = b.getAttribute("data-w");
+        inp.value = b.getAttribute("data-a").trim();
+        if (w) document.getElementById("fWard").value = w;
+        hide(); fCheck();
+    }
+    inp.addEventListener("focus", function () { open(""); });
+    inp.addEventListener("click", function () { if (!shown()) open(""); });
+    inp.addEventListener("input", function () { open(inp.value); });
+    inp.addEventListener("blur", function () { setTimeout(function () { if (document.activeElement !== inp) hide(); }, 150); });
+    inp.addEventListener("keydown", function (e) {
+        if (!shown()) return;
+        if (e.key === "Escape") { hide(); e.stopPropagation(); return; }
+        var bs = box.querySelectorAll(".ar-a"); if (!bs.length) return;
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault(); sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + bs.length) % bs.length;
+            bs.forEach(function (b, i) { b.classList.toggle("hi", i === sel); }); bs[sel].scrollIntoView({ block: "nearest" });
+        } else if (e.key === "Enter" && sel >= 0) { e.preventDefault(); pick(bs[sel]); }
+    });
+    window.addEventListener("resize", function () { if (shown()) place(); });
+    if (window.visualViewport) ["resize", "scroll"].forEach(function (n) { window.visualViewport.addEventListener(n, function () { if (shown()) place(); }); });
+    document.addEventListener("scroll", function (e) { if (shown() && e.target !== box) place(); }, true);
+})();
         function sync2(s, m) { var el = document.getElementById("syncBadge"); el.className = s; var icons = { synced: '<span class="sb-dot"></span>', syncing: "↻", error: "✕" }; var subs = { synced: "Live sync", syncing: "Please wait", error: "Check connection" }; var mains = { synced: "Connected", syncing: "Syncing", error: "Disconnected" }; el.innerHTML = '<span class="sb-icon">' + icons[s] + '</span><span><span style="display:block;font-size:12px;font-weight:600">' + mains[s] + '</span><span class="sb-sub">' + subs[s] + '</span></span>'; }
         function flat(o) { var f = {}; Object.keys(o).forEach(function (k) { f[k] = (o[k] == null) ? "" : o[k]; }); return f; }
         function nowStr() { var d = new Date(); return d.toLocaleDateString("en-GB") + ", " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }); }
-        var FIELD_LABELS = { name: "নাম", login: "লগইন ID", pass: "পাসওয়ার্ড", mobile: "মোবাইল", recharge: "রিচার্জ", nid: "NID", dob: "জন্ম তারিখ", house: "বাসা নং", area: "এলাকা", ward: "ওয়ার্ড নং", thana: "থানা", conn: "সংযোগ তারিখ", remark: "মন্তব্য", customer_type: "গ্রাহক ধরন", package_type: "প্যাকেজ", splitter_type: "Splitter", totalPrice: "মোট মূল্য", eRm: "রাউটার মডেল", eRq: "রাউটার সংখ্যা", eRs: "রাউটার Serial", eRp: "রাউটার মূল্য", eC1m: "ক্যাবল১ মডেল", eC1q: "ক্যাবল১ সংখ্যা", eC1s: "ক্যাবল১ Serial", eC1p: "ক্যাবল১ মূল্য", eC2m: "ক্যাবল২ মডেল", eC2q: "ক্যাবল২ সংখ্যা", eC2s: "ক্যাবল২ Serial", eC2p: "ক্যাবল২ মূল্য", eOm: "ONU মডেল", eOq: "ONU সংখ্যা", eOs: "ONU Serial", eOp: "ONU মূল্য", eTq: "TJ Box সংখ্যা", eTs: "TJ Box Serial", eTp: "TJ Box মূল্য", eT4: "TJ 4-port", eT8: "TJ 8-port", ePm: "প্যাচকোড মডেল", ePq: "প্যাচকোড সংখ্যা", ePs: "প্যাচকোড Serial", ePp: "প্যাচকোড মূল্য", eSs: "Splitter Serial", eSp: "Splitter মূল্য", porishod: "পরিশোধ", totPrice: "বাকি" };
+        var FIELD_LABELS = { name: "নাম", login: "লগইন ID", pass: "পাসওয়ার্ড", mobile: "মোবাইল", recharge: "রিচার্জ", nid: "NID", dob: "জন্ম তারিখ", house: "বাসা নং", area: "এলাকা", ward: "ওয়ার্ড নং", thana: "থানা", conn: "সংযোগ তারিখ", remark: "মন্তব্য", customer_type: "গ্রাহক ধরন", package_type: "প্যাকেজ", splitter_type: "Splitter", totalPrice: "মোট মূল্য", eRm: "রাউটার মডেল", eRq: "রাউটার সংখ্যা", eRs: "রাউটার Serial", eRp: "রাউটার মূল্য", eC1m: "ক্যাবল১ মডেল", eC1q: "ক্যাবল১ সংখ্যা", eC1s: "ক্যাবল১ Serial", eC1p: "ক্যাবল১ মূল্য", eC2m: "ক্যাবল২ মডেল", eC2q: "ক্যাবল২ সংখ্যা", eC2s: "ক্যাবল২ Serial", eC2p: "ক্যাবল২ মূল্য", eOm: "ONU মডেল", eOq: "ONU সংখ্যা", eOs: "ONU Serial", eOp: "ONU মূল্য", eTq: "TJ Box সংখ্যা", eTs: "TJ Box (2) সংখ্যা", eTsSerial: "TJ Box (2) Serial", eTp: "TJ Box (2) মূল্য", eTsB: "TJ Box (4/8) Serial", eTpB: "TJ Box (4/8) মূল্য", eTm: "ONU মডেল", eROm: "Replace ONU মডেল", eROq: "Replace ONU সংখ্যা", eROs: "Replace ONU Serial", eROp: "Replace ONU মূল্য", eSq: "Splitter সংখ্যা", eT4: "TJ Box (4) সংখ্যা", eT8: "TJ Box (8) সংখ্যা", ePm: "প্যাচকোড মডেল", ePq: "প্যাচকোড সংখ্যা", ePs: "প্যাচকোড Serial", ePp: "প্যাচকোড মূল্য", eSs: "Splitter Serial", eSp: "Splitter মূল্য", porishod: "পরিশোধ", totPrice: "বাকি" };
         function diffData(oldD, newD) { if (!oldD) return []; var changes = [], keys = Object.keys(FIELD_LABELS); for (var i = 0; i < keys.length; i++) { var k = keys[i], ov = String(oldD[k] || ""), nv = String(newD[k] || ""); if (ov !== nv) changes.push({ field: FIELD_LABELS[k], key: k, old: ov, new: nv }); } return changes; }
         function auditWho(e) { if (e && (e.role === "system" || (e.role === "coder" && !isCoderUser()))) return { display: "System", by: "system" }; return { display: (e && e.display) || "", by: (e && e.by) || "" }; }
         function mkAudit(action, oldData, newData) { var isC = currentUser.role === "coder"; var entry = { action: action, by: isC ? "system" : currentUser.username, display: isC ? "System" : currentUser.display, role: isC ? "system" : currentUser.role, time: nowStr(), ts: Date.now() }; if (currentUser.role === "editor" && (action === "updated" || action === "approved") && ((action === "updated" && hasGrant("edit")) || (action === "approved" && hasGrant("approve")))) entry.via = "grant"; if (oldData && newData && (action === "updated" || action === "approved")) entry.changes = diffData(oldData, newData); return entry; }
@@ -5498,6 +5581,56 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
                 document.getElementById("lpBg").classList.add("on");
             });
         }
+        // ─── সাম্প্রতিক এডিট: প্রতিটি এডিট আলাদা সারি (নতুন আগে), কে কখন কী বদলেছে সহ ───
+        var RE_MAX = 200;
+        function auditMs(e) {
+            if (e.ts) return Number(e.ts);
+            var m = String(e.time || "").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\D+(\d{1,2}):(\d{2}))?/);
+            return m ? new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0)).getTime() : 0;
+        }
+        function showRecentEdits() {
+            cloudSync(function () {
+                var arr = [];
+                DB.forEach(function (c) {
+                    (c.auditLog || []).forEach(function (e) {
+                        if (!e || e.action !== "updated" || (e.changes && !e.changes.length)) return;   // কিছু না বদলে শুধু Save চাপলে ধরা হয় না
+                        arr.push({ id: c.id, name: c.name, mobile: c.mobile, login: c.login, package_type: c.package_type, area: c.area, _e: e, _ms: auditMs(e) });
+                    });
+                });
+                var total = arr.length;
+                arr.sort(function (a, b) { return b._ms - a._ms; }); arr = arr.slice(0, RE_MAX);
+                _lm = "edits"; _la = arr;
+                document.getElementById("lpTtl").textContent = "📝 সাম্প্রতিক এডিট — " + (total > RE_MAX ? "সর্বশেষ " + RE_MAX + " টি (মোট " + total + ")" : total + " টি");
+                document.getElementById("lpBody").innerHTML = buildList(arr, "edits");
+                document.getElementById("lsIn").value = "";
+                document.querySelector(".ls-wrap").style.display = "block";
+                var foot = document.querySelector("#lpBg .pop-foot");
+                if (foot) foot.innerHTML = '<button class="pbtn grey" onclick="closeLP()">বন্ধ করুন</button>';
+                document.getElementById("lpBg").classList.add("on");
+            });
+        }
+        function buildEdits(arr) {
+            if (!arr.length) return '<div class="empty"><div class="ei">📝</div><p>কোনো এডিট পাওয়া যায়নি।</p></div>';
+            var td = new Date(); td.setHours(0, 0, 0, 0);
+            var day = function (ms) { var d = new Date(ms); d.setHours(0, 0, 0, 0); return Math.round((td - d) / 86400000); };
+            var nT = 0, nW = 0, lastG = null, isA = isPrivileged();
+            arr.forEach(function (x) { if (!x._ms) return; var n = day(x._ms); if (n <= 0) nT++; if (n < 7) nW++; });
+            var h = '<div class="rcl-wrap"><div class="rcl-sum"><span class="rcl-chip">📝 দেখাচ্ছে <b>' + toBn(arr.length) + '</b> টি এডিট</span><span class="rcl-chip">🟢 আজ <b>' + toBn(nT) + '</b></span><span class="rcl-chip">📅 শেষ ৭ দিনে <b>' + toBn(nW) + '</b></span></div>';
+            arr.forEach(function (x) {
+                var e = x._e, w = auditWho(e), nmv = String(x.name || "?").trim(), col = plColor(x.id), g = "আরও আগে";
+                if (x._ms) { var n = day(x._ms); g = n <= 0 ? "আজ" : n === 1 ? "গতকাল" : new Date(x._ms).toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" }); }
+                if (g !== lastG) { h += '<div class="rcl-grp">' + escHtml(g) + '</div>'; lastG = g; }
+                var ch = (e.changes || []).map(function (k) {
+                    return '<span class="re-c"><b>' + escHtml(k.field || k.key || "") + '</b> <s>' + escHtml(k.old || "ফাঁকা") + '</s> → <i>' + escHtml(k.new || "ফাঁকা") + '</i></span>';
+                }).join("") || '<span class="re-c">কী বদলেছে তার বিস্তারিত নেই</span>';
+                h += '<div class="rcl-item re-item"><div class="rcl-av" style="background:linear-gradient(135deg,' + col + ',' + col + 'bb)">' + escHtml(nmv.charAt(0).toUpperCase() || "?") + '</div>' +
+                    '<div class="rcl-main"><div class="rcl-name" title="' + escAttr(nmv) + '">' + escHtml(nmv) + '</div><div class="rcl-meta"><span class="rcl-id">#' + escHtml(x.id || "") + '</span>' + (x.package_type ? '<span class="rcl-pk">' + escHtml(x.package_type) + '</span>' : '') + (x.mobile ? '<span>📞 ' + escHtml(x.mobile) + '</span>' : '') + '</div></div>' +
+                    '<div class="rcl-who"><div class="rcl-wl">এডিট করেছেন</div><div class="rcl-wn">' + escHtml(w.display || "—") + ' <span>(' + escHtml(w.by || "") + ')</span></div><div class="rcl-wt">🕒 ' + escHtml(e.time || "—") + (e.ts ? ' · <i>' + relAgo(Number(e.ts)) + '</i>' : '') + '</div></div>' +
+                    '<div class="rcl-act"><button class="abtn v" onclick="' + (isA ? "openVP('" + escAttr(x.id) + "','list')" : "openFullPage('" + escAttr(x.id) + "')") + '">👁 View</button></div>' +
+                    '<div class="re-ch">' + ch + '</div></div>';
+            });
+            return h + '</div>';
+        }
         // ─── হোমের প্যাকেজ / ওয়ার্ড / এলাকা সারিতে ক্লিক: ওই গ্রাহকদের তালিকা ───
         function showGroup(kind, key) {
             cloudSync(function () {
@@ -5693,6 +5826,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
         function plColor(id) { var pal = ["#6366f1", "#0ea5e9", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6", "#14b8a6", "#ef4444"]; return pal[(parseInt(String(id).replace(/\D/g, ""), 10) || 0) % pal.length]; }
         function buildList(arr, mode) {
             if (mode === "recent") return buildRecent(arr);
+            if (mode === "edits") return buildEdits(arr);
             if (!arr.length) return '<div class="empty"><div class="ei">🚫</div><p>কোনো ডাটা নেই।</p></div>';
             var isA = isPrivileged(), canAp = canApprove(), canEd = canEditDirect();
             var showCb = currentUser && currentUser.role === "admin" && mode === "list";
@@ -7362,7 +7496,7 @@ window.addEventListener("load", function () {
     <!--clean autocomplete সিস্টেম-->
     <script>
         // ── অ্যাপের সংস্করণ: নতুন আপডেট দিলে নিচের দুটো মান বদলান ──
-        var APP_VERSION = "2.3.7";
+        var APP_VERSION = "2.3.9";
         var APP_DATE = "2026-12-23";
         (function () {
             function fill() {
