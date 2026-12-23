@@ -24,7 +24,12 @@
     { id: "eRm",    dbKey: "eRm",    label: "রাউটার মডেল" },
     { id: "eTm",    dbKey: "eTm",    label: "ONU মডেল"    },
     { id: "eROm",   dbKey: "eROm",   label: "Replace ONU" },
+    { id: "fRch",   dbKey: "recharge", label: "রিচার্জ"     },
+    { id: "fConn",  dbKey: "conn",   label: "সংযোগ তারিখ" },
   ];
+
+  // মূল্যের ঘর: খালি থাকলে শুধু "FREE" সাজেশন আসে (হিসাবে FREE = ০)
+  var FREE_FIELDS = ["eRp","eC1p","eC2p","eOp","eTp","eTpB","eROp","eSp"].map(function (id) { return { id: id, dbKey: "_free" }; });
 
   var UPPER_IDS = [
     // মূল্য columns (price inputs)
@@ -55,6 +60,13 @@
 
   function getDb()  { return window.fsdb || null; }
 
+  function norm(key, v) {
+    v = String(v == null ? "" : v).trim();
+    if (key === "conn") { var p = window.connParts ? window.connParts(v) : []; return p.length === 3 ? p.join("/") : ""; }
+    return v;
+  }
+  function todayStr() { return new Date().toLocaleDateString("en-GB"); }
+
   function buildFromDB() {
     var db = window.DB;
     if (!db || !db.length) return;
@@ -62,7 +74,7 @@
     AC_FIELDS.forEach(function (f) {
       var seen = {}, vals = [];
       for (var i = db.length - 1; i >= 0; i--) {
-        var v = (db[i][f.dbKey] || "").trim();
+        var v = norm(f.dbKey, db[i][f.dbKey]);
         if (v.length >= 2 && !seen[v.toLowerCase()]) {
           seen[v.toLowerCase()] = 1;
           vals.push(v);
@@ -84,7 +96,7 @@
       AC_FIELDS.forEach(function (f) {
         var seen = {}, vals = [];
         docs.forEach(function (rec) {
-          var v = (rec[f.dbKey] || "").trim();
+          var v = norm(f.dbKey, rec[f.dbKey]);
           if (v.length >= 2 && !seen[v.toLowerCase()]) {
             seen[v.toLowerCase()] = 1;
             vals.push(v);
@@ -98,7 +110,8 @@
   }
 
   function getMatches(key, q) {
-    var list = _cache[key] || [];
+    var list = key === "_free" ? ["FREE"] : (_cache[key] || []);
+    if (key === "conn") { var td = todayStr(); list = [td].concat(list.filter(function (v) { return v !== td; })); }   // আজকের তারিখ সবার আগে
     if (!q || !q.trim()) return list.slice(0, 8);
     var lq = q.trim().toLowerCase();
     return list.filter(function (v) {
@@ -198,6 +211,15 @@
     var ddH = Math.min(itemCount * ITEM_H + 8, DD_MAX_H);
 
     // X: cursor-এর ডানে
+    // Tab চেপে এলে মাউস অন্য জায়গায় থাকে, তখন ঘরের ঠিক নিচে দেখায়
+    if (_aInp) {
+      var b = _aInp.getBoundingClientRect();
+      if (_mouseX < b.left || _mouseX > b.right || _mouseY < b.top || _mouseY > b.bottom) {
+        _dd.style.left = Math.max(6, Math.min(b.left, vw - DD_WIDTH - 6)) + "px";
+        _dd.style.top = (b.bottom + ddH + 6 > vh ? Math.max(6, b.top - ddH - 4) : b.bottom + 4) + "px";
+        return;
+      }
+    }
     var x = _mouseX + DD_OFFSET;
     // viewport-এর বাইরে গেলে বাঁয়ে সরাও
     if (x + DD_WIDTH > vw - 8) {
@@ -231,7 +253,7 @@
       return '<div class="ac-it" data-v="' + esc + '" data-i="' + i + '">'
         + '<span class="ac-ico">↩</span>'
         + '<span class="ac-txt">' + esc + '</span>'
-        + '<span class="ac-del" data-d="' + esc + '" title="মুছুন">✕</span>'
+        + (key === "_free" || (key === "conn" && val === todayStr()) ? "" : '<span class="ac-del" data-d="' + esc + '" title="মুছুন">✕</span>')
         + '</div>';
     }).join("");
 
@@ -294,20 +316,23 @@
   function attach(f) {
     var el = document.getElementById(f.id);
     if (!el || el.dataset.acv3) return;
+    var isFree = f.dbKey === "_free";
     el.dataset.acv3 = "1";
     el.setAttribute("autocomplete", "off");
 
     el.addEventListener("focus", function () {
       if (!_cacheOk) buildFromDB();
       _fidx = -1;
+      if (el.readOnly || (isFree && el.value.trim())) return;
       showDD(el, f.dbKey, el.value);
     });
     el.addEventListener("input", function () {
       _fidx = -1;
+      if (isFree && el.value.trim().toUpperCase() === "FREE") { hideDD(); return; }
       showDD(el, f.dbKey, el.value);
     });
     el.addEventListener("blur", function () {
-      setTimeout(hideDD, 160);
+      setTimeout(function () { if (_aInp === el) hideDD(); }, 160);   // অন্য ঘরে গেলে তার সাজেশন যেন না মোছে
     });
   }
 
@@ -356,6 +381,7 @@
   function boot() {
     createDD();
     AC_FIELDS.forEach(attach);
+    FREE_FIELDS.forEach(attach);
     UPPER_IDS.forEach(attachUpper);
     hookSave();
     hookCloudSync();

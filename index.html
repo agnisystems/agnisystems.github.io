@@ -13,15 +13,12 @@
     <link rel="apple-touch-icon" href="icon-192.png" />
     <title>Agni Systems Limited</title>
     <link rel="shortcut icon" type="image/x-icon" href="encrypted.png">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
-        rel="stylesheet" />
+    <!-- গতি: Firebase আগে থেকে নামে কিন্তু পেজ আটকায় না; Excel ও Chart লাইব্রেরি দরকারের সময় লোড হয় (needLib) -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js">
+    <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js">
+    <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.onload=null;this.media='all'">
     <style>
         :root {
             --pri: #16a34a;
@@ -3586,7 +3583,7 @@
         body.lg-light #thPanel .th-opt { background: #fff; } body.lg-light #thPanel .th-opt.on { background: #f8fafc; }
         body.lg-light #thPanel .th-hd, body.lg-light #thPanel .th-opt { border-color: #e2e8f0; } body.lg-light #thPanel .th-opt.on { border-color: var(--pri); }
         body.lg-light #thPanel .th-tag { background: #eef2ff; color: #4f46e5; }
-        @media print { #thTab, #thPanel { display: none !important; } }
+        @media print { #thTab, #thPanel, #ptEdit { display: none !important; } }
         /* স্কিন: Bordered */
         html.skin-bordered .hm-card, html.skin-bordered .hm-stat, html.skin-bordered .hm-isp-card, html.skin-bordered .hm-recent, html.skin-bordered .hm-welcome, html.skin-bordered .hm-req-card { box-shadow: none !important; border: 1px solid rgba(148,163,184,.5) !important; }
         /* কনটেন্ট: Compact */
@@ -4061,7 +4058,7 @@
                         <tr>
                             <td class="tbl-lbl">প্যাকেজের ধরন:</td>
                             <td>
-                                <div class="cb-row">
+                                <div class="cb-row" id="ptRow">
                                     <input type="radio" name="pt" value="25 Mbps" id="p25" /><label for="p25"
                                         style="font-size:10px;cursor:pointer">25</label>
                                     <input type="radio" name="pt" value="30 Mbps" id="p30" /><label for="p30"
@@ -4560,6 +4557,17 @@
         </div>
     </div>
 
+    <div class="pop-bg" id="pkBg" style="z-index:3000">
+        <div class="pop" style="max-width:420px;width:96vw">
+            <div class="pop-hdr"><h3>📦 প্যাকেজ ও দাম</h3><button class="pop-x" onclick="pkClose()">✕</button></div>
+            <div class="pop-body" style="max-height:66vh;overflow-y:auto;-webkit-overflow-scrolling:touch">
+                <div style="font-size:12px;color:#64748b;margin-bottom:10px">ফর্মে প্যাকেজ বাছলে এই দাম "রিচার্জ" ঘরে নিজে বসবে। দাম ফাঁকা রাখলে কিছু বসবে না।</div>
+                <div id="pkRows"></div>
+                <button class="pbtn blue" style="padding:6px 12px;font-size:12px;margin-top:8px" onclick="pkAdd()">＋ নতুন প্যাকেজ</button>
+            </div>
+            <div class="pop-foot"><button class="pbtn grey" onclick="pkClose()">বাতিল</button><button class="pbtn green" id="pkSaveBtn" onclick="pkSave()">💾 সেভ</button></div>
+        </div>
+    </div>
     <div class="pop-bg" id="siteBg" style="z-index:3000">
         <div class="pop" style="max-width:640px;width:96vw">
             <div class="pop-hdr"><h3>🛠 সাইট সেটিংস</h3><button class="pop-x" onclick="closeSite()">✕</button></div>
@@ -4677,8 +4685,23 @@
     <button id="pwaBtn" onclick="installApp()" style="display:none;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:10050;background:#6366f1;color:#fff;border:0;border-radius:24px;padding:11px 18px;font:600 13px 'Hind Siliguri',sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);cursor:pointer">📲 App Install</button>
     <div id="offBadge" style="display:none;position:fixed;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top));z-index:10050;background:#b45309;color:#fff;border-radius:16px;padding:5px 14px;font:600 12px 'Hind Siliguri',sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.4)">📴 অফলাইন মোড — ইন্টারনেট এলে ডাটা সিঙ্ক হবে</div>
 
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
     <script>
         "use strict";
+
+        // ─── দরকারের সময় লাইব্রেরি লোড ───
+        var LIB_XLSX = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js", LIB_CHART = "https://cdn.jsdelivr.net/npm/chart.js";
+        var _libs = {};
+        function needLib(url) {
+            if (!_libs[url]) _libs[url] = new Promise(function (ok, no) {
+                var s = document.createElement("script"); s.src = url; s.onload = ok;
+                s.onerror = function () { delete _libs[url]; s.remove(); no(new Error("lib")); };
+                document.head.appendChild(s);
+            });
+            return _libs[url];
+        }
 
         // ─── SIDEBAR TOGGLE ───
         function toggleSidebar() {
@@ -5037,9 +5060,9 @@ var _fullPageBack = null;
         var EQ = ["eRm", "eRq", "eRs", "eRp", "eC1m", "eC1q", "eC1s", "eC1p", "eC2m", "eC2q", "eC2s", "eC2p", "eTm", "eOq", "eOs", "eOp", "eTs", "eTp", "eT4", "eT8", "eTsB", "eTpB", "eROm", "eROq", "eROs", "eROp", "eSq", "eSs", "eSp"];
 // ─── WARD ↔ AREA MAP (পঞ্চগড় পৌরসভা) ───
 var WARD_AREAS = {
-    "01": ["Dokarpara", "Mithapur", "Kayetpara", "Molani Bodapara"],
+    "01": ["Dokarpara", "Mithapur", "কায়েত পাড়া", "Molani Bodapara"],
     "02": ["Puraton Campus", "Ramer Dangga", "Masjid Para"],
-    "03": ["Islam Bag", "Roshan Bag (Poschim)", "New Market", "Panchagarh Bazar"],
+    "03": ["Islam Bag", "Roshan Bag (Poschim)", "New Market", "Panchagarh Bazar", "বানিয়া পাড়া"],
     "04": ["Jalasi", "Chan Para"],
     "05": ["Kamat Para", "Tular Danga", "Roshan Bagh (Purbo)"],
     "06": ["Natun Basti", "Natun Basti Khalpara", "Natun Basti Baniapara "],
@@ -5047,6 +5070,23 @@ var WARD_AREAS = {
     "08": ["Puraton Panchagarh", "Pour Khalpara", "Islampur"],
     "09": ["Dargi Para", "Patowari Para", "Ghatia Para", "Nim Nagar", "Puraton Panchagarh", "Dighirajgi Khalpara"]
 };
+
+// পুরোনো বানান → নতুন নাম। আগের গ্রাহকদের রেকর্ডেও নতুন নামই দেখায় (ডাটাবেসে একসাথে কিছু লেখে না)
+var AREA_ALIAS = { "Kayetpara": "কায়েত পাড়া", "Kajetpara": "কায়েত পাড়া" };
+function areaFix(a) { return AREA_ALIAS.hasOwnProperty(a) ? AREA_ALIAS[a] : a; }
+// সাইট সেটিংসে আগে সেভ করা এলাকার তালিকাতেও বদলটা বসায়। সেটিংস থেকে তালিকা একবার সেভ হলে (wardsFix) আর হাত দেয় না
+function wardsUpgrade(W) {
+    var home = "";
+    Object.keys(W).forEach(function (w) {
+        var out = []; W[w].forEach(function (a) { var b = areaFix(String(a).trim()) === String(a).trim() ? a : areaFix(String(a).trim()); if (out.indexOf(b) < 0) out.push(b); });
+        W[w] = out;
+        if (out.some(function (a) { return /^(panchagarh bazar|পঞ্চগড় বাজার)$/i.test(String(a).trim()); })) home = w;
+    });
+    if (!home && W["03"]) home = "03";
+    var has = Object.keys(W).some(function (w) { return W[w].indexOf("বানিয়া পাড়া") >= 0; });
+    if (home && !has) W[home].push("বানিয়া পাড়া");
+    return W;
+}
 
 function updateAreaDatalist(wardVal) {
     var dl = document.getElementById("areaDatalist");
@@ -5114,8 +5154,58 @@ function onAreaInput() {
         }
         function fbSet(col, id, data, cb) { fbWrite("সেভ", function () { return fsdb.collection(col).doc(String(id)).set(flat(data)); }, cb); }
         function fbDel(col, id, cb) { fbWrite("মোছা", function () { return fsdb.collection(col).doc(String(id)).delete(); }, cb); }
-        function fbGetAll(col, cb) { fsdb.collection(col).get(navigator.onLine ? undefined : { source: "cache" }).then(function (snap) { var a = []; snap.forEach(function (d) { a.push(d.data()); }); cb(a); }).catch(function (e) { console.error(e); cb([]); }); }
-        function cloudSync(cb) { sync2("syncing", "লোড হচ্ছে..."); var done = 0, res = { c: [], t: [], p: [], e: [] }; function check() { done++; if (done === 4) { DB = res.c; TRASH = res.t; PENDING = res.p; EREQS = res.e; DB.sort(function (a, b) { return (Number(a.id) || 0) - (Number(b.id) || 0); }); sync2("synced", "● সংযুক্ত"); updateBadges(); if (cb) cb(); } } fbGetAll("customers", function (r) { res.c = r; check(); }); fbGetAll("trash", function (r) { res.t = r; check(); }); fbGetAll("pending", function (r) { res.p = r; check(); }); fbGetAll("editreqs", function (r) { res.e = r; check(); }); }
+        function fbGetAll(col, cb) { fsdb.collection(col).get(navigator.onLine ? undefined : { source: "cache" }).then(function (snap) { cb(liveRows(snap)); }).catch(function (e) { console.error(e); cb([]); }); }
+        // ─── লাইভ ডাটা: প্রতিবার সব না নামিয়ে একবার নামে, তারপর শুধু বদলানো রেকর্ড আসে ───
+        var _live = {}, _dataReady = false, _earlyShown = false;
+        function byId(a, b) { return (Number(a.id) || 0) - (Number(b.id) || 0); }
+        function liveRows(sn) { var a = []; sn.forEach(function (d) { var r = d.data(); if (r.area) r.area = areaFix(r.area); a.push(r); }); return a; }
+        function liveUsable(L) { return !!L.snap && (!L.snap.metadata.fromCache || L.snap.empty || !navigator.onLine || L.late); }
+        function liveFlush(L) { var w = L.wait; L.wait = []; w.forEach(function (f) { f(); }); }
+        function liveOpen(col) {
+            if (_live[col]) return _live[col];
+            var L = _live[col] = { snap: null, late: false, err: false, wait: [], unsub: null };
+            L.unsub = fsdb.collection(col).onSnapshot({ includeMetadataChanges: true }, function (sn) {
+                if (_live[col] !== L) return;
+                L.snap = sn;
+                if (col === "customers") earlyHome(sn);
+                if (liveUsable(L)) liveFlush(L);
+            }, function (e) {
+                console.error(col, e);
+                if (_live[col] !== L) return;
+                delete _live[col]; L.err = true; liveFlush(L);
+            });
+            // নেট খুব ধীর হলে ১০ সেকেন্ড পর ফোনে থাকা ডাটা দিয়েই চলবে
+            setTimeout(function () { if (_live[col] === L) { L.late = true; if (liveUsable(L)) liveFlush(L); } }, 10000);
+            return L;
+        }
+        function liveClose() { Object.keys(_live).forEach(function (k) { var u = _live[k].unsub; delete _live[k]; try { if (u) u(); } catch (e) { } }); _dataReady = false; _earlyShown = false; }
+        // cb(rows, sure): rows = null মানে আনা যায়নি
+        function liveGet(col, cb) {
+            var L = liveOpen(col);
+            var give = function () { if (L.err) cb(null, false); else cb(liveRows(L.snap), !L.snap.metadata.fromCache); };
+            if (L.err || liveUsable(L)) Promise.resolve().then(give);
+            else if (!navigator.onLine) fbGetAll(col, function (r) { cb(r, false); });
+            else L.wait.push(give);
+        }
+        // লগইনের পর সার্ভারের উত্তর আসার আগেই ফোনে থাকা ডাটা দিয়ে হোম দেখায়
+        function earlyHome(sn) {
+            if (_earlyShown || _dataReady || DB.length || !currentUser || sn.empty || !sn.metadata.fromCache) return;
+            if ((localStorage.getItem("agni_page") || "home") !== "home") return;
+            _earlyShown = true; DB = liveRows(sn).sort(byId); setMode("disabled"); showHome();
+        }
+        function cloudSync(cb) {
+            sync2("syncing", "লোড হচ্ছে...");
+            var cols = ["customers", "trash", "pending", "editreqs"], done = 0, res = {}, sure = false, who = currentUser;
+            cols.forEach(function (col) {
+                liveGet(col, function (rows, ok) {
+                    res[col] = rows; if (col === "customers") sure = ok;
+                    if (++done < cols.length || who !== currentUser) return;
+                    if (res.customers) { DB = res.customers.sort(byId); if (sure || DB.length) _dataReady = true; }
+                    TRASH = res.trash || []; PENDING = res.pending || []; EREQS = res.editreqs || [];
+                    sync2(res.customers ? "synced" : "error", ""); updateBadges(); if (cb) cb();
+                });
+            });
+        }
         function nextId() { var all = DB.concat(TRASH).concat(PENDING), max = 0; for (var i = 0; i < all.length; i++) { var n = Number(all[i].id) || 0; if (n > max) max = n; } return String(max + 1).padStart(4, "0"); }
         function updateBadges() {
             document.getElementById("sBadgeList").textContent = DB.length;
@@ -5224,7 +5314,7 @@ function onAreaInput() {
             if (d && d.id) { curId = d.id; localStorage.setItem("agni_page", "view"); localStorage.setItem("agni_cur_id", d.id); }
             var _fp = document.getElementById("fPorishod");
             if (_fp) _fp.value = d.porishod || "";
-            var map = { fId: "id", fName: "name", fLogin: "login", fPass: "pass", fMob: "mobile", fRch: "recharge", fNid: "nid", fDob: "dob", fHouse: "house", fArea: "area", fThana: "thana", fConn: "conn", fRem: "remark" }; Object.keys(map).forEach(function (k) { var el = document.getElementById(k); if (el) el.value = d[map[k]] || (k === "fThana" ? SITE.thana : ""); }); document.querySelectorAll('[name="ct"]').forEach(function (r) { r.checked = (r.value === d.customer_type); }); document.querySelectorAll('[name="pt"]').forEach(function (r) { r.checked = (r.value === d.package_type); }); var sv = (d.splitter_type || "").split(","); document.querySelectorAll('[name="spl"]').forEach(function (r) { r.checked = (sv.indexOf(r.value) >= 0); }); for (var i = 0; i < EQ.length; i++) { var el = document.getElementById(EQ[i]); if (el) el.value = d[EQ[i]] || ""; }
+            var map = { fId: "id", fName: "name", fLogin: "login", fPass: "pass", fMob: "mobile", fRch: "recharge", fNid: "nid", fDob: "dob", fHouse: "house", fArea: "area", fThana: "thana", fConn: "conn", fRem: "remark" }; Object.keys(map).forEach(function (k) { var el = document.getElementById(k); if (el) el.value = d[map[k]] || (k === "fThana" ? SITE.thana : ""); }); document.querySelectorAll('[name="ct"]').forEach(function (r) { r.checked = (r.value === d.customer_type); }); ptRender(d.package_type || ""); var sv = (d.splitter_type || "").split(","); document.querySelectorAll('[name="spl"]').forEach(function (r) { r.checked = (sv.indexOf(r.value) >= 0); }); for (var i = 0; i < EQ.length; i++) { var el = document.getElementById(EQ[i]); if (el) el.value = d[EQ[i]] || ""; }
             document.getElementById("sigName").textContent = d.name || ""; document.getElementById("sigMob").textContent = d.mobile || ""; var wardEl = document.getElementById("fWard");
 var wardVal = d.ward || findWardByArea(d.area) || "";
 if (wardEl) wardEl.value = wardVal;
@@ -5234,7 +5324,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
 
             var _fpc = document.getElementById("fPorishod");
             if (_fpc) _fpc.value = "";
-            ["fId", "fName", "fLogin", "fPass", "fMob", "fRch", "fNid", "fDob", "fHouse", "fArea", "fConn", "fRem"].forEach(function (id) { var el = document.getElementById(id); if (el) el.value = ""; }); document.getElementById("fThana").value = SITE.thana; var _fwc = document.getElementById("fWard"); if (_fwc) _fwc.value = ""; updateAreaDatalist(""); for (var i = 0; i < EQ.length; i++) { var el = document.getElementById(EQ[i]); if (el) el.value = ""; } document.querySelectorAll('[name="ct"],[name="pt"],[name="spl"]').forEach(function (r) { r.checked = false; }); var _tbl = document.getElementById("totPriceTable"); if (_tbl) _tbl.textContent = "0"; var _sbPrc = document.getElementById("sbPrc"); if (_sbPrc) _sbPrc.textContent = "0"; document.getElementById("sigName").textContent = ""; document.getElementById("sigMob").textContent = ""; var _sbSer = document.getElementById("sbSer"); if (_sbSer) _sbSer.textContent = "-"; var ab = document.getElementById("auditBar"); ab.className = "audit"; ab.innerHTML = "";
+            ["fId", "fName", "fLogin", "fPass", "fMob", "fRch", "fNid", "fDob", "fHouse", "fArea", "fConn", "fRem"].forEach(function (id) { var el = document.getElementById(id); if (el) el.value = ""; }); document.getElementById("fThana").value = SITE.thana; var _fwc = document.getElementById("fWard"); if (_fwc) _fwc.value = ""; updateAreaDatalist(""); for (var i = 0; i < EQ.length; i++) { var el = document.getElementById(EQ[i]); if (el) el.value = ""; } document.querySelectorAll('[name="ct"],[name="spl"]').forEach(function (r) { r.checked = false; }); ptRender(""); var _tbl = document.getElementById("totPriceTable"); if (_tbl) _tbl.textContent = "0"; var _sbPrc = document.getElementById("sbPrc"); if (_sbPrc) _sbPrc.textContent = "0"; document.getElementById("sigName").textContent = ""; document.getElementById("sigMob").textContent = ""; var _sbSer = document.getElementById("sbSer"); if (_sbSer) _sbSer.textContent = "-"; var ab = document.getElementById("auditBar"); ab.className = "audit"; ab.innerHTML = "";
         }
 
         function showAudit(log) {
@@ -5352,7 +5442,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
         function dupLoginMsg(dup) { return "⚠️ লগইন আইডি " + escHtml(dup.rec.login) + " ইতিমধ্যে অন্য একজন গ্রাহকের নামে ব্যবহৃত হচ্ছে (" + dup.where + ")।\nগ্রাহক: " + escHtml(dup.rec.name || "—") + " · ID: " + escHtml(dup.rec.id || "—") + "\nএকই লগইন আইডি দুজনকে দেওয়া যায় না। অনুগ্রহ করে ভিন্ন লগইন আইডি দিন।"; }
 
         // ─── SAVE ───
-        function doSave() { if (!currentUser) return; if (isViewer()) { showPop("💎 Management শুধু দেখতে পারেন, পরিবর্তন করতে পারেন না।", "warning"); return; } var d = fGet(); if (!d.name) { showPop("গ্রাহকের নাম লিখুন", "warning"); return; } var isA = isPrivileged(); if (!d.id) { d.id = nextId(); document.getElementById("fId").value = d.id; } var existIdx = -1; for (var i = 0; i < DB.length; i++) { if (String(DB[i].id) === String(d.id)) { existIdx = i; break; } } if (existIdx >= 0 && pageMode === "new") { showPop("এই ID (" + d.id + ") ইতিমধ্যে আছে!", "error"); return; } if (pageMode === "new") { for (var _pi = 0; _pi < PENDING.length; _pi++) { if (String(PENDING[_pi].id) === String(d.id)) { showPop("এই ID (" + d.id + ") Pending তালিকায় আগে থেকেই আছে!", "error"); return; } } }
+        function doSave() { if (!currentUser) return; if (!_dataReady) { showPop("⏳ গ্রাহক তালিকা এখনো লোড হয়নি। একটু পরে আবার Save চাপুন।", "warning"); return; } if (isViewer()) { showPop("💎 Management শুধু দেখতে পারেন, পরিবর্তন করতে পারেন না।", "warning"); return; } var d = fGet(); if (!d.name) { showPop("গ্রাহকের নাম লিখুন", "warning"); return; } var isA = isPrivileged(); if (!d.id) { d.id = nextId(); document.getElementById("fId").value = d.id; } var existIdx = -1; for (var i = 0; i < DB.length; i++) { if (String(DB[i].id) === String(d.id)) { existIdx = i; break; } } if (existIdx >= 0 && pageMode === "new") { showPop("এই ID (" + d.id + ") ইতিমধ্যে আছে!", "error"); return; } if (pageMode === "new") { for (var _pi = 0; _pi < PENDING.length; _pi++) { if (String(PENDING[_pi].id) === String(d.id)) { showPop("এই ID (" + d.id + ") Pending তালিকায় আগে থেকেই আছে!", "error"); return; } } }
             var _dup = findDupLogin(d.login, existIdx >= 0 ? DB[existIdx].id : null, null);
             if (_dup && isPrivileged() && _dup.where === "গ্রাহক তালিকায়") { mgPendOpen(d, _dup.rec, "form", null); return; }
             if (_dup) { showPop(dupLoginMsg(_dup), "error", "লগইন আইডি ব্যবহৃত"); var _fl = document.getElementById("fLogin"); if (_fl) _fl.focus(); return; }
@@ -5766,7 +5856,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
         function permDel(id) { for (var i = 0; i < TRASH.length; i++) { if (String(TRASH[i].id) === String(id)) { if (!confirm("স্থায়ীভাবে মুছবেন?")) return; TRASH.splice(i, 1); fbDel("trash", id, function () { }); showTrash(); return; } } }
 
         // ─── EXCEL / EXPORT / IMPORT ───
-        function doExcel() { if (!currentUser || !isPrivileged()) return; cloudSync(function () { if (!DB.length) { showPop("ডাটা নেই", "warning"); return; } var h = ["#", "ID", "নাম", "Login", "Pass", "Mobile", "Type", "Package", "Recharge", "NID", "DOB", "House", "Area", "Thana", "Conn", "Remarks", "Router M", "Router Q", "Router S", "Router P", "Cable1 M", "Cable1 Q", "Cable1 S", "Cable1 P", "Cable2 M", "Cable2 Q", "Cable2 S", "Cable2 P", "ONU M", "ONU Q", "ONU S", "ONU P", "TJ Q", "TJ S", "TJ P", "TJ 4", "TJ 8", "PC M", "PC Q", "PC S", "PC P", "Splitter", "Spl S", "Spl P", "Total", "Created By", "Updated By"]; var rows = []; for (var i = 0; i < DB.length; i++) { var c = DB[i], log = c.auditLog || [], cb = log.length ? auditWho(log[0]).display : "", lu = log.length ? auditWho(log[log.length - 1]).display + " (" + log[log.length - 1].time + ")" : ""; rows.push([i + 1, c.id || "", c.name || "", c.login || "", c.pass || "", c.mobile || "", c.customer_type || "", c.package_type || "", c.recharge || "", c.nid || "", c.dob || "", c.house || "", c.area || "", c.thana || "", c.conn || "", c.remark || "", c.eRm || "", c.eRq || "", c.eRs || "", c.eRp || "", c.eC1m || "", c.eC1q || "", c.eC1s || "", c.eC1p || "", c.eC2m || "", c.eC2q || "", c.eC2s || "", c.eC2p || "", c.eOm || "", c.eOq || "", c.eOs || "", c.eOp || "", c.eTq || "", c.eTs || "", c.eTp || "", c.eT4 || "", c.eT8 || "", c.ePm || "", c.ePq || "", c.ePs || "", c.ePp || "", c.splitter_type || "", c.eSs || "", c.eSp || "", c.totalPrice || 0, cb, lu]); } var wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet([h].concat(rows)); XLSX.utils.book_append_sheet(wb, ws, "Customers"); XLSX.writeFile(wb, "Agni-" + new Date().toISOString().slice(0, 10) + ".xlsx"); showPop("✅ Excel ডাউনলোড! " + DB.length + " জন।", "success"); }); }
+        function doExcel() { if (!currentUser || !isPrivileged()) return; cloudSync(function () { if (!DB.length) { showPop("ডাটা নেই", "warning"); return; } var h = ["#", "ID", "নাম", "Login", "Pass", "Mobile", "Type", "Package", "Recharge", "NID", "DOB", "House", "Area", "Thana", "Conn", "Remarks", "Router M", "Router Q", "Router S", "Router P", "Cable1 M", "Cable1 Q", "Cable1 S", "Cable1 P", "Cable2 M", "Cable2 Q", "Cable2 S", "Cable2 P", "ONU M", "ONU Q", "ONU S", "ONU P", "TJ Q", "TJ S", "TJ P", "TJ 4", "TJ 8", "PC M", "PC Q", "PC S", "PC P", "Splitter", "Spl S", "Spl P", "Total", "Created By", "Updated By"]; var rows = []; for (var i = 0; i < DB.length; i++) { var c = DB[i], log = c.auditLog || [], cb = log.length ? auditWho(log[0]).display : "", lu = log.length ? auditWho(log[log.length - 1]).display + " (" + log[log.length - 1].time + ")" : ""; rows.push([i + 1, c.id || "", c.name || "", c.login || "", c.pass || "", c.mobile || "", c.customer_type || "", c.package_type || "", c.recharge || "", c.nid || "", c.dob || "", c.house || "", c.area || "", c.thana || "", c.conn || "", c.remark || "", c.eRm || "", c.eRq || "", c.eRs || "", c.eRp || "", c.eC1m || "", c.eC1q || "", c.eC1s || "", c.eC1p || "", c.eC2m || "", c.eC2q || "", c.eC2s || "", c.eC2p || "", c.eOm || "", c.eOq || "", c.eOs || "", c.eOp || "", c.eTq || "", c.eTs || "", c.eTp || "", c.eT4 || "", c.eT8 || "", c.ePm || "", c.ePq || "", c.ePs || "", c.ePp || "", c.splitter_type || "", c.eSs || "", c.eSp || "", c.totalPrice || 0, cb, lu]); } needLib(LIB_XLSX).then(function () { var wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet([h].concat(rows)); XLSX.utils.book_append_sheet(wb, ws, "Customers"); XLSX.writeFile(wb, "Agni-" + new Date().toISOString().slice(0, 10) + ".xlsx"); showPop("✅ Excel ডাউনলোড! " + rows.length + " জন।", "success"); }).catch(function (e) { console.error(e); showPop("Excel তৈরি করা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।", "error"); }); }); }
         function doExport() { if (!DB.length) { showPop("ডাটা নেই", "warning"); return; } var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(DB, null, 2)], { type: "application/json" })); a.download = "customers-" + new Date().toISOString().slice(0, 10) + ".json"; a.click(); showPop("✅ Export সম্পন্ন!", "success"); }
         function doImport() { document.getElementById("impFile").click(); }
         document.getElementById("impFile").addEventListener("change", function (e) { var file = e.target.files[0]; if (!file) return; var reader = new FileReader(); reader.onload = function (ev) { try { var imp = JSON.parse(ev.target.result); if (!Array.isArray(imp)) imp = [imp]; var n = 0; for (var i = 0; i < imp.length; i++) { var rec = imp[i]; if (!rec.id) continue; var exists = false; for (var j = 0; j < DB.length; j++) { if (String(DB[j].id) === String(rec.id)) { exists = true; break; } } if (!exists) { if (!rec.auditLog) rec.auditLog = [mkAudit("created")]; DB.push(rec); n++; fbSet("customers", rec.id, rec, function () { }); } } DB.sort(function (a, b) { return (Number(a.id) || 0) - (Number(b.id) || 0); }); updateBadges(); showPop(imp.length + " রেকর্ড ইম্পোর্ট, " + n + " নতুন।", "success"); } catch (err) { showPop("JSON Error: " + err.message, "error"); } }; reader.readAsText(file); e.target.value = ""; });
@@ -6225,7 +6315,7 @@ document.getElementById("areaTotalBadge").textContent = DB.length + " জন";
         }
 
         function escHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
-        function buildChart(id, type, labels, datasets, isLight, gridClr, textDim) { if (_charts[id]) { try { _charts[id].destroy(); } catch (e) { } } var ctx = document.getElementById(id); if (!ctx) return; _charts[id] = new Chart(ctx, { type: type, data: { labels: labels, datasets: datasets }, options: { responsive: true, plugins: { legend: { labels: { color: textDim, font: { size: 11 }, boxWidth: 12, padding: 10 } }, tooltip: { backgroundColor: isLight ? "rgba(255,255,255,.95)" : "rgba(15,23,42,.95)", titleColor: isLight ? "#1e293b" : "#fff", bodyColor: isLight ? "#475569" : "rgba(255,255,255,.7)", borderColor: isLight ? "#e2e8f0" : "rgba(255,255,255,.1)", borderWidth: 1, padding: 10, cornerRadius: 8 } }, scales: (type === "bar" || type === "line") ? { x: { grid: { color: gridClr }, ticks: { color: textDim, font: { size: 10 } } }, y: { grid: { color: gridClr }, ticks: { color: textDim, font: { size: 10 } }, beginAtZero: true } } : {} } }); }
+        function buildChart(id, type, labels, datasets, isLight, gridClr, textDim) { if (!window.Chart) { needLib(LIB_CHART).then(function () { if (currentUser) buildChart(id, type, labels, datasets, isLight, gridClr, textDim); }, function () { }); return; } if (_charts[id]) { try { _charts[id].destroy(); } catch (e) { } } var ctx = document.getElementById(id); if (!ctx) return; _charts[id] = new Chart(ctx, { type: type, data: { labels: labels, datasets: datasets }, options: { responsive: true, plugins: { legend: { labels: { color: textDim, font: { size: 11 }, boxWidth: 12, padding: 10 } }, tooltip: { backgroundColor: isLight ? "rgba(255,255,255,.95)" : "rgba(15,23,42,.95)", titleColor: isLight ? "#1e293b" : "#fff", bodyColor: isLight ? "#475569" : "rgba(255,255,255,.7)", borderColor: isLight ? "#e2e8f0" : "rgba(255,255,255,.1)", borderWidth: 1, padding: 10, cornerRadius: 8 } }, scales: (type === "bar" || type === "line") ? { x: { grid: { color: gridClr }, ticks: { color: textDim, font: { size: 10 } } }, y: { grid: { color: gridClr }, ticks: { color: textDim, font: { size: 10 } }, beginAtZero: true } } : {} } }); }
 
 
 
@@ -6561,6 +6651,7 @@ function buildRevenueList(arr) {
 
         function doLogout(skipEnd) {
             thShow(false);
+            liveClose();
             if (_selfUnsub) { try { _selfUnsub(); } catch (e) { } _selfUnsub = null; }
             if (skipEnd !== true) endSessionAndSignOut();
             currentUser = null;
@@ -6588,6 +6679,7 @@ function buildRevenueList(arr) {
             initEqTabOrder();
             cloudSync(function () {
                 document.getElementById("hdrNum").textContent = "#" + String(DB.length + 1).padStart(4, "0");
+                if (_earlyShown && document.getElementById("homePage").style.display === "none") return;   // ব্যবহারকারী এর মধ্যে অন্য পেজে গেছেন
                 var savedPage = localStorage.getItem("agni_page") || "home";
                 var savedId = localStorage.getItem("agni_cur_id") || "";
                 if (savedPage === "view" && savedId) {
@@ -6881,7 +6973,7 @@ function fRevert() {
     if (rec) { fSet(rec); fSnap(); }
 }
 window.addEventListener("beforeunload", function (e) { if (_dirtyN > 0) { e.preventDefault(); e.returnValue = ""; } });
-window.addEventListener("load", function () { var mb = document.getElementById("mgBody"); if (mb) mb.addEventListener("change", mgResUpd); var pg = document.getElementById("page1"); if (pg) { pg.addEventListener("input", fCheck); pg.addEventListener("change", fCheck); } });
+window.addEventListener("load", function () { var mb = document.getElementById("mgBody"); if (mb) mb.addEventListener("change", mgResUpd); var pg = document.getElementById("page1"); if (pg) { document.getElementById("ptRow").addEventListener("change", ptPick); pg.addEventListener("input", fCheck); pg.addEventListener("change", fCheck); } });
 
 // ── ডুপ্লিকেট লগইন আইডি পেলে: মার্জ করে একটি রেকর্ড রাখা (Admin/Coder) ──
 var _mgp = null;
@@ -7015,7 +7107,7 @@ function siteApply() {
     all(".js-co", function (e) { e.textContent = SITE.company; });
     if (SITE.logo) all(".js-logo", function (e) { e.src = SITE.logo; e.style.display = ""; });
     var th = document.getElementById("fThana"); if (th && (!th.value || th.value === th.getAttribute("value"))) { th.value = SITE.thana; th.setAttribute("value", SITE.thana); }
-    siteFillWardSelect(); updateAreaDatalist("");
+    siteFillWardSelect(); updateAreaDatalist(""); ptRender();
 }
 function siteFillWardSelect() {
     var sel = document.getElementById("fWard"); if (!sel) return;
@@ -7024,9 +7116,60 @@ function siteFillWardSelect() {
     if (cv && ks.indexOf(cv) < 0) sel.innerHTML += '<option value="' + escHtml(cv) + '">' + escHtml(cv) + '</option>';
     sel.value = cv;
 }
+// ── প্যাকেজ ও দাম (n = Mbps, p = মাসিক টাকা)। Coder ফর্মের ✏️ থেকে বদলালে settings/site-এ সেভ হয় ──
+var PKGS = [["25", "500"], ["30", "550"], ["35", "600"], ["40", "650"], ["50", "750"], ["60", "850"], ["70", "950"], ["80", "1050"], ["100", "1200"]].map(function (x) { return { n: x[0], p: x[1] }; });
+function pkClean(a) { return a.filter(function (x) { return x && /^\d+$/.test(String(x.n)); }).map(function (x) { return { n: String(x.n), p: /^\d+$/.test(String(x.p)) ? String(x.p) : "" }; }); }
+function ptRadio(val, label, extra) {
+    var id = "p" + String(label).replace(/[^\w]/g, "_");
+    return '<input type="radio" name="pt" value="' + escAttr(val) + '" id="' + id + '"' + (extra ? ' data-extra="1"' : '') + '><label for="' + id + '" style="font-size:10px;cursor:pointer">' + escHtml(label) + '</label>';
+}
+function ptRender(keep) {
+    var row = document.getElementById("ptRow"); if (!row) return;
+    var c = row.querySelector("input:checked"), v = keep !== undefined ? (keep || "") : (c ? c.value : "");
+    var h = PKGS.map(function (x) { return ptRadio(x.n + " Mbps", x.n); }).join("");
+    // তালিকায় নেই এমন প্যাকেজের পুরোনো গ্রাহক: তার প্যাকেজটাও দেখায়, যাতে Save করলে হারিয়ে না যায়
+    if (v && !PKGS.some(function (x) { return x.n + " Mbps" === v; })) h += ptRadio(v, v.replace(/ Mbps$/, ""), true);
+    if (currentUser && currentUser.role === "coder") h += '<button type="button" id="ptEdit" onclick="pkOpen()" title="প্যাকেজের দাম বদলান" style="margin-left:6px;padding:1px 8px;font-size:10px;font-weight:700;border:1px solid #93c5fd;border-radius:6px;background:#eff6ff;color:#1d4ed8;cursor:pointer">✏️ Edit</button>';
+    row.innerHTML = h;
+    row.querySelectorAll("input").forEach(function (e) { e.checked = e.value === v; });
+}
+function ptPick(e) {
+    if (!e.target || e.target.name !== "pt" || document.body.classList.contains("user-view")) return;
+    var k = PKGS.filter(function (x) { return x.n + " Mbps" === e.target.value; })[0];
+    if (k && k.p) document.getElementById("fRch").value = k.p;
+}
+function pkRow(x) {
+    return '<div class="pk-r" style="display:flex;align-items:center;gap:8px;margin-bottom:7px"><input class="adm-in pk-n" inputmode="numeric" placeholder="25" value="' + escAttr(x.n) + '" style="flex:1;min-width:0;margin:0"><span style="font-size:12px;color:#64748b">Mbps</span><span style="font-weight:700;color:#64748b">৳</span><input class="adm-in pk-p" inputmode="numeric" placeholder="দাম" value="' + escAttr(x.p) + '" style="flex:1;min-width:0;margin:0"><button class="st-ib d" title="সরান" onclick="this.parentNode.remove()">🗑</button></div>';
+}
+function pkOpen() { if (!currentUser || currentUser.role !== "coder") return; document.getElementById("pkRows").innerHTML = PKGS.map(pkRow).join(""); document.getElementById("pkBg").classList.add("on"); }
+function pkClose() { document.getElementById("pkBg").classList.remove("on"); }
+function pkAdd() { var b = document.getElementById("pkRows"); b.insertAdjacentHTML("beforeend", pkRow({ n: "", p: "" })); b.lastElementChild.querySelector("input").focus(); }
+function pkSave() {
+    if (!currentUser || currentUser.role !== "coder" || stNeedOnline()) return;
+    var en = function (s) { return s.trim().replace(/[০-৯]/g, function (c) { return "০১২৩৪৫৬৭৮৯".indexOf(c); }).replace(/[,৳\s]/g, ""); };   // বাংলা সংখ্যাও চলবে
+    var out = [], seen = {}, bad = "";
+    document.querySelectorAll("#pkRows .pk-r").forEach(function (r) {
+        var n = en(r.querySelector(".pk-n").value).replace(/mbps$/i, ""), p = en(r.querySelector(".pk-p").value);
+        if (!n && !p) return;
+        if (!/^[1-9]\d*$/.test(n)) bad = bad || "প্যাকেজের Mbps শুধু সংখ্যায় লিখুন।";
+        else if (p && !/^\d+$/.test(p)) bad = bad || n + " Mbps-এর দাম শুধু সংখ্যায় লিখুন।";
+        else if (seen[n]) bad = bad || n + " Mbps দুবার লেখা হয়েছে।";
+        seen[n] = 1; out.push({ n: n, p: p });
+    });
+    if (!bad && !out.length) bad = "অন্তত একটি প্যাকেজ রাখুন।";
+    if (bad) { showPop(bad, "warning"); return; }
+    out.sort(function (a, b) { return a.n - b.n; });
+    var btn = document.getElementById("pkSaveBtn"); btn.disabled = true;
+    fsdb.collection("settings").doc("site").set({ pkgs: out }, { merge: true }).then(function () {
+        PKGS = out;
+        try { var c = JSON.parse(localStorage.getItem("agniSite") || "{}"); c.pkgs = out; localStorage.setItem("agniSite", JSON.stringify(c)); } catch (e) { }
+        ptRender(); pkClose(); showPop("✅ প্যাকেজের দাম সেভ হয়েছে। অন্যরা পরের লোডে নতুন দাম পাবে।", "success");
+    }).catch(stFail).then(function () { btn.disabled = false; });
+}
 function siteTake(d) {
+    if (Array.isArray(d.pkgs) && pkClean(d.pkgs).length) PKGS = pkClean(d.pkgs);
     Object.keys(SITE_DEF).forEach(function (k) { if (typeof d[k] === "string" && (d[k] || k === "logo")) SITE[k] = d[k]; });
-    if (d.wards && typeof d.wards === "object" && Object.keys(d.wards).length) WARD_AREAS = d.wards;
+    if (d.wards && typeof d.wards === "object" && Object.keys(d.wards).length) WARD_AREAS = d.wardsFix ? d.wards : wardsUpgrade(d.wards);
 }
 function siteCacheLoad() { try { var c = JSON.parse(localStorage.getItem("agniSite") || "null"); if (c) siteTake(c); } catch (e) { } }
 function loadSite() {
@@ -7071,7 +7214,7 @@ function siteSave() {
     var d = { name: g("stName", SITE_DEF.name), brand: g("stBrand", SITE_DEF.brand), sub: g("stSub", SITE_DEF.sub), loginSub: g("stLoginSub", SITE_DEF.loginSub), footer: g("stFoot", SITE_DEF.footer), company: g("stCo", SITE_DEF.company), thana: g("stThana", SITE_DEF.thana), logo: _stLogo };
     fsdb.collection("settings").doc("site").set(d, { merge: true }).then(function () {
         Object.keys(d).forEach(function (k) { SITE[k] = d[k]; });
-        try { var c = {}; Object.keys(SITE).forEach(function (k) { c[k] = SITE[k]; }); c.wards = WARD_AREAS; localStorage.setItem("agniSite", JSON.stringify(c)); } catch (e) { }
+        try { var c = {}; Object.keys(SITE).forEach(function (k) { c[k] = SITE[k]; }); c.wards = WARD_AREAS; c.pkgs = PKGS; localStorage.setItem("agniSite", JSON.stringify(c)); } catch (e) { }
         if (!d.logo) { var im = document.querySelectorAll(".js-logo"); for (var i = 0; i < im.length; i++) im[i].src = "logo.png"; }
         siteApply(); showPop("✅ সাইট সেটিংস সেভ হয়েছে। অন্যরা পরের লোডে নতুন সেটিংস পাবে।", "success");
     }).catch(function (e) { showPop("সেভ ব্যর্থ: " + ((e && (e.code || e.message)) || ""), "error"); });
@@ -7095,16 +7238,18 @@ function renderSiteWards() {
 function stNeedOnline() { if (!navigator.onLine) { showPop("📴 ইন্টারনেট ছাড়া এটা করা যাবে না।", "warning"); return true; } return false; }
 function stPersist(okMsg) {
     // শুধু wards ফিল্ড বদলায়, বাকি সেটিংস অক্ষত
-    return fsdb.collection("settings").doc("site").set({ wards: WARD_AREAS }, { merge: true }).then(function () {
-        try { var c = JSON.parse(localStorage.getItem("agniSite") || "{}"); c.wards = WARD_AREAS; localStorage.setItem("agniSite", JSON.stringify(c)); } catch (e) { }
+    return fsdb.collection("settings").doc("site").set({ wards: WARD_AREAS, wardsFix: 1 }, { merge: true }).then(function () {
+        try { var c = JSON.parse(localStorage.getItem("agniSite") || "{}"); c.wards = WARD_AREAS; c.wardsFix = 1; localStorage.setItem("agniSite", JSON.stringify(c)); } catch (e) { }
         siteFillWardSelect(); updateAreaDatalist(""); renderSiteWards(); if (okMsg) showPop(okMsg, "success");
     });
 }
 // সব গ্রাহক-সংগ্রহে (customers, pending, trash) field বদলানো। where: কোন ফিল্ড == কোন মান, set: কী লিখতে হবে
 function stCascade(whereField, whereVal, setObj) {
     var cols = ["customers", "pending", "trash"], total = 0;
+    // পুরোনো বানানে সেভ থাকা রেকর্ডও ধরা হয়
+    var vals = [whereVal]; if (whereField === "area") Object.keys(AREA_ALIAS).forEach(function (k) { if (AREA_ALIAS[k] === whereVal && vals.indexOf(k) < 0) vals.push(k); });
     return Promise.all(cols.map(function (col) {
-        return fsdb.collection(col).where(whereField, "==", whereVal).get().then(function (snap) {
+        return fsdb.collection(col).where(whereField, "in", vals).get().then(function (snap) {
             var docs = []; snap.forEach(function (d) { docs.push(d.ref); }); total += docs.length;
             var chain = Promise.resolve();
             for (var i = 0; i < docs.length; i += 400) (function (part) {
@@ -7205,8 +7350,8 @@ window.addEventListener("load", function () {
     <!--clean autocomplete সিস্টেম-->
     <script>
         // ── অ্যাপের সংস্করণ: নতুন আপডেট দিলে নিচের দুটো মান বদলান ──
-        var APP_VERSION = "2.3.2";
-        var APP_DATE = "2026-11-15";
+        var APP_VERSION = "2.3.5";
+        var APP_DATE = "2026-12-23";
         (function () {
             function fill() {
                 var v = document.getElementById("appVer"), d = document.getElementById("appVerDate"), y = document.getElementById("afYear");
