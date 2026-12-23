@@ -3794,7 +3794,12 @@
         .wf .nd { fill: #131f35; stroke: #64748b; stroke-width: 1.6; transition: stroke .35s; } .wf .ic { fill: none; stroke: #e2e8f0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .wf text { fill: #cbd5e1; font: 600 13.5px "Hind Siliguri", sans-serif; text-anchor: middle; }
         .wf .wr { fill: none; stroke: #475569; stroke-width: 1.6; transition: stroke .35s; } .wf .ds { stroke-dasharray: 4 5; } .wf .pl { fill: none; stroke: #4ade80; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 9 91; stroke-dashoffset: 9; animation: wfFlow 1.15s linear infinite; } .wf .pl.b { stroke: #38bdf8; }
         .wf .g { opacity: 0; transform-box: fill-box; transform-origin: center; animation: wfPop .42s cubic-bezier(.2,.9,.3,1.25) forwards; animation-delay: var(--d, 0s); }
-        .wf .lg { position: absolute; left: 36.6%; top: 23%; width: 26.8%; height: 30.2%; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1.6px #64748b; opacity: 0; animation: wfPop .42s cubic-bezier(.2,.9,.3,1.25) .12s forwards; transition: box-shadow .35s; } .wf .lg img { width: 82%; height: 78%; object-fit: contain; }
+        .wf svg { position: relative; z-index: 1; }
+        .wf .lw { position: absolute; z-index: 2; left: 50%; top: 38.1%; width: 21.6%; aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; } .wf .lw.wv { z-index: 0; }
+        .wf .wv i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid #22c55e; opacity: 0; animation: lgWave 2.4s cubic-bezier(.2,.6,.35,1) infinite; } .wf .wv i:nth-child(2) { animation-delay: .8s; border-color: #38bdf8; } .wf .wv i:nth-child(3) { animation-delay: 1.6s; }
+        .wf .rg { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(transparent 0 30%, #22c55e 60%, #38bdf8 84%, transparent 85%); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); animation: lgSpin 1.2s linear infinite; }
+        .wf .lg { position: absolute; inset: 8%; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #fff; box-shadow: 0 8px 30px rgba(34,197,94,.25); opacity: 0; animation: wfPop .42s cubic-bezier(.2,.9,.3,1.25) .12s forwards; transition: box-shadow .35s; } .wf .lg img { width: 78%; height: 62%; object-fit: contain; }
+        @keyframes lgWave { 0% { transform: scale(.8); opacity: .8; } 100% { transform: scale(2.1); opacity: 0; } } @keyframes lgSpin { to { transform: rotate(360deg); } }
         .on .wf .nd, .on .wf .wr { stroke: #22c55e; } .on .wf .lg { box-shadow: 0 0 0 2px #22c55e, 0 0 38px rgba(34,197,94,.5); }
         .dv { position: relative; padding: 0 12px; text-align: center; white-space: nowrap; font: 600 clamp(17px, 4.9vw, 25px)/1.4 "Hind Siliguri", sans-serif; color: #7f8da3; transition: color .3s, text-shadow .3s; } .dv a { color: inherit; text-decoration: none; font-weight: 700; transition: color .3s, text-shadow .3s; }
         .dv i { display: inline-block; font-style: normal; white-space: pre; opacity: 0; animation: dvIn .95s cubic-bezier(.16,.84,.28,1) forwards; animation-delay: var(--d); }
@@ -3803,7 +3808,7 @@
         @keyframes wfFlow { to { stroke-dashoffset: -91; } } @keyframes wfPop { 0% { opacity: 0; transform: scale(.55); } 100% { opacity: 1; transform: none; } }
         @keyframes dvIn { 0% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(2); } 30% { opacity: 1; } 100% { opacity: 1; transform: none; } } @keyframes dvOn { 0% { opacity: 1; } 18% { opacity: .25; } 34% { opacity: 1; } 52% { opacity: .4; } 70% { opacity: 1; } }
         @media (max-width: 860px) { #boot { gap: 34px; } }
-        @media (prefers-reduced-motion: reduce) { .wf .g, .wf .lg, .dv i { animation: none; opacity: 1; } .wf .pl { animation-duration: 4s; } .on .dv, .sk { animation: none; } }
+        @media (prefers-reduced-motion: reduce) { .wf .g, .wf .lg, .dv i { animation: none; opacity: 1; } .wf .wv i, .wf .rg { animation: none; } .wf .pl { animation-duration: 4s; } .on .dv, .sk { animation: none; } }
         /* ডাটা আসার আগে পেজের ছায়া */
         html.pg-full #thTab { display: none !important; } #bootSkel { display: none; max-width: 1180px; margin: 6px auto; } #bootSkel.on { display: block; } .sk { border-radius: 14px; background: linear-gradient(100deg, rgba(148,163,184,.10) 30%, rgba(148,163,184,.22) 50%, rgba(148,163,184,.10) 70%) 0 0 / 220% 100%; animation: skMove 1.3s linear infinite; } .sk-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 12px 0; } @keyframes skMove { to { background-position: -220% 0; } }
 
@@ -3835,6 +3840,19 @@
             .dl-w { max-height: none; overflow: visible; } .pg-h h2 { font-size: 19px; } .dl-q { flex-basis: 100%; max-width: none; } .dl-q input { font-size: 16px; height: 42px; } .dl-q svg { top: 12px; } .pg-b { height: 42px; } .dl-ft { justify-content: center; text-align: center; padding-bottom: 20px; } .dl-ft .pg-sp { display: none; }
             #rcPage iframe { height: calc(100vh - 230px); } #mobileActionBar .mab-btn { min-width: 0; padding: 10px 3px; }
         }
+        /* ── Sales Bills ── */
+        .sl-n { max-width: 960px; margin: 0 auto; } .pg h3 { margin: 0 0 10px; font-size: 15px; font-weight: 700; color: var(--p-s); } .pg .pg-b[disabled] { cursor: default; }
+        .sl-sum { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--p-b); border-radius: 12px; background: var(--p-c); margin-bottom: 12px; } .sl-sum div { padding: 12px 16px; min-width: 0; } .sl-sum div + div { border-left: 1px solid var(--p-b); } .sl-sum span { display: block; font-size: 13px; color: var(--p-m); } .sl-sum b { font-size: 21px; font-weight: 700; color: var(--p-s); font-variant-numeric: tabular-nums; } .sl-sum b.g { color: var(--p-acc); } .sl-sum b.r { color: var(--p-due); }
+        .sl-tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; scrollbar-width: none; } .sl-tabs button { height: 36px; padding: 0 13px; border: 1px solid var(--p-b); border-radius: 9px; background: var(--p-f); color: var(--p-t); font-size: 13.5px; font-weight: 600; white-space: nowrap; cursor: pointer; } .sl-tabs button b { font-weight: 600; opacity: .7; margin-left: 3px; } .sl-tabs button.on { background: var(--pri); border-color: var(--pri); color: #fff; }
+        .sl-st { display: inline-block; padding: 2px 9px; border-radius: 6px; color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; } .sl-mr { display: flex; align-items: center; gap: 14px; margin-top: 4px; font-size: 14px; } .sl-mr .dl-a { margin: 0 0 0 auto; } .sl-lk { border: 0; background: none; padding: 4px; color: var(--p-acc); font-size: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+        .sl-card { padding: 16px; margin-bottom: 12px; border: 1px solid var(--p-b); border-radius: 12px; background: var(--p-c); } .sl-g { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .pg label { font-size: 13px; color: var(--p-m); } .sl-n input, .sl-n select { display: block; width: 100%; box-sizing: border-box; height: 42px; margin-top: 4px; padding: 0 12px; border: 1px solid var(--p-b); border-radius: 10px; background: var(--p-c2); color: var(--p-s); font-size: 15px; outline: none; color-scheme: dark; } body.lg-light .sl-n input, body.lg-light .sl-n select { color-scheme: light; background: #fff; } .sl-n input:focus, .sl-n select:focus { border-color: var(--pri); } .sl-n input::placeholder { color: var(--p-m); opacity: 1; }
+        .sl-cq { position: relative; margin-bottom: 12px; } #slSug { display: none; position: absolute; left: 0; right: 0; top: 46px; z-index: 5; max-height: 300px; overflow: auto; border: 1px solid var(--p-b); border-radius: 10px; background: var(--p-c); box-shadow: 0 14px 34px rgba(0,0,0,.35); } #slSug button { display: block; width: 100%; padding: 9px 13px; border: 0; border-bottom: 1px solid var(--p-b); background: none; color: var(--p-s); text-align: left; cursor: pointer; } #slSug button:hover { background: color-mix(in srgb, var(--pri) 18%, transparent); } #slSug b, #slSug small { display: block; } #slSug b { font-size: 14px; font-weight: 600; } #slSug small, #slSug div { font-size: 12.5px; color: var(--p-m); } #slSug div { padding: 12px; }
+        .sl-cust { display: none; align-items: center; gap: 8px; margin-bottom: 12px; padding: 4px 5px 4px 12px; border-radius: 8px; background: color-mix(in srgb, var(--pri) 22%, transparent); color: var(--p-s); font-size: 13.5px; font-weight: 600; } .sl-cust button { width: 28px; height: 28px; border: 0; border-radius: 7px; background: none; color: inherit; cursor: pointer; }
+        .sl-ln { display: grid; grid-template-columns: 1fr 84px 116px 104px 34px; gap: 8px; align-items: center; margin-bottom: 8px; } .sl-ln input { margin: 0; } .sl-ln .q, .sl-ln .p { text-align: right; } .sl-ln .a { text-align: right; color: var(--p-s); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; } .sl-hd { font-size: 13px; color: var(--p-m); margin-bottom: 4px; } .sl-hd .a { font-size: 13px; font-weight: 400; color: var(--p-m); }
+        .sl-pay { display: grid; grid-template-columns: 1fr 260px; gap: 26px; } .sl-tot { align-self: end; font-size: 15px; } .sl-tot div { display: flex; justify-content: space-between; padding: 6px 0; color: var(--p-m); } .sl-tot b { color: var(--p-s); font-variant-numeric: tabular-nums; } .sl-tot .t { border-top: 1px solid var(--p-b); font-size: 19px; } .sl-tot .d b { color: var(--p-due); } .sl-in { position: relative; display: block; } .sl-in button { position: absolute; right: 5px; top: 5px; height: 32px; padding: 0 11px; border: 0; border-radius: 7px; background: var(--pri); color: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+        .sl-act { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding-bottom: 30px; } .sl-act .pg-b { height: 44px; padding: 0 20px; } #slErr { color: var(--p-due); font-size: 14px; font-weight: 600; } #slErr:not(:empty) + #slHint { display: none; } #slHint, #slVMsg { font-size: 14px; color: var(--p-m); } #slVMsg:not(:empty) { margin-bottom: 12px; }
+        .sl-vb { display: flex; flex-wrap: wrap; gap: 8px; } #slFrame { display: block; width: 100%; height: 640px; box-sizing: border-box; border: 1px solid var(--p-b); border-radius: 12px; background: #fff; margin-bottom: 12px; } #slPayBox { display: none; flex-wrap: wrap; align-items: flex-end; gap: 10px; } #slPayBox label { flex: 1 1 150px; } #slPayBox .pg-b { height: 42px; } #slVLog div { padding: 6px 0; font-size: 14px; } #slVLog div b { color: var(--p-s); } #slVLog span { color: var(--p-m); }
+        @media (max-width: 860px) { .sl-sum div { padding: 9px 11px; } .sl-sum b { font-size: 16px; } .sl-g { grid-template-columns: 1fr; } .sl-n input, .sl-n select { font-size: 16px; } .sl-hd { display: none; } .sl-ln:not(.sl-hd) { grid-template-columns: 1fr 1fr 1fr 36px; padding-bottom: 10px; border-bottom: 1px solid var(--p-b); } .sl-ln:not(.sl-hd) .n { grid-column: 1 / 4; } .sl-ln:not(.sl-hd) .dl-i { grid-row: 1; grid-column: 4; } .sl-pay { grid-template-columns: 1fr; gap: 12px; } .sl-tot { align-self: auto; } .sl-act .pg-sp { display: none; } .sl-act .pg-b { flex: 1; } #slErr, #slHint { flex-basis: 100%; } #slFrame { height: 520px; } }
         @media print { .pg, #bootSkel, #ctBtns { display: none !important; } }
     </style>
 </head>
@@ -3849,7 +3867,7 @@
     <div id="sbOverlay" onclick="closeSidebar()"></div>
 
     <div id="boot" role="status" aria-label="Loading">
-        <div class="wf"><svg viewBox="0 0 480 286" aria-hidden="true"><path class="wr " d="M86 109H176"/><path class="pl " pathLength="100" d="M86 109H176" style="animation-delay:0.00s"/><path class="wr " d="M304 109C350 109 346 58 394 58"/><path class="pl " pathLength="100" d="M304 109C350 109 346 58 394 58" style="animation-delay:-0.31s"/><path class="wr " d="M304 109C350 109 346 156 394 156"/><path class="pl b" pathLength="100" d="M304 109C350 109 346 156 394 156" style="animation-delay:-0.62s"/><path class="wr ds" d="M208 152C208 186 170 172 170 208"/><path class="pl b" pathLength="100" d="M208 152C208 186 170 172 170 208" style="animation-delay:-0.93s"/><path class="wr ds" d="M240 152V208"/><path class="pl " pathLength="100" d="M240 152V208" style="animation-delay:-1.24s"/><path class="wr ds" d="M272 152C272 186 310 172 310 208"/><path class="pl b" pathLength="100" d="M272 152C272 186 310 172 310 208" style="animation-delay:-1.55s"/><g class="g" style="--d:0s"><rect class="nd" x="26" y="79" width="60" height="60" rx="13"/><g class="ic" transform="translate(44 97)"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-7 8-7s8 3 8 7"/></g><text x="56" y="157">Login</text></g><g class="g" style="--d:0.22s"><rect class="nd" x="394" y="30" width="56" height="56" rx="13"/><g class="ic" transform="translate(410 46)"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></g><text x="422" y="104">Customers</text></g><g class="g" style="--d:0.3s"><rect class="nd" x="394" y="128" width="56" height="56" rx="13"/><g class="ic" transform="translate(410 144)"><path d="M4 20V4M4 20h16M9 16v-4M13 16V8M17 16v-6"/></g><text x="422" y="202">Reports</text></g><g class="g" style="--d:0.34s"><circle class="nd" cx="170" cy="232" r="24"/><g class="ic" transform="translate(158 220)"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6ZM9 12l2 2 4-4"/></g><text x="170" y="274">Security</text></g><g class="g" style="--d:0.4s"><circle class="nd" cx="240" cy="232" r="24"/><g class="ic" transform="translate(228 220)"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/></g><text x="240" y="274">Data</text></g><g class="g" style="--d:0.46s"><circle class="nd" cx="310" cy="232" r="24"/><g class="ic" transform="translate(298 220)"><path d="M20 11a8 8 0 0 0-14-4L3 10M3 4v6h6M4 13a8 8 0 0 0 14 4l3-3M21 20v-6h-6"/></g><text x="310" y="274">Sync</text></g></svg><div class="lg"><img class="js-logo" src="logo.png" alt=""></div></div>
+        <div class="wf"><svg viewBox="0 0 480 286" aria-hidden="true"><path class="wr " d="M86 109H186"/><path class="pl " pathLength="100" d="M86 109H186" style="animation-delay:0.00s"/><path class="wr " d="M294 109C346 109 344 58 394 58"/><path class="pl " pathLength="100" d="M294 109C346 109 344 58 394 58" style="animation-delay:-0.31s"/><path class="wr " d="M294 109C346 109 344 156 394 156"/><path class="pl b" pathLength="100" d="M294 109C346 109 344 156 394 156" style="animation-delay:-0.62s"/><path class="wr ds" d="M210 154C210 186 170 174 170 208"/><path class="pl b" pathLength="100" d="M210 154C210 186 170 174 170 208" style="animation-delay:-0.93s"/><path class="wr ds" d="M240 163V208"/><path class="pl " pathLength="100" d="M240 163V208" style="animation-delay:-1.24s"/><path class="wr ds" d="M270 154C270 186 310 172 310 208"/><path class="pl b" pathLength="100" d="M270 154C270 186 310 172 310 208" style="animation-delay:-1.55s"/><g class="g" style="--d:0s"><rect class="nd" x="26" y="79" width="60" height="60" rx="13"/><g class="ic" transform="translate(44 97)"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-7 8-7s8 3 8 7"/></g><text x="56" y="157">Login</text></g><g class="g" style="--d:0.22s"><rect class="nd" x="394" y="30" width="56" height="56" rx="13"/><g class="ic" transform="translate(410 46)"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></g><text x="422" y="104">Customers</text></g><g class="g" style="--d:0.3s"><rect class="nd" x="394" y="128" width="56" height="56" rx="13"/><g class="ic" transform="translate(410 144)"><path d="M4 20V4M4 20h16M9 16v-4M13 16V8M17 16v-6"/></g><text x="422" y="202">Reports</text></g><g class="g" style="--d:0.34s"><circle class="nd" cx="170" cy="232" r="24"/><g class="ic" transform="translate(158 220)"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6ZM9 12l2 2 4-4"/></g><text x="170" y="274">Security</text></g><g class="g" style="--d:0.4s"><circle class="nd" cx="240" cy="232" r="24"/><g class="ic" transform="translate(228 220)"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/></g><text x="240" y="274">Data</text></g><g class="g" style="--d:0.46s"><circle class="nd" cx="310" cy="232" r="24"/><g class="ic" transform="translate(298 220)"><path d="M20 11a8 8 0 0 0-14-4L3 10M3 4v6h6M4 13a8 8 0 0 0 14 4l3-3M21 20v-6h-6"/></g><text x="310" y="274">Sync</text></g></svg><div class="lw wv"><i></i><i></i><i></i></div><div class="lw"><div class="rg"></div><div class="lg"><img class="js-logo" src="logo.png" alt=""></div></div></div>
         <div class="dv" id="bootDev"><span>Developed by </span><a href="https://wa.me/8801786945337" target="_blank" rel="noopener" aria-label="Arafat Ahmed">Arafat Ahmed</a></div>
     </div>
     <script>
@@ -3924,6 +3942,7 @@
             <button type="button" class="sb-item" onclick="showList();closeSidebar();" id="sList" title="Data List"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span class="sb-tx">Data List</span><span class="sb-badge green" id="sBadgeList">0</span></button>
             <button type="button" class="sb-item" onclick="showRecent();closeSidebar();" title="Recently Added"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="sb-tx">Recently Added</span></button>
             <button type="button" class="sb-item" onclick="showRecentEdits();closeSidebar();" title="Recently Edited"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="sb-tx">Recently Edited</span></button>
+            <button type="button" class="sb-item" id="sSales" onclick="showSales();closeSidebar();" title="Sales Bills"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.500 11h10L20 7H6M9 20h.01M16.500 20h.01"/></svg></span><span class="sb-tx">Sales Bills</span><span class="sb-badge red" id="sBadgeSale" style="display:none">0</span></button>
             <button type="button" class="sb-item" id="sMyReqs" style="display:none" onclick="showMyApproved();closeSidebar();" title="Approved"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg></span><span class="sb-tx">Approved</span><span class="sb-badge green" id="sBadgeMyApr">0</span></button>
             <button type="button" class="sb-item" id="sPend" style="display:none" onclick="showPending();closeSidebar();" title="Pending"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3v4l5 5 5-5V3M7 21v-4l5-5 5 5v4"/></svg></span><span class="sb-tx">Pending</span><span class="sb-badge red" id="sBadgePend">0</span></button>
             <button type="button" class="sb-item" id="sEditReq" style="display:none" onclick="showEditReqs();closeSidebar();" title="Edit Requests"><span class="sb-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4ZM8 9h8M8 12h5"/></svg></span><span class="sb-tx">Edit Requests</span><span class="sb-badge gold" id="sBadgeER">0</span></button>
@@ -4016,6 +4035,36 @@
             <iframe id="rcFrame" title="Receipt"></iframe>
         </div>
 
+        <!-- SALES BILLS (ফুল পেজ) -->
+        <div id="salesPage" class="pg">
+            <div id="slList">
+                <div class="pg-h"><h2>Sales Bills</h2><span class="pg-sp"></span><button type="button" class="pg-b" id="slXls" onclick="slExcel()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10.500l5 5 5-5M4 20h16"/></svg>Excel</button><button type="button" class="pg-b main" id="slNew" onclick="slNew()">＋ New Bill</button></div>
+                <div class="sl-sum" id="slSum"></div>
+                <div class="sl-tabs" id="slTabs"></div>
+                <div class="dl-bar"><div class="dl-q"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg><input type="search" id="slQ" placeholder="Search bill no, customer, mobile, item" aria-label="Search bills" autocomplete="off" spellcheck="false" enterkeyhint="search"></div><span class="dl-sz"><select id="slMon" aria-label="Month"></select></span></div>
+                <div class="dl-w" id="slWrap" style="max-height:none"></div>
+                <div class="dl-ft"><span id="slInfo"></span><span class="pg-sp"></span><div class="dl-pg" id="slPages"></div></div>
+            </div>
+            <div id="slForm" class="sl-n" style="display:none">
+                <div class="pg-h"><button type="button" class="pg-b" onclick="slBack()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back</button><h2 id="slFTtl">New Bill</h2><span id="slFSub"></span></div>
+                <div class="sl-card"><h3>Customer</h3>
+                    <div class="sl-cq"><input id="slCq" placeholder="Search existing customer: ID, name or mobile" aria-label="Search existing customer" autocomplete="off" spellcheck="false"><div id="slSug"></div></div>
+                    <div id="slCust" class="sl-cust"><span></span><button type="button" aria-label="Unlink customer" title="Unlink customer">✕</button></div>
+                    <div class="sl-g"><label>Name<input id="slName" maxlength="100" autocomplete="off"></label><label>Mobile<input id="slMob" inputmode="tel" maxlength="16" autocomplete="off"></label><label>Address<input id="slAddr" maxlength="160" autocomplete="off"></label><label>Date<input id="slDate" type="date"></label></div></div>
+                <div class="sl-card"><h3>Items</h3><datalist id="slDl"></datalist><div class="sl-ln sl-hd"><span>Item</span><span>Qty</span><span>Price</span><span class="a">Amount</span><span></span></div><div id="slLines"></div><button type="button" class="pg-b" id="slAdd">＋ Add Item</button></div>
+                <div class="sl-card sl-pay"><div><h3>Payment</h3><div class="sl-g"><label>Discount<input id="slDisc" inputmode="decimal" placeholder="0" autocomplete="off"></label><label>Paid<span class="sl-in"><input id="slPaid" inputmode="decimal" placeholder="0" autocomplete="off"><button type="button" id="slFull">Full</button></span></label><label>Method<select id="slMeth"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Bank</option></select></label><label>Note<input id="slNote" maxlength="200" autocomplete="off"></label></div></div>
+                    <div class="sl-tot"><div><span>Subtotal</span><b id="slSub"></b></div><div class="t"><span>Total</span><b id="slTot"></b></div><div class="d"><span>Due</span><b id="slDue"></b></div></div></div>
+                <div class="sl-act"><span id="slErr" role="alert"></span><span id="slHint"></span><span class="pg-sp"></span><button type="button" class="pg-b" id="slClear">Clear</button><button type="button" class="pg-b main" id="slSave" onclick="slSubmit()"><span>Save Bill</span></button></div>
+            </div>
+            <div id="slView" class="sl-n" style="display:none">
+                <div class="pg-h"><button type="button" class="pg-b" onclick="slBack()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back</button><h2 id="slVTtl"></h2><span id="slVSt"></span><span class="pg-sp"></span><div class="sl-vb" id="slVBtn"></div></div>
+                <div id="slVMsg"></div>
+                <div id="slPayBox" class="sl-card"><label>Amount<input id="slPayAmt" inputmode="decimal"></label><label>Method<select id="slPayMeth"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Bank</option></select></label><button type="button" class="pg-b main" onclick="slPaySave()">Save Payment</button><button type="button" class="pg-b" onclick="slEl('slPayBox').style.display='none'">Cancel</button></div>
+                <iframe id="slFrame" title="Bill"></iframe>
+                <div class="sl-card" id="slVLog"></div>
+            </div>
+        </div>
+
         <!-- HOMEPAGE -->
         <div id="homePage" style="display:none">
             <div class="hm-welcome">
@@ -4064,6 +4113,10 @@
                             →</div>
                     </div>
                 </div>
+            </div>
+            <div class="hm-req-card" id="reqCardSale" onclick="SL.tab='pending';showSales()" style="cursor:pointer;display:none;margin-bottom:14px">
+                <div class="hm-req-card-left"><div class="hm-req-icon" style="background:rgba(34,197,94,.15);color:#22c55e">🛒</div><div><div class="hm-req-title">Sales Bill অনুমোদন</div><div class="hm-req-sub">বিক্রির বিল অপেক্ষায়</div></div></div>
+                <div class="hm-req-right"><div class="hm-req-count" id="reqCountSale" style="color:#22c55e">0</div><div class="hm-req-action" style="background:rgba(34,197,94,.15);color:#22c55e;border-color:rgba(34,197,94,.3)">দেখুন →</div></div>
             </div>
             <div id="hmAlerts"></div>
             <div class="hm-charts-row" style="margin-bottom:12px">
@@ -4643,7 +4696,7 @@
                         <button class="rc-btn" id="btnBackFP" style="display:none;background:linear-gradient(135deg,#6366f1,#4f46e5)" onclick="backFromFullPage()">← Back</button>
                         <button class="rc-btn cancel" onclick="goDisabled()">✕ Cancel</button>
                         <button class="rc-btn print" onclick="window.print()">🖨 Print</button>
-                        <div id="ctBtns"><button type="button" style="background:#2563eb" title="Call" aria-label="Call" onclick="callCust(curId)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg></button><button type="button" style="background:#15803d" title="WhatsApp" aria-label="WhatsApp" onclick="waCust(curId)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8.500 8.500 0 0 1-12.600 7.400L3 21l2.100-5.400A8.500 8.500 0 1 1 21 11.500ZM8.500 11.500h.01M12.500 11.500h.01M16.500 11.500h.01"/></svg></button><button type="button" style="background:#475569" title="Receipt" aria-label="Receipt" onclick="openReceipt(curId)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2ZM9 8h6M9 12h6"/></svg></button></div>
+                        <div id="ctBtns"><button type="button" style="background:#2563eb" title="Call" aria-label="Call" onclick="callCust(curId)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg></button><button type="button" style="background:#15803d" title="WhatsApp" aria-label="WhatsApp" onclick="waCust(curId)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8.500 8.500 0 0 1-12.600 7.400L3 21l2.100-5.400A8.500 8.500 0 1 1 21 11.500ZM8.500 11.500h.01M12.500 11.500h.01M16.500 11.500h.01"/></svg></button><button type="button" style="background:#475569" title="Receipt" aria-label="Receipt" onclick="openReceipt(curId)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2ZM9 8h6M9 12h6"/></svg></button><button type="button" id="ctSell" style="background:#c2410c" title="New Sales Bill" aria-label="New Sales Bill" onclick="slNew(curId)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.500 11h10L20 7H6M9 20h.01M16.500 20h.01"/></svg></button></div>
                     </div>
                 </div>
             </div>
@@ -4906,7 +4959,7 @@
         // ফর্মে সেভ করা গ্রাহক খোলা থাকলে কল / WhatsApp / রসিদ বাটন দেখায়
         function ctSync() {
             var c = curId && pageMode !== "new" && pageMode !== "disabled" ? recById(curId) : null;
-            document.getElementById("ctBtns").classList.toggle("on", !!c); ["mabCall", "mabWa", "mabRc"].forEach(function (i) { document.getElementById(i).style.display = c ? "block" : "none"; });
+            document.getElementById("ctBtns").classList.toggle("on", !!c); document.getElementById("ctSell").style.display = isViewer() ? "none" : ""; ["mabCall", "mabWa", "mabRc"].forEach(function (i) { document.getElementById(i).style.display = c ? "block" : "none"; });
         }
         function syncMobileBar() {
             var mab = document.getElementById("mobileActionBar");
@@ -6107,7 +6160,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             lsVal: document.getElementById("lsIn").value
         };
     } else { _vpBackState = null; }
-    var rec = null; if (mode === "pending") { for (var i = 0; i < PENDING.length; i++) { if (String(PENDING[i].pendingId) === String(id) || String(PENDING[i].id) === String(id)) { rec = PENDING[i]; break; } } } else { for (var i = 0; i < DB.length; i++) { if (String(DB[i].id) === String(id)) { rec = DB[i]; break; } } } if (!rec) { showPop("পাওয়া যায়নি", "error"); return; } curId = id; var isA = isPrivileged(); var rows = [["গ্রাহক ID", rec.id], ["নাম", rec.name], ["লগিন ID", rec.login], ["পাসওয়ার্ড", rec.pass], ["মোবাইল", rec.mobile], ["ধরন", rec.customer_type], ["প্যাকেজ", rec.package_type], ["রিচার্জ", rec.recharge], ["NID", rec.nid], ["জন্ম তারিখ", rec.dob], ["বাসা", rec.house], ["এলাকা", rec.area], ["ওয়ার্ড নং", rec.ward], ["থানা", rec.thana], ["সংযোগ তারিখ", rec.conn], ["মন্তব্য", rec.remark], ["Splitter", rec.splitter_type], ["রাউটার মডেল", rec.eRm], ["রাউটার Serial", rec.eRs], ["রাউটার মূল্য", rec.eRp], ["ONU মডেল", rec.eOm], ["ONU Serial", rec.eOs], ["ONU মূল্য", rec.eOp], ["মোট মূল্য", rec.totalPrice]]; var al = function (a) { return a === "created" ? "✅ তৈরি" : a === "updated" ? "✏️ আপডেট" : a === "approved" ? "✔️ অনুমোদন" : "পরিবর্তন"; }; var log = rec.auditLog || []; var auditH = ""; if (log.length) { auditH = '<div class="asec">🗒 ইতিহাস</div><table class="vtbl">'; var rev = log.slice().reverse(); for (var i = 0; i < rev.length; i++) { var e = rev[i], chTxt = ""; if (e.changes && e.changes.length) { chTxt = '<details style="margin-top:4px"><summary style="font-size:10px;color:#2563eb;cursor:pointer">' + e.changes.length + ' টি পরিবর্তন দেখুন</summary>'; chTxt += '<table style="font-size:10px;margin-top:3px;border-collapse:collapse;width:100%"><tr style="background:#f0f9ff"><th style="padding:2px 5px;text-align:left">ফিল্ড</th><th style="padding:2px 5px;text-align:left;color:#dc2626">আগে</th><th style="padding:2px 5px;text-align:left;color:#16a34a">পরে</th></tr>'; for (var ci = 0; ci < e.changes.length; ci++) { var cc = e.changes[ci]; chTxt += '<tr style="border-top:1px solid #e0f2fe"><td style="padding:2px 5px;font-weight:600">' + cc.field + '</td><td style="padding:2px 5px;color:#dc2626;text-decoration:line-through">' + (cc.old || '—') + '</td><td style="padding:2px 5px;color:#16a34a;font-weight:600">' + (cc.new || '—') + '</td></tr>'; } chTxt += '</table></details>'; } auditH += '<tr><td class="vl" style="background:#eff6ff;color:#1e40af;white-space:nowrap">🕐 ' + e.time + '</td><td><b>' + auditWho(e).display + '</b> (' + auditWho(e).by + ') — ' + al(e.action) + viaTag(e) + chTxt + '</td></tr>'; } auditH += '</table>'; } var tbody = '<table class="vtbl">'; for (var ri = 0; ri < rows.length; ri++)tbody += '<tr' + (rows[ri][0] === "লগিন ID" ? ' class="vlg"' : (rows[ri][0] === "গ্রাহক ID" ? ' class="vid"' : '')) + '><td class="vl">' + (rows[ri][0] === "লগিন ID" ? "🔑 " : (rows[ri][0] === "গ্রাহক ID" ? "🆔 " : "")) + rows[ri][0] + '</td><td>' + (rows[ri][1] || "—") + '</td></tr>'; tbody += '</table>'; document.getElementById("vpBody").innerHTML = tbody + auditH; var foot = document.getElementById("vpFoot"); foot.innerHTML = ""; if (mode === "pending" && canApprove()) { foot.innerHTML += '<button class="pbtn green" onclick="approveP(\'' + (rec.pendingId || id) + '\')">✔ Approve</button><button class="pbtn red" onclick="rejectP(\'' + (rec.pendingId || id) + '\')">✕ Reject</button>'; } else if (mode === "list" && isA) { foot.innerHTML += '<button class="pbtn green" onclick="viewFromVP(\'' + id + '\')">👁 View</button><button class="pbtn blue" onclick="editFromVP(\'' + id + '\')">✏ Edit</button><button class="pbtn red" onclick="delFromVP(\'' + id + '\')">🗑️ Delete</button>'; } else if (mode === "list" && !isA && canEditDirect()) { foot.innerHTML += '<button class="pbtn green" onclick="loadEditAndClose(\'' + id + '\')">✏ Edit</button>'; } else if (mode === "list" && !isA) { var pendReq = null, aprReq = null; for (var ei = 0; ei < EREQS.length; ei++) { if (String(EREQS[ei].recordId) === String(id) && EREQS[ei].requestedBy === currentUser.username) { if (EREQS[ei].status === "approved") aprReq = EREQS[ei]; else pendReq = EREQS[ei]; } } if (aprReq) foot.innerHTML += '<button class="pbtn green" onclick="loadEditAndClose(\'' + id + '\')">✏ Edit Mode</button>'; else if (pendReq) foot.innerHTML += '<button class="pbtn grey" style="opacity:.6;cursor:not-allowed">⏳ অনুমোদনের অপেক্ষায়</button>'; else foot.innerHTML += '<button class="pbtn orange" onclick="sendReqFor(\'' + id + '\')">📨 Edit Request</button>'; } if (mode === "list") foot.innerHTML = '<button class="pbtn blue" onclick="callCust(\'' + id + '\')">📞 Call</button><button class="pbtn green" onclick="waCust(\'' + id + '\')">💬 WhatsApp</button><button class="pbtn grey" onclick="openReceipt(\'' + id + '\')">🧾 Receipt</button>' + foot.innerHTML; foot.innerHTML += '<button class="pbtn grey" onclick="closeVP()">Close</button>';
+    var rec = null; if (mode === "pending") { for (var i = 0; i < PENDING.length; i++) { if (String(PENDING[i].pendingId) === String(id) || String(PENDING[i].id) === String(id)) { rec = PENDING[i]; break; } } } else { for (var i = 0; i < DB.length; i++) { if (String(DB[i].id) === String(id)) { rec = DB[i]; break; } } } if (!rec) { showPop("পাওয়া যায়নি", "error"); return; } curId = id; var isA = isPrivileged(); var rows = [["গ্রাহক ID", rec.id], ["নাম", rec.name], ["লগিন ID", rec.login], ["পাসওয়ার্ড", rec.pass], ["মোবাইল", rec.mobile], ["ধরন", rec.customer_type], ["প্যাকেজ", rec.package_type], ["রিচার্জ", rec.recharge], ["NID", rec.nid], ["জন্ম তারিখ", rec.dob], ["বাসা", rec.house], ["এলাকা", rec.area], ["ওয়ার্ড নং", rec.ward], ["থানা", rec.thana], ["সংযোগ তারিখ", rec.conn], ["মন্তব্য", rec.remark], ["Splitter", rec.splitter_type], ["রাউটার মডেল", rec.eRm], ["রাউটার Serial", rec.eRs], ["রাউটার মূল্য", rec.eRp], ["ONU মডেল", rec.eOm], ["ONU Serial", rec.eOs], ["ONU মূল্য", rec.eOp], ["মোট মূল্য", rec.totalPrice]]; var al = function (a) { return a === "created" ? "✅ তৈরি" : a === "updated" ? "✏️ আপডেট" : a === "approved" ? "✔️ অনুমোদন" : "পরিবর্তন"; }; var log = rec.auditLog || []; var auditH = ""; if (log.length) { auditH = '<div class="asec">🗒 ইতিহাস</div><table class="vtbl">'; var rev = log.slice().reverse(); for (var i = 0; i < rev.length; i++) { var e = rev[i], chTxt = ""; if (e.changes && e.changes.length) { chTxt = '<details style="margin-top:4px"><summary style="font-size:10px;color:#2563eb;cursor:pointer">' + e.changes.length + ' টি পরিবর্তন দেখুন</summary>'; chTxt += '<table style="font-size:10px;margin-top:3px;border-collapse:collapse;width:100%"><tr style="background:#f0f9ff"><th style="padding:2px 5px;text-align:left">ফিল্ড</th><th style="padding:2px 5px;text-align:left;color:#dc2626">আগে</th><th style="padding:2px 5px;text-align:left;color:#16a34a">পরে</th></tr>'; for (var ci = 0; ci < e.changes.length; ci++) { var cc = e.changes[ci]; chTxt += '<tr style="border-top:1px solid #e0f2fe"><td style="padding:2px 5px;font-weight:600">' + cc.field + '</td><td style="padding:2px 5px;color:#dc2626;text-decoration:line-through">' + (cc.old || '—') + '</td><td style="padding:2px 5px;color:#16a34a;font-weight:600">' + (cc.new || '—') + '</td></tr>'; } chTxt += '</table></details>'; } auditH += '<tr><td class="vl" style="background:#eff6ff;color:#1e40af;white-space:nowrap">🕐 ' + e.time + '</td><td><b>' + auditWho(e).display + '</b> (' + auditWho(e).by + ') — ' + al(e.action) + viaTag(e) + chTxt + '</td></tr>'; } auditH += '</table>'; } var tbody = '<table class="vtbl">'; for (var ri = 0; ri < rows.length; ri++)tbody += '<tr' + (rows[ri][0] === "লগিন ID" ? ' class="vlg"' : (rows[ri][0] === "গ্রাহক ID" ? ' class="vid"' : '')) + '><td class="vl">' + (rows[ri][0] === "লগিন ID" ? "🔑 " : (rows[ri][0] === "গ্রাহক ID" ? "🆔 " : "")) + rows[ri][0] + '</td><td>' + (rows[ri][1] || "—") + '</td></tr>'; tbody += '</table>'; document.getElementById("vpBody").innerHTML = tbody + auditH; var foot = document.getElementById("vpFoot"); foot.innerHTML = ""; if (mode === "pending" && canApprove()) { foot.innerHTML += '<button class="pbtn green" onclick="approveP(\'' + (rec.pendingId || id) + '\')">✔ Approve</button><button class="pbtn red" onclick="rejectP(\'' + (rec.pendingId || id) + '\')">✕ Reject</button>'; } else if (mode === "list" && isA) { foot.innerHTML += '<button class="pbtn green" onclick="viewFromVP(\'' + id + '\')">👁 View</button><button class="pbtn blue" onclick="editFromVP(\'' + id + '\')">✏ Edit</button><button class="pbtn red" onclick="delFromVP(\'' + id + '\')">🗑️ Delete</button>'; } else if (mode === "list" && !isA && canEditDirect()) { foot.innerHTML += '<button class="pbtn green" onclick="loadEditAndClose(\'' + id + '\')">✏ Edit</button>'; } else if (mode === "list" && !isA) { var pendReq = null, aprReq = null; for (var ei = 0; ei < EREQS.length; ei++) { if (String(EREQS[ei].recordId) === String(id) && EREQS[ei].requestedBy === currentUser.username) { if (EREQS[ei].status === "approved") aprReq = EREQS[ei]; else pendReq = EREQS[ei]; } } if (aprReq) foot.innerHTML += '<button class="pbtn green" onclick="loadEditAndClose(\'' + id + '\')">✏ Edit Mode</button>'; else if (pendReq) foot.innerHTML += '<button class="pbtn grey" style="opacity:.6;cursor:not-allowed">⏳ অনুমোদনের অপেক্ষায়</button>'; else foot.innerHTML += '<button class="pbtn orange" onclick="sendReqFor(\'' + id + '\')">📨 Edit Request</button>'; } if (mode === "list") foot.innerHTML = '<button class="pbtn blue" onclick="callCust(\'' + id + '\')">📞 Call</button><button class="pbtn green" onclick="waCust(\'' + id + '\')">💬 WhatsApp</button><button class="pbtn grey" onclick="openReceipt(\'' + id + '\')">🧾 Receipt</button>' + (isViewer() ? "" : '<button class="pbtn orange" onclick="slNew(\'' + id + '\')">🛒 Sell</button>') + foot.innerHTML; foot.innerHTML += '<button class="pbtn grey" onclick="closeVP()">Close</button>';
     document.getElementById("lpBg").classList.remove("on");
     document.getElementById("vpBackBtn").style.display = _vpBackState ? "flex" : "none";
     document.getElementById("vpBg").classList.add("on");
@@ -6614,14 +6667,17 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
                 '<div class="sum"><div><span>মোট</span><b>৳' + r.total + '</b></div>' + (r.known ? '<div><span>পরিশোধ</span><b>৳' + r.paid + '</b></div><div class="due"><span>বাকি</span><b>৳' + r.due + '</b></div>' : "") + '</div>' +
                 '<footer><div>গ্রাহকের স্বাক্ষর</div><div>' + (me ? '<em>' + e(me) + '</em>' : "") + 'কর্তৃপক্ষের স্বাক্ষর</div></footer></section>';
         }
-        function rcHtml(c) {
-            var r = rcData(c);
-            return '<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + (r.isRc ? "Receipt-" : "Bill-") + escHtml(String(c.id)) + '</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap"><style>' +
+        function rcShell(title, body) {
+            return '<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + escHtml(title) + '</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap"><style>' +
                 '@page{size:A4;margin:9mm 12mm}*{box-sizing:border-box}body{margin:0;padding:18px;font:13px/1.45 "Hind Siliguri",sans-serif;color:#111827;background:#fff}section{max-width:720px;margin:0 auto}section+section{margin-top:22px;padding-top:22px;border-top:1.5px dashed #9ca3af}' +
                 'header{display:flex;align-items:center;gap:12px;padding-bottom:9px;border-bottom:2px solid #15803d}header img{width:66px;height:46px;object-fit:contain}header>div{flex:1;min-width:0}h1{margin:0;font-size:18px;line-height:1.25}header p{margin:0;color:#4b5563;font-size:12px}aside{text-align:right}h2{margin:0;font-size:17px;color:#15803d;white-space:nowrap}aside small{color:#4b5563}' +
                 '.inf{display:grid;grid-template-columns:1fr 1fr;gap:2px 26px;margin:10px 0}.inf div{display:flex;gap:8px}.inf span{color:#4b5563;min-width:92px;flex-shrink:0}.inf b{font-weight:600;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}th,td{padding:4px 9px;border:1px solid #d1d5db;text-align:left}th{background:#f3f4f6;font-weight:600;-webkit-print-color-adjust:exact;print-color-adjust:exact}.r{text-align:right}' +
                 '.sum{width:230px;margin:8px 0 0 auto}.sum div{display:flex;justify-content:space-between;padding:2px 9px}.sum .due{border-top:1.5px solid #111827;margin-top:2px;padding-top:4px;font-size:15px;font-weight:700}footer{display:flex;justify-content:space-between;align-items:flex-end;margin-top:38px;color:#374151;font-size:12px}footer div{min-width:150px;text-align:center;border-top:1px solid #6b7280;padding-top:3px;position:relative}footer em{position:absolute;left:0;right:0;bottom:100%;font-style:normal;font-weight:600;padding-bottom:2px}' +
-                '@media(max-width:560px){body{padding:12px}.inf{grid-template-columns:1fr}h1{font-size:15px}header img{width:50px}}@media print{body{padding:0;font-size:11.5px;line-height:1.35}section{max-width:none;break-inside:avoid}section+section{margin-top:12px;padding-top:12px}.inf{grid-template-columns:1fr 1fr;margin:6px 0;gap:0 26px}th,td{padding:2px 8px}header{padding-bottom:5px}header img{height:40px}.sum{margin-top:5px}.sum div{padding:1px 8px}footer{margin-top:30px}}</style></head><body>' + rcCopy(c, r, "গ্রাহক কপি") + rcCopy(c, r, "অফিস কপি") + '</body></html>';
+                '@media(max-width:560px){body{padding:12px}.inf{grid-template-columns:1fr}h1{font-size:15px}header img{width:50px}}@media print{body{padding:0;font-size:11.5px;line-height:1.35}section{max-width:none;break-inside:avoid}section+section{margin-top:12px;padding-top:12px}.inf{grid-template-columns:1fr 1fr;margin:6px 0;gap:0 26px}th,td{padding:2px 8px}header{padding-bottom:5px}header img{height:40px}.sum{margin-top:5px}.sum div{padding:1px 8px}footer{margin-top:30px}}</style></head><body>' + body + '</body></html>';
+        }
+        function rcHtml(c) {
+            var r = rcData(c);
+            return rcShell((r.isRc ? "Receipt-" : "Bill-") + c.id, rcCopy(c, r, "গ্রাহক কপি") + rcCopy(c, r, "অফিস কপি"));
         }
         var RC = { id: null, from: "home" };
         function openReceipt(id) {
@@ -6649,12 +6705,12 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             document.getElementById("homePage").style.display = p === "home" ? "block" : "none";
             document.querySelector(".layout").style.display = p === "form" ? "flex" : "none";
             document.getElementById("listPage").style.display = p === "list" ? "block" : "none";
-            document.getElementById("rcPage").style.display = p === "receipt" ? "block" : "none";
+            document.getElementById("rcPage").style.display = p === "receipt" ? "block" : "none"; document.getElementById("salesPage").style.display = p === "sales" ? "block" : "none";
             document.getElementById("mobileActionBar").style.display = p === "form" && window.innerWidth <= 860 ? "flex" : "none";
             document.getElementById("bootSkel").classList.remove("on");
-            document.documentElement.classList.toggle("pg-full", p === "list" || p === "receipt"); document.getElementById("sHome").classList.toggle("active", p === "home"); document.getElementById("sList").classList.toggle("active", p === "list");
+            document.documentElement.classList.toggle("pg-full", p !== "home" && p !== "form"); document.getElementById("sSales").classList.toggle("active", p === "sales"); document.getElementById("sHome").classList.toggle("active", p === "home"); document.getElementById("sList").classList.toggle("active", p === "list");
         }
-        function pgNow() { return document.getElementById("rcPage").style.display === "block" ? "receipt" : document.getElementById("listPage").style.display === "block" ? "list" : document.querySelector(".layout").style.display === "flex" ? "form" : "home"; }
+        function pgNow() { return document.getElementById("salesPage").style.display === "block" ? "sales" : document.getElementById("rcPage").style.display === "block" ? "receipt" : document.getElementById("listPage").style.display === "block" ? "list" : document.querySelector(".layout").style.display === "flex" ? "form" : "home"; }
         // ফর্মে সেভ না করা কিছু থাকলে জিজ্ঞেস করে
         function canLeaveForm() {
             if (pgNow() !== "form") return true;
@@ -6693,10 +6749,10 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             return a;
         }
         function dlIco(d) { return '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
-        var DI = { open: '<path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>', call: '<path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/>', wa: '<path d="M21 11.500a8.500 8.500 0 0 1-12.600 7.400L3 21l2.100-5.400A8.500 8.500 0 1 1 21 11.500ZM8.500 11.500h.01M12.500 11.500h.01M16.500 11.500h.01"/>', rc: '<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2ZM9 8h6M9 12h6"/>', edit: '<path d="M12 20h9M16.500 3.500a2.100 2.100 0 0 1 3 3L7 19l-4 1 1-4Z"/>', req: '<path d="m22 2-7 20-4-9-9-4ZM22 2 11 13"/>', wait: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', del: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>' };
+        var DI = { sell: '<path d="M3 4h2l2.500 11h10L20 7H6M9 20h.01M16.500 20h.01"/>', open: '<path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>', call: '<path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/>', wa: '<path d="M21 11.500a8.500 8.500 0 0 1-12.600 7.400L3 21l2.100-5.400A8.500 8.500 0 1 1 21 11.500ZM8.500 11.500h.01M12.500 11.500h.01M16.500 11.500h.01"/>', rc: '<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2ZM9 8h6M9 12h6"/>', edit: '<path d="M12 20h9M16.500 3.500a2.100 2.100 0 0 1 3 3L7 19l-4 1 1-4Z"/>', req: '<path d="m22 2-7 20-4-9-9-4ZM22 2 11 13"/>', wait: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', del: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>' };
         function dlBtns(c) {
             var b = function (a, ic, t, cls, off) { return '<button type="button" class="dl-i ' + (cls || "") + '" data-act="' + a + '" title="' + t + '" aria-label="' + t + '"' + (off ? " disabled" : "") + '>' + dlIco(DI[ic]) + '</button>'; };
-            var m = !mobIntl(c.mobile), h = b("open", "open", "Open") + b("call", "call", "Call", "", m) + b("wa", "wa", "WhatsApp", "wa", m) + b("rc", "rc", "Receipt"), id = String(c.id);
+            var m = !mobIntl(c.mobile), h = b("open", "open", "Open") + b("call", "call", "Call", "", m) + b("wa", "wa", "WhatsApp", "wa", m) + b("rc", "rc", "Receipt") + (isViewer() ? "" : b("sell", "sell", "New Sales Bill")), id = String(c.id);
             if (isPrivileged()) return h + b("del", "del", "Move to Trash", "del");
             if (isViewer()) return h;
             if (canEditDirect()) return h + b("edit", "edit", "Edit");
@@ -6775,7 +6831,10 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             if (!currentUser) return; var p = e.state && e.state.p, now = pgNow();
             if (now === "receipt") { rcBack(true); return; }
             if (p === "list") { if (now !== "list") showList(true); }
-            else if (!p && now === "list") { showHome(); }
+            else if (p === "sales" || (p === "rec" && now === "sales")) showSales(true);
+            else if (p === "sale") { if (SL.no && slBy(SL.no) && slEnter()) slOpen(SL.no, true), slShow("view"); }
+            else if (!p && now === "sales" && SL.view !== "list") showSales(true);
+            else if (!p && (now === "list" || now === "sales")) { showHome(); }
         });
         function dlExportRows() { var r = dlRows(), s = Object.keys(DL.sel).length; return s ? DB.filter(function (c) { return DL.sel[c.id]; }) : r; }
         function dlTable(rows) { var cols = dlCols(); return [["SN"].concat(cols.map(function (c) { return c.t; }))].concat(rows.map(function (c, i) { return [i + 1].concat(cols.map(function (x) { var v = dlVal(c, x.k); return (x.k === "totPrice" || x.k === "recharge") && v !== "" && !isNaN(Number(v)) ? Number(v) : v; })); })); }
@@ -6823,9 +6882,256 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
                     if (c === "*") { var st = g("dlWrap").scrollTop, sl = g("dlWrap").scrollLeft; dlRender(); g("dlWrap").scrollTop = st; g("dlWrap").scrollLeft = sl; } else { r.classList.toggle("sel", cb.checked); dlSelBar(); } return;
                 }
                 if (!r) return; var id = r.getAttribute("data-id"), act = a ? a.getAttribute("data-act") : String(window.getSelection() || "") ? "" : "open";
-                if (act === "open") dlOpen(id); else if (act === "edit") dlOpen(id, true); else if (act === "call") callCust(id); else if (act === "wa") waCust(id); else if (act === "rc") openReceipt(id); else if (act === "del") dlDelete([id]); else if (act === "req") sendReqFor(id);
+                if (act === "open") dlOpen(id); else if (act === "edit") dlOpen(id, true); else if (act === "call") callCust(id); else if (act === "wa") waCust(id); else if (act === "rc") openReceipt(id); else if (act === "sell") slNew(id); else if (act === "del") dlDelete([id]); else if (act === "req") sendReqFor(id);
             });
             var lastW = window.innerWidth <= 860; window.addEventListener("resize", function () { var w = window.innerWidth <= 860; if (w !== lastW) { lastW = w; if (currentUser && pgNow() === "list" && DB.length) dlRender(); } });
+        })();
+
+        // ═══════ SALES BILL (গ্রাহকের কাছে বিক্রি) ═══════
+        // Firestore: sales/{billNo}. সাধারণ ইউজারের বিল "pending" হয়ে আসে, Admin/Coder অনুমোদন দিলে তবেই হিসাবে ধরা হয়।
+        // বিল কখনো মোছা হয় না; বাতিল করলে "void" হয়ে ইতিহাসে থাকে।
+        var SALES = [], SL = { un: null, lim: 500, err: false, ready: false, view: "list", tab: "all", q: "", mon: "", page: 1, no: null, edit: null, dirty: false, cust: null, busy: false };
+        var SL_ST = { pending: ["Pending", "#b45309"], approved: ["Approved", "#15803d"], rejected: ["Rejected", "#b91c1c"], "void": ["Void", "#64748b"] };
+        var SL_ITEMS = ["Router", "ONU", "Cable 2F", "Cable 4F", "Adapter", "Patch Cord", "Splitter", "TJ Box", "Connector", "LAN Cable", "Service Charge"], SL_PAY = ["Cash", "bKash", "Nagad", "Rocket", "Bank"];
+        function slEl(i) { return document.getElementById(i); }
+        function slBoss() { return isPrivileged(); }
+        function slNum(v) { var s = String(v == null ? "" : v).trim().replace(/[০-৯]/g, function (c) { return "০১২৩৪৫৬৭৮৯".indexOf(c); }).replace(/[,৳\s]/g, ""); return s === "" ? 0 : /^\d+(\.\d+)?$/.test(s) ? Math.round(Number(s) * 100) / 100 : NaN; }
+        function slR(n) { return Math.round(n * 100) / 100; }
+        function slM(n) { return "৳" + slR(Number(n) || 0).toLocaleString("en-US"); }
+        function slMe() { return currentUser.role === "coder" ? { id: "system", name: "System" } : { id: currentUser.username, name: currentUser.display || currentUser.username }; }
+        function slBy(no) { for (var i = 0; i < SALES.length; i++) if (SALES[i].no === no) return SALES[i]; return null; }
+        function slDate(d) { var p = connParts(d); return p.length ? p.join("/") : String(d || ""); }
+        function slLog(a, note) { var m = slMe(); return { a: a, by: m.id, name: m.name, ts: Date.now(), note: note || "" }; }
+
+        function slStart() {
+            if (SL.un || !currentUser) return;
+            SL.err = false;
+            var u = fsdb.collection("sales").orderBy("ts", "desc").limit(SL.lim).onSnapshot(function (sn) {
+                if (SL.un !== u && SL.un !== true) return;
+                var a = []; sn.forEach(function (d) { a.push(d.data()); });
+                SALES = a.sort(function (x, y) { return (Number(y.ts) || 0) - (Number(x.ts) || 0); }); SL.ready = true;
+                slBadge(); if (pgNow() === "sales") { if (SL.view === "list") slRender(); else if (SL.view === "view" && !SL.busy) slOpen(SL.no, true); }
+            }, function (e) { console.error("sales", e); SL.un = null; SL.err = (e && e.code) || "error"; if (pgNow() === "sales" && SL.view === "list") slRender(); });
+            if (!SL.err) SL.un = u;
+        }
+        function slStop() { try { if (typeof SL.un === "function") SL.un(); } catch (e) { } SL.un = null; SL.ready = false; SL.err = false; SL.lim = 500; SALES = []; SL.tab = "all"; SL.q = SL.mon = ""; SL.page = 1; SL.view = "list"; SL.no = null; slReset(); slBadge(); slEl("slWrap").innerHTML = slEl("slInfo").innerHTML = ""; slEl("slFrame").srcdoc = ""; }
+        function slBadge() {
+            var n = SALES.filter(function (b) { return b.status === "pending"; }).length, on = !!currentUser && slBoss();
+            slEl("sBadgeSale").textContent = n; slEl("sBadgeSale").style.display = on && n ? "" : "none";
+            slEl("reqCardSale").style.display = on && n ? "flex" : "none"; slEl("reqCountSale").textContent = n;
+        }
+
+        // ── পেজ ──
+        function slShow(v, push) {
+            SL.view = v; ["List", "Form", "View"].forEach(function (x) { slEl("sl" + x).style.display = v === x.toLowerCase() ? "block" : "none"; });
+            pgShow("sales"); if (push && !(v !== "list" && history.state && history.state.p === "sale")) try { history.pushState({ p: v === "list" ? "sales" : "sale" }, ""); } catch (e) { }
+        }
+        function slEnter() {
+            if (!currentUser || !canLeaveForm()) return false;
+            if (pgNow() === "form") { _dirtyN = 0; fClear(); cur = -1; curId = null; setMode("disabled"); }
+            _dlBack = false; slEl("vpBg").classList.remove("on"); closeLP(); localStorage.setItem("agni_page", "sales"); slStart(); return true;
+        }
+        function showSales(noPush) {
+            if (!slEnter()) return; var was = pgNow() === "sales" && SL.view === "list";
+            slShow("list", noPush !== true && !was && !(history.state && history.state.p === "sales")); slRender(); if (!was) window.scrollTo(0, 0);
+        }
+        function slBack() { if (history.state && history.state.p === "sale") history.back(); else showSales(true); }
+        function slRows(skipTab) {
+            var q = SL.q.trim().toLowerCase();
+            return SALES.filter(function (b) {
+                if (SL.mon && String(b.date || "").slice(0, 7) !== SL.mon) return false;
+                if (!skipTab && SL.tab !== "all" && (SL.tab === "due" ? !(b.status === "approved" && b.due > 0) : SL.tab === "closed" ? b.status !== "rejected" && b.status !== "void" : b.status !== SL.tab)) return false;
+                return !q || [b.no, b.name, b.mobile, b.custId, b.byName].concat((b.items || []).map(function (i) { return i.n; })).some(function (f) { return f != null && String(f).toLowerCase().indexOf(q) >= 0; });
+            });
+        }
+        function slChip(b) { var s = SL_ST[b.status] || ["?", "#64748b"]; return '<span class="sl-st" style="background:' + s[1] + '">' + s[0] + '</span>'; }
+        function slItemsTxt(b) { return (b.items || []).map(function (i) { return i.n + " × " + i.q; }).join(", "); }
+        function slRender() {
+            var W = slEl("slWrap"); slEl("slNew").style.display = isViewer() ? "none" : ""; slEl("slXls").style.display = slBoss() ? "" : "none";
+            if (!SL.ready) {
+                slEl("slInfo").textContent = ""; slEl("slSum").innerHTML = slEl("slPages").innerHTML = "";
+                W.innerHTML = SL.err ? '<div class="dl-e">' + (SL.err === "permission-denied" ? "🔒 Sales Bill এখনো চালু হয়নি। Firebase Rules-এ <b>sales</b>-এর অনুমতি যোগ করতে হবে।" : "বিলগুলো আনা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।") + '<br><button type="button" class="pg-b" style="margin-top:14px" onclick="slStart();slRender()">Try again</button></div>'
+                    : '<div style="padding:12px">' + new Array(6).join('<div class="sk" style="height:38px;margin-bottom:8px;border-radius:9px"></div>') + '</div>'; return;
+            }
+            var base = slRows(true), n = function (f) { return base.filter(f).length; }, ap = base.filter(function (b) { return b.status === "approved"; }), sum = function (k) { return ap.reduce(function (s, b) { return s + (Number(b[k]) || 0); }, 0); };
+            slEl("slTabs").innerHTML = [["all", "All", base.length], ["pending", "Pending", n(function (b) { return b.status === "pending"; })], ["approved", "Approved", ap.length], ["due", "Due", ap.filter(function (b) { return b.due > 0; }).length], ["closed", "Rejected / Void", n(function (b) { return b.status === "rejected" || b.status === "void"; })]].map(function (x) { return '<button type="button" data-tab="' + x[0] + '"' + (SL.tab === x[0] ? ' class="on" aria-pressed="true"' : "") + '>' + x[1] + ' <b>' + x[2] + '</b></button>'; }).join("");
+            slEl("slSum").innerHTML = [["Approved sales", slM(sum("total")), ""], ["Received", slM(sum("paid")), "g"], ["Due", slM(sum("due")), "r"]].map(function (x) { return '<div><span>' + x[0] + '</span><b class="' + x[2] + '">' + x[1] + '</b></div>'; }).join("");
+            var ms = {}; SALES.forEach(function (b) { var m = String(b.date || "").slice(0, 7); if (m) ms[m] = 1; }); if (SL.mon) ms[SL.mon] = 1;
+            slEl("slMon").innerHTML = '<option value="">All months</option>' + Object.keys(ms).sort().reverse().map(function (m) { return '<option value="' + escAttr(m) + '">' + escHtml(new Date(m + "-01T00:00").toLocaleDateString("en-GB", { month: "long", year: "numeric" })) + '</option>'; }).join(""); slEl("slMon").value = SL.mon;
+            var rows = slRows(), sz = 50, pages = Math.max(1, Math.ceil(rows.length / sz)); SL.page = Math.min(Math.max(1, SL.page), pages);
+            var from = (SL.page - 1) * sz, view = rows.slice(from, from + sz), boss = slBoss();
+            var act = function (b) { return '<span class="dl-a"><button type="button" class="dl-i" data-act="open" title="Open" aria-label="Open">' + dlIco(DI.open) + '</button>' + (boss && b.status === "pending" ? '<button type="button" class="dl-i wa" data-act="ok" title="Approve" aria-label="Approve">' + dlIco('<path d="m5 12.500 4.500 4.500L19 7.500"/>') + '</button><button type="button" class="dl-i del" data-act="no" title="Reject" aria-label="Reject">' + dlIco('<path d="M18 6 6 18M6 6l12 12"/>') + '</button>' : "") + '</span>'; };
+            if (!rows.length) W.innerHTML = '<div class="dl-e">' + (SALES.length ? "এখানে কোনো বিল নেই।" : isViewer() ? "এখনো কোনো বিল নেই।" : "এখনো কোনো বিল নেই। <b>New Bill</b> চেপে প্রথম বিলটি বানান।") + '</div>';
+            else if (window.innerWidth <= 860) W.innerHTML = view.map(function (b) { return '<div class="dl-c" data-no="' + escAttr(b.no) + '"><div class="t"><b>' + escHtml(b.name) + '</b>' + slChip(b) + '</div><div class="s">' + escHtml(b.no) + ' · ' + escHtml(slDate(b.date)) + ' · ' + escHtml(b.byName) + '<br>' + escHtml(slItemsTxt(b)) + '</div><div class="sl-mr"><span>Total <b>' + slM(b.total) + '</b></span>' + (b.due > 0 && (b.status === "approved" || b.status === "pending") ? '<span class="dl-due">Due ' + slM(b.due) + '</span>' : "") + act(b) + '</div></div>'; }).join("");
+            else W.innerHTML = '<table class="dl-t"><thead><tr><th class="c1">Bill No</th><th>Date</th><th>Customer</th><th>Items</th><th class="n">Total</th><th class="n">Paid</th><th class="n">Due</th><th>Status</th><th>Created by</th><th class="ca">Action</th></tr></thead><tbody>' + view.map(function (b) {
+                return '<tr data-no="' + escAttr(b.no) + '"><td class="c1"><span class="dl-id">' + escHtml(b.no) + '</span></td><td>' + escHtml(slDate(b.date)) + '</td><td class="nm">' + escHtml(b.name) + (b.custId ? ' <span class="dl-z">#' + escHtml(b.custId) + '</span>' : "") + '</td><td class="rm" title="' + escAttr(slItemsTxt(b)) + '">' + escHtml(slItemsTxt(b)) + '</td><td class="n"><b>' + slM(b.total) + '</b></td><td class="n">' + slM(b.paid) + '</td><td class="n">' + (b.status === "rejected" || b.status === "void" ? '<span class="dl-z">—</span>' : b.due > 0 ? '<span class="dl-due">' + slM(b.due) + '</span>' : '<span class="dl-z">0</span>') + '</td><td>' + slChip(b) + '</td><td>' + escHtml(b.byName) + '</td><td class="ca">' + act(b) + '</td></tr>';
+            }).join("") + '</tbody></table>';
+            slEl("slInfo").innerHTML = (rows.length ? "Showing " + (from + 1) + " to " + (from + view.length) + " of " + rows.length : "") + (SALES.length >= SL.lim ? ' · <button type="button" class="sl-lk" onclick="slMore()">Load older bills</button>' : "");
+            slEl("slPages").innerHTML = pages < 2 ? "" : '<button type="button" data-pg="' + (SL.page - 1) + '"' + (SL.page < 2 ? " disabled" : "") + ' aria-label="Previous">‹</button><span>' + SL.page + ' / ' + pages + '</span><button type="button" data-pg="' + (SL.page + 1) + '"' + (SL.page >= pages ? " disabled" : "") + ' aria-label="Next">›</button>';
+        }
+        function slMore() { SL.lim += 1000; try { if (typeof SL.un === "function") SL.un(); } catch (e) { } SL.un = null; slStart(); }
+
+        // ── নতুন বিল / এডিট ──
+        function slReset() {
+            SL.edit = null; SL.cust = null; SL.dirty = false;
+            ["slCq", "slName", "slMob", "slAddr", "slDisc", "slPaid", "slNote"].forEach(function (i) { slEl(i).value = ""; }); slEl("slDate").value = new Date().toLocaleDateString("en-CA"); slEl("slMeth").value = "Cash";
+            slEl("slLines").innerHTML = ""; slLine(); slCustUI(); slCalc(); slEl("slErr").textContent = ""; slEl("slSug").style.display = "none";
+        }
+        function slNew(custId) {
+            if (isViewer()) { showPop("💎 Management শুধু দেখতে পারেন, পরিবর্তন করতে পারেন না।", "warning"); return; }
+            var c = custId ? recById(custId) : null;
+            if (SL.dirty && (c || SL.edit) && !confirm("⚠️ একটি অসম্পূর্ণ বিল আছে। সেটা বাদ দিয়ে নতুন বিল শুরু করবেন?")) return;
+            if (!slEnter()) return;
+            if (!SL.dirty || c || SL.edit) slReset();   // অসম্পূর্ণ নতুন বিল থাকলে যেমন ছিল তেমনই খোলে
+            if (c) slPick(c);
+            slFormUI(); slShow("form", true); window.scrollTo(0, 0); if (window.innerWidth > 860) (c ? slEl("slLines").querySelector("input") : slEl("slCq")).focus();
+        }
+        function slEdit(no) {
+            var b = slBy(no); if (!b || b.status !== "pending" || !(slBoss() || b.by === currentUser.username)) return;
+            if (SL.dirty && !confirm("⚠️ একটি অসম্পূর্ণ বিল আছে। সেটা বাদ দেবেন?")) return;
+            slFill(b); SL.edit = b.no; slFormUI(); slShow("form", true); window.scrollTo(0, 0);
+        }
+        function slCopy(no) { var b = slBy(no); if (!b || isViewer()) return; if (SL.dirty && !confirm("⚠️ একটি অসম্পূর্ণ বিল আছে। সেটা বাদ দেবেন?")) return; slFill(b); slEl("slDate").value = new Date().toLocaleDateString("en-CA"); SL.dirty = true; slFormUI(); slShow("form", true); window.scrollTo(0, 0); }
+        function slFill(b) {
+            slReset(); SL.cust = b.custId || null; slEl("slName").value = b.name || ""; slEl("slMob").value = b.mobile || ""; slEl("slAddr").value = b.addr || ""; slEl("slDate").value = b.date || ""; slEl("slDisc").value = b.disc || ""; slEl("slPaid").value = b.paid || ""; slEl("slMeth").value = b.method || "Cash"; slEl("slNote").value = b.note || "";
+            slEl("slLines").innerHTML = ""; (b.items || []).forEach(slLine); slCustUI(); slCalc();
+        }
+        function slFormUI() {
+            slEl("slFTtl").textContent = SL.edit ? "Edit Bill" : "New Bill"; slEl("slFSub").textContent = SL.edit || "";
+            slEl("slSave").querySelector("span").textContent = SL.edit ? "Save Changes" : slBoss() ? "Save Bill" : "Send for Approval";
+            slEl("slHint").textContent = SL.edit ? "" : slBoss() ? "আপনার বানানো বিল সাথে সাথে Approved হবে।" : "Admin অনুমোদন দিলে বিলটি হিসাবে যোগ হবে এবং প্রিন্ট করা যাবে।";
+            var s = {}; SL_ITEMS.forEach(function (x) { s[x] = 1; }); SALES.forEach(function (b) { (b.items || []).forEach(function (i) { s[i.n] = 1; }); });
+            slEl("slDl").innerHTML = Object.keys(s).slice(0, 200).map(function (x) { return '<option value="' + escAttr(x) + '">'; }).join("");
+        }
+        function slLine(i) {
+            var d = document.createElement("div"); d.className = "sl-ln"; i = i && i.n !== undefined ? i : { n: "", q: 1, p: "" };
+            d.innerHTML = '<input class="n" list="slDl" maxlength="80" placeholder="Item name" aria-label="Item name" value="' + escAttr(i.n) + '"><input class="q" inputmode="decimal" placeholder="Qty" aria-label="Quantity" value="' + escAttr(String(i.q)) + '"><input class="p" inputmode="decimal" placeholder="Price" aria-label="Unit price" value="' + escAttr(String(i.p)) + '"><b class="a">৳0</b><button type="button" class="dl-i del" title="Remove" aria-label="Remove item">' + dlIco('<path d="M18 6 6 18M6 6l12 12"/>') + '</button>';
+            slEl("slLines").appendChild(d); return d;
+        }
+        function slCustUI() { var c = slEl("slCust"); c.style.display = SL.cust ? "inline-flex" : "none"; c.querySelector("span").textContent = SL.cust ? "Customer #" + SL.cust : ""; }
+        function slPick(c) { SL.cust = String(c.id); slEl("slName").value = c.name || ""; slEl("slMob").value = c.mobile || ""; slEl("slAddr").value = [c.house, c.area].filter(Boolean).join(", "); slEl("slCq").value = ""; slEl("slSug").style.display = "none"; SL.dirty = true; slCustUI(); }
+        function slSuggest() {
+            var q = slEl("slCq").value.trim().toLowerCase(), S = slEl("slSug"); if (!q) { S.style.display = "none"; return; }
+            var a = DB.filter(function (c) { return [c.id, c.name, c.mobile, c.login].some(function (f) { return f != null && String(f).toLowerCase().indexOf(q) >= 0; }); }).slice(0, 8);
+            S.innerHTML = a.map(function (c) { return '<button type="button" data-id="' + escAttr(c.id) + '"><b>' + escHtml(c.name || "—") + '</b><small>#' + escHtml(c.id) + (c.mobile ? " · " + escHtml(c.mobile) : "") + (c.area ? " · " + escHtml(c.area) : "") + '</small></button>'; }).join("") || '<div>তালিকায় নেই। নিচে নাম ও মোবাইল লিখে বিল করতে পারবেন।</div>'; S.style.display = "block";
+        }
+        function slRead() {
+            var bad = "", items = [];
+            Array.prototype.forEach.call(slEl("slLines").children, function (r) {
+                var n = r.querySelector(".n").value.trim(), ps = r.querySelector(".p").value.trim(), q = slNum(r.querySelector(".q").value), p = slNum(ps); if (!n && !ps) { r.querySelector(".a").textContent = "৳0"; return; }
+                r.querySelector(".a").textContent = isNaN(q * p) ? "—" : slM(q * p);
+                if (!n) bad = bad || "পণ্যের নাম লিখুন।"; else if (isNaN(q) || q <= 0) bad = bad || n + ": সংখ্যা ঠিক করে লিখুন।"; else if (isNaN(p) || ps === "") bad = bad || n + ": দাম লিখুন (ফ্রি হলে 0)।";
+                items.push({ n: n, q: q, p: p, a: slR(q * p) });
+            });
+            var sub = slR(items.reduce(function (s, i) { return s + (i.a || 0); }, 0)), disc = slNum(slEl("slDisc").value), paid = slNum(slEl("slPaid").value), total = slR(sub - (disc || 0));
+            if (!items.length) bad = "অন্তত একটি পণ্য যোগ করুন।"; if (isNaN(disc) || disc > sub) bad = bad || "ছাড় ঠিক করে লিখুন, মোটের বেশি হবে না।"; if (isNaN(paid) || paid > total) bad = bad || "পরিশোধ ঠিক করে লিখুন, মোটের বেশি হবে না।";
+            return { items: items, sub: sub, disc: disc || 0, total: total, paid: paid || 0, due: slR(total - (paid || 0)), bad: bad };
+        }
+        function slCalc() { var r = slRead(); slEl("slSub").textContent = slM(r.sub); slEl("slTot").textContent = slM(r.total); slEl("slDue").textContent = slM(Math.max(0, r.due)); return r; }
+        function slSubmit() {
+            if (SL.busy || isViewer()) return; var r = slCalc(), nm = slEl("slName").value.trim(), dt = slEl("slDate").value, err = !nm ? "গ্রাহকের নাম লিখুন।" : !/^\d{4}-\d\d-\d\d$/.test(dt) ? "তারিখ দিন।" : r.bad;
+            slEl("slErr").textContent = err; if (err || stNeedOnline()) return;
+            var me = slMe(), boss = slBoss(), now = Date.now(), ed = SL.edit, d = { date: dt, custId: SL.cust || "", name: nm, mobile: slEl("slMob").value.trim(), addr: slEl("slAddr").value.trim(), items: r.items, sub: r.sub, disc: r.disc, total: r.total, paid: r.paid, due: r.due, method: slEl("slMeth").value, note: slEl("slNote").value.trim(), pays: r.paid > 0 ? [{ amt: r.paid, method: slEl("slMeth").value, by: me.id, name: me.name, ts: now }] : [] };
+            slBusy(true); var job;
+            if (ed) job = fsdb.runTransaction(function (tx) {
+                var ref = fsdb.collection("sales").doc(ed);
+                return tx.get(ref).then(function (sn) { var o = sn.exists ? sn.data() : null; if (!o || o.status !== "pending") throw { slMsg: "এই বিলটি এর মধ্যে " + (o ? (SL_ST[o.status] || [""])[0] : "বাতিল") + " হয়ে গেছে, আর এডিট করা যাবে না।" }; d.log = (o.log || []).concat(slLog("edited")); tx.update(ref, d); return ed; });
+            }); else {
+                d.status = boss ? "approved" : "pending"; d.by = me.id; d.byName = me.name; d.ts = now; d.log = [slLog("created")];
+                if (boss) { d.apBy = me.id; d.apName = me.name; d.apTs = now; }
+                // বিল নম্বর: মাস অনুযায়ী ক্রমিক; একই সময়ে দুজন করলেও একই নম্বর হবে না
+                var pre = "INV-" + new Date().toLocaleDateString("en-CA").slice(2, 7).replace("-", "") + "-", k = SALES.reduce(function (m, b) { return String(b.no).indexOf(pre) === 0 ? Math.max(m, Number(String(b.no).slice(pre.length)) || 0) : m; }, 0);
+                job = fsdb.runTransaction(function (tx) {
+                    var tryNo = function (i, left) { var no = pre + String(i).padStart(4, "0"), ref = fsdb.collection("sales").doc(no); return tx.get(ref).then(function (sn) { if (sn.exists) { if (!left) throw { slMsg: "বিল নম্বর তৈরি করা গেল না। আবার চেষ্টা করুন।" }; return tryNo(i + 1, left - 1); } d.no = no; tx.set(ref, d); return no; }); };
+                    return tryNo(k + 1, 60);
+                });
+            }
+            job.then(function (no) {
+                slBusy(false); slReset(); if (!slBy(no) && !ed) SALES.unshift(d);
+                try { history.replaceState({ p: "sale" }, ""); } catch (e) { } slOpen(no);
+                showPop(ed ? "✅ বিল আপডেট হয়েছে।" : boss ? "✅ বিল " + no + " সেভ হয়েছে।" : "✅ বিল " + no + " Admin-এর কাছে অনুমোদনের জন্য পাঠানো হয়েছে।", "success");
+            }, slErrPop);
+        }
+        function slBusy(b) { SL.busy = b; slEl("slSave").disabled = b; slEl("slSave").style.opacity = b ? .6 : 1; }
+        function slErrPop(e) { slBusy(false); if (e && e.slMsg) showPop(e.slMsg, "warning"); else if (e && e.code === "permission-denied") showPop("🔒 Firebase Rules-এ এই কাজের অনুমতি নেই। Coder-কে জানান।", "error"); else stFail(e); }
+
+        // ── একটি বিল দেখা ──
+        function slOpen(no, quiet) {
+            var b = slBy(no); if (!b) { if (!quiet) showPop("বিলটি পাওয়া যায়নি।", "error"); return; }
+            var same = quiet && SL.no === no; SL.no = no; if (!same) slShow("view", !quiet && !(history.state && history.state.p === "sale"));
+            var boss = slBoss(), P = b.status === "pending", A = b.status === "approved", btn = function (f, cls, t) { return '<button type="button" class="pg-b ' + cls + '" onclick="' + f + '">' + t + '</button>'; }, q = "'" + escAttr(b.no) + "'";
+            slEl("slVTtl").textContent = b.no; slEl("slVSt").innerHTML = slChip(b);
+            slEl("slVBtn").innerHTML = (P && boss ? btn("slApprove(" + q + ")", "main", "✓ Approve") + btn("slReject(" + q + ")", "red", "✕ Reject") : "") + (P && (boss || b.by === currentUser.username) ? btn("slEdit(" + q + ")", "", "Edit") : "") +
+                (A ? (boss && b.due > 0 ? btn("slPayUI()", "main", "＋ Receive Payment") : "") + btn("slWa(" + q + ")", "wa", "WhatsApp") + btn("slPrint()", "", "Print / PDF") + (boss ? btn("slVoid(" + q + ")", "red", "Void") : "") : "") + (!P && !A && !isViewer() ? btn("slCopy(" + q + ")", "", "Copy to New Bill") : "");
+            slEl("slVMsg").textContent = P ? (boss ? "অনুমোদনের আগে পণ্য, দাম ও পরিশোধ মিলিয়ে নিন।" : "Admin-এর অনুমোদনের অপেক্ষায়। অনুমোদন হলে প্রিন্ট ও WhatsApp করা যাবে।") : b.status === "rejected" || b.status === "void" ? "কারণ: " + (b.reason || "লেখা নেই") : "";
+            if (!same) slEl("slPayBox").style.display = "none"; if (!(b.due > 0)) slEl("slPayBox").style.display = "none";
+            slEl("slFrame").srcdoc = slHtml(b);
+            var L = { created: "Created", edited: "Edited", approved: "Approved", rejected: "Rejected", "void": "Voided", payment: "Payment received" };
+            slEl("slVLog").innerHTML = '<h3>History</h3>' + (b.log || []).slice().reverse().map(function (l) { return '<div><b>' + (L[l.a] || escHtml(l.a)) + '</b> <span>' + escHtml(l.name) + ' · ' + new Date(l.ts).toLocaleString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) + (l.note ? ' · ' + escHtml(l.note) : "") + '</span></div>'; }).join("");
+            if (!same) window.scrollTo(0, 0);
+        }
+        // অবস্থা বদল: সার্ভারের বর্তমান অবস্থা মিলিয়ে তবেই লেখে, যাতে দুজন একসাথে করলেও গোলমাল না হয়
+        function slChange(no, need, fn, msg) {
+            if (SL.busy || !slBoss() || stNeedOnline()) return; slBusy(true); var ref = fsdb.collection("sales").doc(no);
+            fsdb.runTransaction(function (tx) { return tx.get(ref).then(function (sn) { var o = sn.exists ? sn.data() : null; if (!o || o.status !== need) throw { slMsg: "এই বিলের অবস্থা এর মধ্যে বদলে গেছে" + (o ? " (" + (SL_ST[o.status] || [""])[0] + ")" : "") + "।" }; var u = fn(o); tx.update(ref, u); return Object.assign({}, o, u); }); }).then(function (o) {
+                slBusy(false); for (var i = 0; i < SALES.length; i++) if (SALES[i].no === no) SALES[i] = o; slBadge();
+                if (pgNow() === "sales") { if (SL.view === "view" && SL.no === no) slOpen(no, true); else if (SL.view === "list") slRender(); } showPop(msg, "success");
+            }, slErrPop);
+        }
+        function slApprove(no) { var b = slBy(no); if (!b || !confirm(no + " — " + b.name + "\nমোট " + slM(b.total) + ", পরিশোধ " + slM(b.paid) + ", বাকি " + slM(b.due) + "\n\nঅনুমোদন দেবেন?")) return; var m = slMe(); slChange(no, "pending", function (o) { if (o.total !== b.total || o.paid !== b.paid) throw { slMsg: "বিলটি এইমাত্র এডিট হয়েছে। আবার দেখে অনুমোদন দিন।" }; return { status: "approved", apBy: m.id, apName: m.name, apTs: Date.now(), log: (o.log || []).concat(slLog("approved")) }; }, "✅ " + no + " অনুমোদিত হয়েছে।"); }
+        function slReject(no) { var w = prompt(no + " বাতিল করার কারণ লিখুন:"); if (w === null) return; slChange(no, "pending", function (o) { return { status: "rejected", reason: w.trim(), log: (o.log || []).concat(slLog("rejected", w.trim())) }; }, no + " Rejected হয়েছে।"); }
+        function slVoid(no) { var w = prompt("⚠️ " + no + " অনুমোদিত বিল। Void করলে হিসাব থেকে বাদ যাবে, আর ফেরানো যাবে না।\nকারণ লিখুন:"); if (w === null) return; if (!w.trim()) { showPop("Void করতে হলে কারণ লিখতে হবে।", "warning"); return; } slChange(no, "approved", function (o) { return { status: "void", reason: w.trim(), log: (o.log || []).concat(slLog("void", w.trim())) }; }, no + " Void হয়েছে।"); }
+        function slPayUI() { var b = slBy(SL.no); slEl("slPayBox").style.display = "flex"; slEl("slPayAmt").value = b.due; slEl("slPayAmt").focus(); slEl("slPayAmt").select(); }
+        function slPaySave() {
+            var no = SL.no, b = slBy(no), a = slNum(slEl("slPayAmt").value), mt = slEl("slPayMeth").value, m = slMe(); if (!b) return; if (isNaN(a) || a <= 0 || a > b.due) { showPop("টাকার অঙ্ক ঠিক করে লিখুন। বাকি আছে " + slM(b.due) + "।", "warning"); return; }
+            slChange(no, "approved", function (o) { if (a > o.due) throw { slMsg: "বাকি এখন " + slM(o.due) + "। আবার দেখে নিন।" }; var pd = slR(o.paid + a); slEl("slPayBox").style.display = "none"; return { paid: pd, due: slR(o.total - pd), pays: (o.pays || []).concat({ amt: a, method: mt, by: m.id, name: m.name, ts: Date.now() }), log: (o.log || []).concat(slLog("payment", slM(a) + " " + mt)) }; }, "✅ " + slM(a) + " জমা হয়েছে।");
+        }
+        function slHtml(b) {
+            var e = escHtml, li = function (k, v) { return v ? '<div><span>' + k + '</span><b>' + e(String(v)) + '</b></div>' : ""; }, A = b.status === "approved", logo = SITE.logo || new URL("logo.png", location.href).href;
+            var copy = function (lb) {
+                return '<section>' + (A ? "" : '<div class="wm">' + (b.status === "pending" ? "PENDING" : b.status === "void" ? "VOID" : "REJECTED") + '</div>') + '<header><img src="' + escAttr(logo) + '" alt=""><div><h1>' + e(SITE.name) + '</h1><p>ইন্টারনেট সেবা ও সরঞ্জাম</p></div><aside><h2>বিক্রয় বিল</h2><small>' + lb + '</small></aside></header>' +
+                    '<div class="inf">' + li("বিল নং", b.no) + li("তারিখ", slDate(b.date)) + li("নাম", b.name) + li("মোবাইল", b.mobile) + li("গ্রাহক ID", b.custId) + li("ঠিকানা", b.addr) + '</div><table><thead><tr><th>#</th><th>পণ্যের বিবরণ</th><th class="r">সংখ্যা</th><th class="r">দর</th><th class="r">মূল্য</th></tr></thead><tbody>' +
+                    (b.items || []).map(function (i, x) { return '<tr><td>' + (x + 1) + '</td><td>' + e(i.n) + '</td><td class="r">' + e(String(i.q)) + '</td><td class="r">' + slM(i.p) + '</td><td class="r">' + slM(i.a) + '</td></tr>'; }).join("") + '</tbody></table><div class="sum">' + (b.disc > 0 ? '<div><span>উপমোট</span><b>' + slM(b.sub) + '</b></div><div><span>ছাড়</span><b>- ' + slM(b.disc) + '</b></div>' : "") + '<div><span>মোট</span><b>' + slM(b.total) + '</b></div><div><span>পরিশোধ</span><b>' + slM(b.paid) + '</b></div><div class="due"><span>বাকি</span><b>' + slM(b.due) + '</b></div></div>' + (b.note ? '<p class="nt">নোট: ' + e(b.note) + '</p>' : "") +
+                    '<footer><div>গ্রাহকের স্বাক্ষর</div><div>কর্তৃপক্ষের স্বাক্ষর</div></footer></section>';
+            };
+            return rcShell(b.no, '<style>section{position:relative}.wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:74px;font-weight:700;color:rgba(185,28,28,.13);transform:rotate(-16deg);pointer-events:none}.nt{margin:6px 0 0;color:#374151}</style>' + copy(A ? "গ্রাহক কপি" : "প্রিভিউ") + (A ? copy("অফিস কপি") : ""));
+        }
+        function slPrint() { var b = slBy(SL.no); if (!b || b.status !== "approved") return; var w = slEl("slFrame").contentWindow; try { w.focus(); w.print(); } catch (e) { showPop("প্রিন্ট শুরু করা গেল না। আবার চেষ্টা করুন।", "error"); } }
+        function slWa(no) {
+            var b = slBy(no), m = b && mobIntl(b.mobile); if (!b || b.status !== "approved") return; if (!m) { noMob(); return; }
+            waOpen(m, "*" + SITE.name + "*\nবিক্রয় বিল: " + b.no + "\nতারিখ: " + slDate(b.date) + "\nনাম: " + b.name + "\n" + b.items.map(function (i) { return "\n• " + i.n + " × " + i.q + " = " + slM(i.a); }).join("") + "\n" + (b.disc > 0 ? "\nছাড়: " + slM(b.disc) : "") + "\nমোট: " + slM(b.total) + "\nপরিশোধ: " + slM(b.paid) + "\n*বাকি: " + slM(b.due) + "*\n\nধন্যবাদ।");
+        }
+        function slExcel() {
+            if (!slBoss()) return; var r = slRows(); if (!r.length) { showPop("ডাটা নেই।", "warning"); return; }
+            needLib(LIB_XLSX).then(function () {
+                var ws = XLSX.utils.aoa_to_sheet([["Bill No", "Date", "Status", "Customer", "Cust ID", "Mobile", "Items", "Subtotal", "Discount", "Total", "Paid", "Due", "Created by", "Approved by", "Note"]].concat(r.map(function (b) { return [b.no, slDate(b.date), (SL_ST[b.status] || [""])[0], b.name, b.custId, b.mobile, slItemsTxt(b), b.sub, b.disc, b.total, b.paid, b.due, b.byName, b.apName || "", b.note || ""]; }))), wb = XLSX.utils.book_new();
+                ws["!cols"] = [15, 11, 10, 24, 9, 13, 40, 10, 10, 10, 10, 10, 16, 16, 24].map(function (w) { return { wch: w }; }); XLSX.utils.book_append_sheet(wb, ws, "Sales Bills"); XLSX.writeFile(wb, "Agni-Sales-Bills-" + new Date().toLocaleDateString("en-CA") + ".xlsx");
+            }).catch(function (e) { console.error(e); showPop("Excel তৈরি করা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।", "error"); });
+        }
+        (function () {
+            var tm; slEl("slQ").addEventListener("input", function () { clearTimeout(tm); var v = this.value; tm = setTimeout(function () { SL.q = v; SL.page = 1; slRender(); }, 120); });
+            slEl("slMon").addEventListener("change", function () { SL.mon = this.value; SL.page = 1; slRender(); });
+            slEl("slTabs").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) { SL.tab = b.getAttribute("data-tab"); SL.page = 1; slRender(); } });
+            slEl("slPages").addEventListener("click", function (e) { var b = e.target.closest("[data-pg]"); if (b) { SL.page = Number(b.getAttribute("data-pg")); slRender(); window.scrollTo(0, 0); } });
+            slEl("slWrap").addEventListener("click", function (e) { var r = e.target.closest("[data-no]"), a = e.target.closest("[data-act]"); if (!r) return; var no = r.getAttribute("data-no"), k = a ? a.getAttribute("data-act") : "open"; if (k === "ok") slApprove(no); else if (k === "no") slReject(no); else slOpen(no); });
+            slEl("slForm").addEventListener("input", function (e) {
+                if (e.target.id === "slCq") { slSuggest(); return; } SL.dirty = true; slEl("slErr").textContent = "";
+                if (e.target.classList.contains("n") && e.target.parentNode.className === "sl-ln") {   // আগে বিক্রি হওয়া পণ্য হলে শেষ দামটা বসায়
+                    var p = e.target.parentNode.querySelector(".p"), v = e.target.value.trim(), hit = null; if (!p.value) SALES.some(function (b) { return b.status === "approved" && (b.items || []).some(function (i) { if (i.n === v) { hit = i; return true; } return false; }); }); if (hit) p.value = hit.p;
+                }
+                slCalc();
+            });
+            slEl("slLines").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; b.parentNode.remove(); if (!slEl("slLines").children.length) slLine(); SL.dirty = true; slCalc(); });
+            slEl("slLines").addEventListener("keydown", function (e) { if (e.key !== "Enter") return; e.preventDefault(); slLine().querySelector("input").focus(); });
+            slEl("slAdd").addEventListener("click", function () { slLine().querySelector("input").focus(); });
+            slEl("slFull").addEventListener("click", function () { slEl("slPaid").value = slRead().total; SL.dirty = true; slCalc(); });
+            slEl("slSug").addEventListener("mousedown", function (e) { e.preventDefault(); }); slEl("slSug").addEventListener("click", function (e) { var b = e.target.closest("[data-id]"), c = b && recById(b.getAttribute("data-id")); if (c) slPick(c); });
+            slEl("slCq").addEventListener("blur", function () { setTimeout(function () { slEl("slSug").style.display = "none"; }, 150); }); slEl("slCq").addEventListener("focus", slSuggest);
+            slEl("slCq").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); var b = slEl("slSug").querySelector("[data-id]"); if (b) b.click(); } });
+            slEl("slCust").querySelector("button").addEventListener("click", function () { SL.cust = null; slCustUI(); });
+            slEl("slClear").addEventListener("click", function () { if (SL.dirty && !confirm("ফর্মের সব লেখা মুছবেন?")) return; var ed = SL.edit; slReset(); slFormUI(); if (ed) slBack(); });
+            var lw = window.innerWidth <= 860; window.addEventListener("resize", function () { var w = window.innerWidth <= 860; if (w !== lw) { lw = w; if (currentUser && pgNow() === "sales" && SL.view === "list") slRender(); } });
+            slReset();
         })();
 
         // ─── HOMEPAGE ───
@@ -7276,7 +7582,7 @@ function buildRevenueList(arr) {
 
         function doLogout(skipEnd) {
             thShow(false);
-            liveClose();
+            liveClose(); slStop();
             if (_selfUnsub) { try { _selfUnsub(); } catch (e) { } _selfUnsub = null; }
             if (skipEnd !== true) endSessionAndSignOut();
             currentUser = null;
@@ -7288,7 +7594,7 @@ function buildRevenueList(arr) {
             document.getElementById("sidebar").style.display = "none";
             document.getElementById("appWrap").style.display = "none";
             document.getElementById("homePage").style.display = "none"; document.getElementById("bootSkel").classList.remove("on");
-            document.getElementById("listPage").style.display = document.getElementById("rcPage").style.display = "none"; document.getElementById("rcFrame").srcdoc = ""; document.getElementById("dlWrap").innerHTML = ""; DL.sel = {}; DL.q = DL.ward = DL.area = DL.pkg = DL.typ = ""; DL.due = false; DL.page = 1;
+            document.getElementById("listPage").style.display = document.getElementById("rcPage").style.display = document.getElementById("salesPage").style.display = "none"; document.getElementById("rcFrame").srcdoc = ""; document.getElementById("dlWrap").innerHTML = ""; DL.sel = {}; DL.q = DL.ward = DL.area = DL.pkg = DL.typ = ""; DL.due = false; DL.page = 1;
             document.querySelector(".layout").style.display = "none";
             document.getElementById("mobileActionBar").style.display = "none";
             closeSidebar();
@@ -7300,7 +7606,7 @@ function buildRevenueList(arr) {
 
         // ─── INIT ───
         function initApp() {
-            thShow(true); document.getElementById("bootSkel").classList.add("on");
+            slStart(); thShow(true); document.getElementById("bootSkel").classList.add("on");
             updateTotal();
             initEqTabOrder();
             cloudSync(function () {
@@ -7321,6 +7627,8 @@ function buildRevenueList(arr) {
                         }
                     }
                     if (!found) showHome();
+                } else if (savedPage === "sales") {
+                    showSales();
                 } else if (savedPage === "list") {
                     showList();
                 } else if (savedPage === "new") {
@@ -7967,7 +8275,7 @@ window.addEventListener("load", function () {
             var tb = document.getElementById("topbar");
             if (tb) tb.style.left = window.innerWidth <= 860 ? "0" : "var(--sb-width)";
             if (!mab) return;
-            if (hp && hp.style.display !== "none") { mab.style.display = "none"; }
+            if (!currentUser || pgNow() !== "form") { mab.style.display = "none"; }
             else if (window.innerWidth <= 860) { mab.style.display = "flex"; }
             else { mab.style.display = "none"; }
         });
@@ -7989,7 +8297,7 @@ window.addEventListener("load", function () {
     <!--clean autocomplete সিস্টেম-->
     <script>
         // ── অ্যাপের সংস্করণ: নতুন আপডেট দিলে নিচের দুটো মান বদলান ──
-        var APP_VERSION = "2.5.1";
+        var APP_VERSION = "2.6.1";
         var APP_DATE = "2026-12-23";
         (function () {
             function fill() {
