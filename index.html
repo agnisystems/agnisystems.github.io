@@ -3821,7 +3821,7 @@
         .dl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; } .dl-q { position: relative; flex: 1 1 260px; max-width: 420px; } .dl-q svg { position: absolute; left: 12px; top: 10px; color: var(--p-m); pointer-events: none; }
         .dl-q input, .dl-fl select, .dl-sz select { height: 38px; box-sizing: border-box; border: 1px solid var(--p-b); border-radius: 10px; background: var(--p-c); color: var(--p-s); font-size: 14px; outline: none; } .dl-q input { width: 100%; padding: 0 12px 0 38px; } .dl-q input::placeholder { color: var(--p-m); opacity: 1; } .dl-q input:focus, .dl-fl select:focus { border-color: var(--pri); }
         .dl-sz { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--p-m); } .dl-sz select { padding: 0 8px; }
-        .dl-fl { display: none; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px; margin-bottom: 10px; border: 1px solid var(--p-b); border-radius: 12px; background: var(--p-c); } .dl-fl.on { display: flex; } .dl-fl select { flex: 1 1 150px; min-width: 0; padding: 0 8px; } .dl-fl label { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+        .dl-fl { display: none; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px; margin-bottom: 10px; border: 1px solid var(--p-b); border-radius: 12px; background: var(--p-c); } .dl-fl.on { display: flex; } .dl-fl select { flex: 1 1 150px; min-width: 0; padding: 0 8px; } .dl-dt { display: flex; flex: 1 1 100%; order: 1; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 13.5px; } .dl-dt input { flex: 0 1 160px; min-width: 0; height: 38px; box-sizing: border-box; padding: 0 10px; border: 1px solid var(--p-b); border-radius: 10px; background: var(--p-c); color: var(--p-s); font: 14px "Hind Siliguri", sans-serif; color-scheme: dark; outline: none; } body.lg-light .dl-dt input { color-scheme: light; } .dl-dt input:focus { border-color: var(--pri); } #dlEx { font-weight: 700; color: var(--pri); } @media (max-width: 860px) { .dl-dt { display: grid; grid-template-columns: 1fr 1fr; } .dl-dt b, #dlEx { grid-column: span 2; } .dl-dt input { width: 100%; } .dl-dt label[for="dlEf"], .dl-dt label[for="dlEt"] { grid-row: 2; } .dl-dt input { grid-row: 3; } } .dl-fl label { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
         .dl-sel { display: none; align-items: center; flex-wrap: wrap; gap: 10px; padding: 8px 12px; margin-bottom: 10px; border-radius: 12px; background: color-mix(in srgb, var(--pri) 18%, var(--p-c)); color: var(--p-s); font-size: 13.5px; font-weight: 600; } .dl-sel.on { display: flex; }
         .dl-w { overflow: auto; max-height: calc(100vh - 262px); max-height: calc(100dvh - 262px); min-height: 220px; border: 1px solid var(--p-b); border-radius: 12px; background: var(--p-c); scrollbar-width: thin; scrollbar-color: rgba(148,163,184,.5) transparent; }
         .dl-t { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; } .dl-t th, .dl-t td { padding: 0 12px; height: 44px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--p-b); } .dl-t tbody tr:last-child td { border-bottom: 0; }
@@ -4049,7 +4049,7 @@
                 <button type="button" class="pg-b" id="dlFBtn"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8.500V20l-4-2v-4.500Z"/></svg><span>Filter</span></button>
                 <label class="dl-sz">Show <select id="dlSize"><option value="25">25</option><option value="50">50</option><option value="100">100</option><option value="0">All</option></select> entries</label>
             </div>
-            <div class="dl-fl" id="dlFl"><select id="dlSt" aria-label="Status"></select><select id="dlWard" aria-label="Ward"></select><select id="dlArea" aria-label="Area"></select><select id="dlPkg" aria-label="Package"></select><select id="dlTyp" aria-label="Type"></select><label><input type="checkbox" id="dlDue"> Due only</label><button type="button" class="pg-b" id="dlReset">Reset</button></div>
+            <div class="dl-fl" id="dlFl"><select id="dlSt" aria-label="Status"></select><select id="dlWard" aria-label="Ward"></select><select id="dlArea" aria-label="Area"></select><select id="dlPkg" aria-label="Package"></select><select id="dlTyp" aria-label="Type"></select><div class="dl-dt"><b>Exp Date</b><label for="dlEf">From</label><input type="date" id="dlEf" min="2000-01-01" max="2099-12-31"><label for="dlEt">To</label><input type="date" id="dlEt" min="2000-01-01" max="2099-12-31"><span id="dlEx"></span></div><label><input type="checkbox" id="dlDue"> Due only</label><button type="button" class="pg-b" id="dlReset">Reset</button></div>
             <div class="dl-sel" id="dlSel"><span id="dlSelN"></span><span class="pg-sp"></span><button type="button" class="pg-b red" id="dlSelDel">Move to Trash</button><button type="button" class="pg-b" id="dlSelClr">Clear</button></div>
             <div class="dl-w" id="dlWrap"></div>
             <div class="dl-ft"><span id="dlInfo"></span><span class="pg-sp"></span><div class="dl-pg" id="dlPages"></div></div>
@@ -7223,20 +7223,24 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
         }
 
         // ═══════ DATA LIST (ফুল পেজ) ═══════
-        var DL = { q: "", ward: "", area: "", pkg: "", typ: "", st: "", due: false, sort: "", dir: 1, page: 1, size: 50, sel: {}, top: 0 }, _dlBack = false;
+        var DL = { q: "", ward: "", area: "", pkg: "", typ: "", st: "", ef: "", et: "", due: false, sort: "", dir: 1, page: 1, size: 50, sel: {}, top: 0 }, _dlBack = false;
         try { var _dz = Number(localStorage.getItem("agni_dl_size")); if ([25, 50, 100, 0].indexOf(_dz) >= 0 && localStorage.getItem("agni_dl_size") !== null) DL.size = _dz; } catch (e) { }
         // k = ঘর, t = শিরোনাম, s = সাজানোর ধরন, p = শুধু Admin/Coder
         var DL_COLS = [{ k: "id", t: "Cust ID", s: "n" }, { k: "login", t: "Login ID" }, { k: "acStatus", t: "Status", x: 1 }, { k: "exp", t: "Exp Date", s: "d" }, { k: "name", t: "Name" }, { k: "package_type", t: "Package", s: "n" }, { k: "recharge", t: "Bill", s: "n", r: 1 }, { k: "totPrice", t: "Due", s: "n", r: 1 }, { k: "mobile", t: "Mobile" }, { k: "area", t: "Area" }, { k: "ward", t: "Ward" }, { k: "house", t: "House" }, { k: "customer_type", t: "Type" }, { k: "conn", t: "Connected", s: "d" }, { k: "nid", t: "NID", p: 1 }, { k: "remark", t: "Remarks" }];
         function dlCols() { var a = isPrivileged(); return DL_COLS.filter(function (c) { return !c.p || a; }); }
         function dlVal(c, k) { var v = c[k]; if (k === "acStatus") return acSt(c); if (k === "conn" || k === "exp") { var p = connParts(v); return p.length ? p.join("/") : String(v || ""); } return String(v == null ? "" : v).trim(); }
+        // Exp Date From / To: দুই দিনসহ। একটা দিলেও চলে, উল্টো দিলে ঠিক করে নেয়।
+        function dlExpR() { var ok = function (v) { return /^20\d\d-\d\d-\d\d$/.test(v) ? Number(v.replace(/-/g, "")) : 0; }, f = ok(DL.ef), e = ok(DL.et); return f && e && f > e ? [e, f] : [f, e]; }
+        function dlExpTxt() { var x = dlExpR(), d = function (n) { n = String(n); return n.slice(6) + "/" + n.slice(4, 6) + "/" + n.slice(0, 4); }; return x[0] && x[1] ? (x[0] === x[1] ? d(x[0]) : d(x[0]) + " - " + d(x[1])) : x[0] ? d(x[0]) + " থেকে" : x[1] ? d(x[1]) + " পর্যন্ত" : ""; }
         function dlRows() {
-            var q = DL.q.trim().toLowerCase(), a = DB.filter(function (c) {
+            var ex = dlExpR(), q = DL.q.trim().toLowerCase(), a = DB.filter(function (c) {
                 if (DL.ward && String(c.ward || "") !== DL.ward) return false;
                 if (DL.area && String(c.area || "").trim() !== DL.area) return false;
                 if (DL.pkg && c.package_type !== DL.pkg) return false;
                 if (DL.typ && c.customer_type !== DL.typ) return false;
                 if (DL.st && acSt(c) !== DL.st) return false;
                 if (DL.due && !(Number(c.totPrice) > 0)) return false;
+                if (ex[0] || ex[1]) { var ep = connParts(c.exp), en = ep.length ? Number(ep[2] + ep[1] + ep[0]) : 0; if (!en || (ex[0] && en < ex[0]) || (ex[1] && en > ex[1])) return false; }
                 return !q || [c.id, c.name, c.mobile, c.login, c.area, c.house, c.remark].some(function (f) { return f != null && String(f).toLowerCase().indexOf(q) >= 0; });
             });
             if (DL.sort) {
@@ -7279,7 +7283,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             opt("dlWard", "All Wards", "ward", wardLbl); opt("dlArea", "All Areas", "area"); opt("dlPkg", "All Packages", "package_type"); opt("dlTyp", "All Types", "customer_type");
             var sn = { Active: 0, Expired: 0, Locked: 0 }; DB.forEach(function (c) { sn[acSt(c)]++; });
             document.getElementById("dlSt").innerHTML = '<option value="">All Status</option>' + Object.keys(sn).map(function (k) { return '<option value="' + k + '">' + k + ' (' + sn[k] + ')</option>'; }).join(""); document.getElementById("dlSt").value = DL.st;
-            document.getElementById("dlDue").checked = DL.due;
+            document.getElementById("dlDue").checked = DL.due; document.getElementById("dlEf").value = DL.ef; document.getElementById("dlEt").value = DL.et;
         }
         function dlRender() {
             var isA = isPrivileged(), cols = dlCols().filter(function (x) { return !x.x; }), rows = dlRows(), n = rows.length, sz = DL.size || Math.max(1, n), pages = Math.max(1, Math.ceil(n / sz));
@@ -7312,7 +7316,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             document.getElementById("dlInfo").textContent = n ? "Showing " + (from + 1) + " to " + (from + view.length) + " of " + n + (n < DB.length ? " (filtered from " + DB.length + ")" : "") : "";
             var ps = [], P = DL.page; for (var i = 1; i <= pages; i++) if (i === 1 || i === pages || Math.abs(i - P) <= 1) ps.push(i);
             document.getElementById("dlPages").innerHTML = pages < 2 ? "" : '<button type="button" data-pg="' + (P - 1) + '"' + (P < 2 ? " disabled" : "") + ' aria-label="Previous">‹</button>' + ps.map(function (x, i) { return (i && x - ps[i - 1] > 1 ? "<span>…</span>" : "") + '<button type="button" data-pg="' + x + '"' + (x === P ? ' class="on"' : "") + '>' + x + '</button>'; }).join("") + '<button type="button" data-pg="' + (P + 1) + '"' + (P >= pages ? " disabled" : "") + ' aria-label="Next">›</button>';
-            var fn = [DL.st, DL.ward, DL.area, DL.pkg, DL.typ, DL.due].filter(Boolean).length, fb = document.getElementById("dlFBtn"); fb.classList.toggle("on", fn > 0); fb.querySelector("span").textContent = "Filter" + (fn ? " (" + fn + ")" : "");
+            document.getElementById("dlEx").textContent = dlExpTxt(); var fn = [DL.st, DL.ward, DL.area, DL.pkg, DL.typ, DL.due, dlExpTxt()].filter(Boolean).length, fb = document.getElementById("dlFBtn"); fb.classList.toggle("on", fn > 0); fb.querySelector("span").textContent = "Filter" + (fn ? " (" + fn + ")" : "");
             dlSelBar();
             document.getElementById("dlExp").style.display = document.getElementById("dlCsv").style.display = isA ? "" : "none";
             document.getElementById("dlPrt").style.display = canReport(currentUser) ? "" : "none";
@@ -7378,11 +7382,11 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
         (function () {
             var g = function (i) { return document.getElementById(i); }, tm, set = function (k, v) { DL[k] = v; DL.page = 1; dlRender(); g("dlWrap").scrollTop = 0; };
             g("dlQ").addEventListener("input", function () { clearTimeout(tm); var v = this.value; tm = setTimeout(function () { set("q", v); }, 120); });
-            [["dlWard", "ward"], ["dlArea", "area"], ["dlPkg", "pkg"], ["dlTyp", "typ"], ["dlSt", "st"]].forEach(function (x) { g(x[0]).addEventListener("change", function () { set(x[1], this.value); }); });
+            [["dlWard", "ward"], ["dlArea", "area"], ["dlPkg", "pkg"], ["dlTyp", "typ"], ["dlSt", "st"], ["dlEf", "ef"], ["dlEt", "et"]].forEach(function (x) { g(x[0]).addEventListener("change", function () { set(x[1], this.value); }); });
             g("dlDue").addEventListener("change", function () { set("due", this.checked); });
             g("dlSize").addEventListener("change", function () { try { localStorage.setItem("agni_dl_size", this.value); } catch (e) { } set("size", Number(this.value)); });
             g("dlFBtn").addEventListener("click", function () { g("dlFl").classList.toggle("on"); });
-            g("dlReset").addEventListener("click", function () { DL.ward = DL.area = DL.pkg = DL.typ = DL.st = DL.q = DL.sort = ""; DL.due = false; DL.dir = 1; DL.page = 1; g("dlQ").value = ""; dlFilters(); dlRender(); });
+            g("dlReset").addEventListener("click", function () { DL.ward = DL.area = DL.pkg = DL.typ = DL.st = DL.ef = DL.et = DL.q = DL.sort = ""; DL.due = false; DL.dir = 1; DL.page = 1; g("dlQ").value = ""; dlFilters(); dlRender(); });
             g("dlSelClr").addEventListener("click", function () { DL.sel = {}; dlRender(); }); g("dlSelDel").addEventListener("click", function () { if (currentUser.role === "admin") dlDelete(Object.keys(DL.sel)); });
             g("dlPages").addEventListener("click", function (e) { var b = e.target.closest("[data-pg]"); if (!b) return; DL.page = Number(b.getAttribute("data-pg")); dlRender(); g("dlWrap").scrollTop = 0; if (window.innerWidth <= 860) window.scrollTo(0, 0); });
             g("dlWrap").addEventListener("click", function (e) {
@@ -8134,7 +8138,7 @@ function buildRevenueList(arr) {
             document.getElementById("sidebar").style.display = "none";
             document.getElementById("appWrap").style.display = "none";
             document.getElementById("homePage").style.display = "none"; document.getElementById("bootSkel").classList.remove("on");
-            document.getElementById("listPage").style.display = document.getElementById("rcPage").style.display = document.getElementById("salesPage").style.display = "none"; document.getElementById("rcFrame").srcdoc = ""; document.getElementById("dlWrap").innerHTML = ""; DL.sel = {}; DL.q = DL.ward = DL.area = DL.pkg = DL.typ = DL.st = ""; DL.due = false; DL.page = 1;
+            document.getElementById("listPage").style.display = document.getElementById("rcPage").style.display = document.getElementById("salesPage").style.display = "none"; document.getElementById("rcFrame").srcdoc = ""; document.getElementById("dlWrap").innerHTML = ""; DL.sel = {}; DL.ef = DL.et = ""; DL.q = DL.ward = DL.area = DL.pkg = DL.typ = DL.st = ""; DL.due = false; DL.page = 1;
             document.querySelector(".layout").style.display = "none";
             document.getElementById("mobileActionBar").style.display = "none";
             closeSidebar();
@@ -8838,7 +8842,7 @@ window.addEventListener("load", function () {
     <!--clean autocomplete সিস্টেম-->
     <script>
         // ── অ্যাপের সংস্করণ: নতুন আপডেট দিলে নিচের দুটো মান বদলান ──
-        var APP_VERSION = "2.10.0";
+        var APP_VERSION = "2.10.1";
         var APP_DATE = "2026-12-24";
         (function () {
             function fill() {
