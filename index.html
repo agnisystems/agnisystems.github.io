@@ -8833,7 +8833,7 @@ window.addEventListener("load", function () {
     <!--clean autocomplete সিস্টেম-->
     <script>
         // ── অ্যাপের সংস্করণ: নতুন আপডেট দিলে নিচের দুটো মান বদলান ──
-        var APP_VERSION = "2.9.0";
+        var APP_VERSION = "2.9.1";
         var APP_DATE = "2026-12-24";
         (function () {
             function fill() {
@@ -8877,7 +8877,14 @@ window.addEventListener("load", function () {
             }).catch(function () { return null; });
         }
         // ডেভেলপারের WhatsApp নম্বর (দেশের কোড সহ, + ছাড়া, যেমন 8801XXXXXXXXX)। এখানে বসান।
-        var DEV_WA = "";
+        var DEV_WA = "8801786945337";
+        // সার্ভারের ভার্সন এই পেজের চেয়ে সত্যিই নতুন হলেই মেসেজ। শুধু ফাইলের পরিচয় বদলালে, বা আপডেটের পর Service Worker চালু হলে আর মেসেজ আসে না।
+        function verNewer(a, b) { a = String(a || "").split("."); b = String(b || "").split("."); for (var i = 0; i < 3; i++) { var d = (Number(a[i]) || 0) - (Number(b[i]) || 0); if (d) return d > 0; } return false; }
+        function verCheck() {
+            return fetch(location.pathname.replace(/[^\/]*$/, "") + "index.html", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+                var v = (t.match(/var APP_VERSION = "([\d.]+)"/) || [])[1]; if (!v) return false; if (verNewer(v, APP_VERSION)) showUpdateBar(v); return true;
+            }).catch(function () { return false; });
+        }
         function showUpdateBar(sig) {
             if (_updShown || _updDismissed === sig) return;
             _updShown = true;
@@ -8929,8 +8936,8 @@ window.addEventListener("load", function () {
             Promise.all([pageSig(), fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.text(); }), reg]).then(function (res) {
                 var sig = res[0], t = res[1];
                 var v = (t.match(/var APP_VERSION = "([^"]+)"/) || [])[1], d = (t.match(/var APP_DATE = "([^"]+)"/) || [])[1];
-                var changed = (v && v !== APP_VERSION) || (d && d !== APP_DATE) || (sig && _pageSig && sig !== _pageSig);
-                if (changed) { _updDismissed = ""; _updShown = false; var old = document.getElementById("updBar"); if (old) old.remove(); showUpdateBar(sig || "manual"); afSay("🔄 নতুন সংস্করণ পাওয়া গেছে" + (v && v !== APP_VERSION ? " (v" + v + ")" : "") + "। উপরের বাটন চাপুন।", "#818cf8"); }
+                var changed = verNewer(v, APP_VERSION);
+                if (changed) { _updDismissed = ""; _updShown = false; var old = document.getElementById("updBar"); if (old) old.remove(); showUpdateBar(v); afSay("🔄 নতুন সংস্করণ পাওয়া গেছে" + (v && v !== APP_VERSION ? " (v" + v + ")" : "") + "। উপরের বাটন চাপুন।", "#818cf8"); }
                 else { if (_pageSig === null && sig) _pageSig = sig; afSay("✅ আপনি সর্বশেষ সংস্করণে আছেন (v" + APP_VERSION + ")", "#4ade80"); }
             }).catch(function () { afSay("⚠️ চেক করা গেল না। একটু পরে আবার চেষ্টা করুন।", "#f87171"); }).then(function () { btn.disabled = false; btn.textContent = "🔄 আপডেট চেক করুন"; });
         }
@@ -8939,12 +8946,12 @@ window.addEventListener("load", function () {
             pageSig().then(function (sig) {
                 if (!sig) return;
                 if (_pageSig === null) { _pageSig = sig; return; }   // প্রথমবার: বর্তমান সংস্করণ মনে রাখা
-                if (sig !== _pageSig) showUpdateBar(sig);
+                if (sig !== _pageSig) verCheck().then(function (ok) { if (ok) _pageSig = sig; });
             });
         }
         if ("serviceWorker" in navigator) {
             var _hadCtl = !!navigator.serviceWorker.controller;
-            navigator.serviceWorker.addEventListener("controllerchange", function () { if (_hadCtl) showUpdateBar("sw"); _hadCtl = true; });
+            navigator.serviceWorker.addEventListener("controllerchange", function () { if (_hadCtl) verCheck(); _hadCtl = true; });
             window.addEventListener("load", function () {
                 navigator.serviceWorker.register("sw.js").then(function (reg) {
                     setInterval(function () { reg.update().catch(function () { }); }, 10 * 60 * 1000);
