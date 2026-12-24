@@ -7489,7 +7489,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             var mob = window.innerWidth <= 860, bt = function (a, ic, l, cls) { var w = mob || a === "open"; return '<button type="button" class="dl-i ' + (cls || "") + (w ? " tx" : "") + '" data-act="' + a + '" title="' + l + '" aria-label="' + l + '">' + (mob ? "" : dlIco(ic)) + (w ? l : "") + '</button>'; };
             var act = function (b) {
                 var h = bt("open", DI.open, "View") + (boss && b.status === "pending" ? bt("ok", '<path d="m5 12.500 4.500 4.500L19 7.500"/>', "Approve", "wa") + bt("no", '<path d="M18 6 6 18M6 6l12 12"/>', "Reject", "del") : "") +
-                    (boss ? b.status === "deleted" ? bt("res", '<path d="M4 10h11a5 5 0 0 1 0 10h-4M8 6l-4 4 4 4"/>', "Restore", "wa") + (isCoderUser() ? bt("purge", DI.del, "Delete Forever", "del") : "") : bt("del", DI.del, "Delete", "del") : "");
+                    (isCoderUser() && slCanEdit(b) ? bt("edit", DI.edit, "Edit") : "") + (boss ? b.status === "deleted" ? bt("res", '<path d="M4 10h11a5 5 0 0 1 0 10h-4M8 6l-4 4 4 4"/>', "Restore", "wa") + (isCoderUser() ? bt("purge", DI.del, "Delete Forever", "del") : "") : bt("del", DI.del, "Delete", "del") : "");
                 return mob ? dlRow(h) : '<span class="dl-a">' + h + '</span>';
             };
             slEl("slClr").style.display = isCoderUser() && SL.tab === "deleted" && SALES.some(function (b) { return b.status === "deleted"; }) ? "" : "none";
@@ -7518,10 +7518,12 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             if (c) slPick(c);
             slFormUI(); slShow("form", true); window.scrollTo(0, 0); if (window.innerWidth > 860) (c ? slEl("slLines").querySelector("input") : slEl("slCq")).focus();
         }
+        // Pending: Admin, Coder বা যিনি বানিয়েছেন। Approved: শুধু Coder।
+        function slCanEdit(b) { return b.status === "approved" ? isCoderUser() : b.status === "pending" && (slBoss() || b.by === currentUser.username); }
         function slEdit(no) {
-            var b = slBy(no); if (!b || b.status !== "pending" || !(slBoss() || b.by === currentUser.username)) return;
+            var b = slBy(no); if (!b || !slCanEdit(b)) return;
             if (SL.dirty && !confirm("⚠️ একটি অসম্পূর্ণ বিল আছে। সেটা বাদ দেবেন?")) return;
-            slFill(b); SL.edit = b.no; slFormUI(); slShow("form", true); window.scrollTo(0, 0);
+            slFill(b); SL.edit = b.no; SL.edSt = b.status; SL.edLog = (b.log || []).length; slFormUI(); slShow("form", true); window.scrollTo(0, 0);
         }
         function slCopy(no) { var b = slBy(no); if (!b || isViewer()) return; if (SL.dirty && !confirm("⚠️ একটি অসম্পূর্ণ বিল আছে। সেটা বাদ দেবেন?")) return; slFill(b); slEl("slDate").value = new Date().toLocaleDateString("en-CA"); SL.dirty = true; slFormUI(); slShow("form", true); window.scrollTo(0, 0); }
         function slFill(b) {
@@ -7540,7 +7542,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             var co = isCoderUser(); document.querySelectorAll("#slForm .sl-co").forEach(function (x) { x.style.display = co ? "" : "none"; }); if (co) slPeople();
             slEl("slFTtl").textContent = SL.edit ? "Edit Bill" : "New Bill"; slEl("slFSub").textContent = SL.edit || "";
             slEl("slSave").querySelector("span").textContent = SL.edit ? "Save Changes" : slBoss() ? "Save Bill" : "Send for Approval";
-            slEl("slHint").textContent = SL.edit ? "" : slBoss() ? "আপনার বানানো বিল সাথে সাথে Approved হবে।" : "Admin অনুমোদন দিলে বিলটি হিসাবে যোগ হবে এবং প্রিন্ট করা যাবে।";
+            slEl("slHint").textContent = SL.edit ? (SL.edSt === "approved" ? "এই বিল Approved। এডিটের পরেও Approved-ই থাকবে, হিসাব নতুন করে মিলে যাবে।" : "") : slBoss() ? "আপনার বানানো বিল সাথে সাথে Approved হবে।" : "Admin অনুমোদন দিলে বিলটি হিসাবে যোগ হবে এবং প্রিন্ট করা যাবে।";
             var s = {}; SL_ITEMS.forEach(function (x) { s[x] = 1; }); SALES.forEach(function (b) { (b.items || []).forEach(function (i) { s[i.n] = 1; }); });
             slEl("slDl").innerHTML = Object.keys(s).slice(0, 200).map(function (x) { return '<option value="' + escAttr(x) + '">'; }).join("");
         }
@@ -7577,7 +7579,13 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             slBusy(true); var job;
             if (ed) job = fsdb.runTransaction(function (tx) {
                 var ref = fsdb.collection("sales").doc(ed);
-                return tx.get(ref).then(function (sn) { var o = sn.exists ? sn.data() : null; if (!o || o.status !== "pending") throw { slMsg: "এই বিলটি এর মধ্যে " + (o ? (SL_ST[o.status] || [""])[0] : "বাতিল") + " হয়ে গেছে, আর এডিট করা যাবে না।" }; d.log = (o.log || []).concat(slLog("edited")); tx.update(ref, d); return ed; });
+                return tx.get(ref).then(function (sn) { var o = sn.exists ? sn.data() : null; if (!o || o.status !== SL.edSt || !slCanEdit(o)) throw { slMsg: "এই বিলটি এর মধ্যে " + (o ? (SL_ST[o.status] || [""])[0] : "বাতিল") + " হয়ে গেছে, আর এডিট করা যাবে না।" }; var nt = "";
+                    if (o.status === "approved") {   // আগের পেমেন্টের ইতিহাস থাকে, টাকা বদলালে শুধু পার্থক্যটা যোগ হয়
+                        if ((o.log || []).length !== SL.edLog) throw { slMsg: "এই বিলে এইমাত্র অন্য কেউ কাজ করেছেন। বিলটা আবার খুলে এডিট করুন।" };
+                        var df = slR(d.paid - (o.paid || 0)); d.pays = (o.pays || []).concat(df ? [{ amt: df, method: d.method, by: me.id, name: me.name, ts: now, adj: true }] : []);
+                        nt = [["মোট", o.total, d.total], ["পরিশোধ", o.paid, d.paid]].filter(function (x) { return x[1] !== x[2]; }).map(function (x) { return x[0] + " " + slM(x[1]) + " → " + slM(x[2]); }).join(", ");
+                    }
+                    d.log = (o.log || []).concat(slLog("edited", nt)); tx.update(ref, d); return ed; });
             }); else {
                 d.status = boss ? "approved" : "pending"; d.by = me.id; d.byName = me.name; d.ts = now; d.log = [slLog("created")];
                 if (boss) { d.apBy = me.id; d.apName = me.name; d.apTs = now; d.log.push(slLog("approved")); }
@@ -7603,7 +7611,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             var same = quiet && SL.no === no; SL.no = no; if (!same) slShow("view", !quiet && !(history.state && history.state.p === "sale"));
             var boss = slBoss(), P = b.status === "pending", A = b.status === "approved", btn = function (f, cls, t) { return '<button type="button" class="pg-b ' + cls + '" onclick="' + f + '">' + t + '</button>'; }, q = "'" + escAttr(b.no) + "'";
             slEl("slVTtl").textContent = b.no; slEl("slVSt").innerHTML = slChip(b);
-            slEl("slVBtn").innerHTML = (P && boss ? btn("slApprove(" + q + ")", "main", "✓ Approve") + btn("slReject(" + q + ")", "red", "✕ Reject") : "") + (P && (boss || b.by === currentUser.username) ? btn("slEdit(" + q + ")", "", "Edit") : "") +
+            slEl("slVBtn").innerHTML = (P && boss ? btn("slApprove(" + q + ")", "main", "✓ Approve") + btn("slReject(" + q + ")", "red", "✕ Reject") : "") + (slCanEdit(b) ? btn("slEdit(" + q + ")", "", "Edit") : "") +
                 (A ? (boss && b.due > 0 ? btn("slPayUI()", "main", "＋ Receive Payment") : "") + btn("slWa(" + q + ")", "wa", "WhatsApp") + btn("slPrint()", "", "Print / PDF") + "" : "") + (isCoderUser() && b.status !== "deleted" ? btn("slNmUI()", "", b.soldBy || b.takenBy ? "Edit Names" : "＋ Add Names") : "") + (boss ? b.status === "deleted" ? btn("slRestore(" + q + ")", "main", "Restore") + (isCoderUser() ? btn("slPurge([" + q + "])", "red", "Delete Forever") : "") : btn("slDelete(" + q + ")", "red", "Delete") : "") + (!P && !A && !isViewer() ? btn("slCopy(" + q + ")", "", "Copy to New Bill") : "");
             slEl("slVMsg").textContent = P ? (boss ? "অনুমোদনের আগে পণ্য, দাম ও পরিশোধ মিলিয়ে নিন।" : "Admin-এর অনুমোদনের অপেক্ষায়। অনুমোদন হলে প্রিন্ট ও WhatsApp করা যাবে।") : b.status !== "approved" ? "কারণ: " + (b.reason || "লেখা নেই") : "";
             if (!same) slEl("slPayBox").style.display = slEl("slNmBox").style.display = "none"; if (!(b.due > 0)) slEl("slPayBox").style.display = "none";
@@ -7674,7 +7682,7 @@ updateAreaDatalist(wardVal); updateTotal(); initEqTabOrder(); var idx = -1; for 
             slEl("slUsr").addEventListener("change", function () { SL.usr = this.value; SL.page = 1; slRender(); });
             slEl("slTabs").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) { SL.tab = b.getAttribute("data-tab"); SL.page = 1; slRender(); } });
             slEl("slPages").addEventListener("click", function (e) { var b = e.target.closest("[data-pg]"); if (b) { SL.page = Number(b.getAttribute("data-pg")); slRender(); window.scrollTo(0, 0); } });
-            slEl("slWrap").addEventListener("click", function (e) { var r = e.target.closest("[data-no]"), a = e.target.closest("[data-act]"); if (!r) return; var no = r.getAttribute("data-no"), k = a ? a.getAttribute("data-act") : "open"; if (k === "ok") slApprove(no); else if (k === "no") slReject(no); else if (k === "del") slDelete(no); else if (k === "res") slRestore(no); else if (k === "purge") slPurge([no]); else slOpen(no); });
+            slEl("slWrap").addEventListener("click", function (e) { var r = e.target.closest("[data-no]"), a = e.target.closest("[data-act]"); if (!r) return; var no = r.getAttribute("data-no"), k = a ? a.getAttribute("data-act") : "open"; if (k === "ok") slApprove(no); else if (k === "no") slReject(no); else if (k === "del") slDelete(no); else if (k === "res") slRestore(no); else if (k === "purge") slPurge([no]); else if (k === "edit") slEdit(no); else slOpen(no); });
             slEl("slForm").addEventListener("input", function (e) {
                 if (e.target.id === "slCq") { slSuggest(); return; } SL.dirty = true; slEl("slErr").textContent = "";
                 if (e.target.classList.contains("n") && e.target.parentNode.className === "sl-ln") {   // আগে বিক্রি হওয়া পণ্য হলে শেষ দামটা বসায়
@@ -8857,7 +8865,7 @@ window.addEventListener("load", function () {
     <!--clean autocomplete সিস্টেম-->
     <script>
         // ── অ্যাপের সংস্করণ: নতুন আপডেট দিলে নিচের দুটো মান বদলান ──
-        var APP_VERSION = "2.10.2";
+        var APP_VERSION = "2.10.3";
         var APP_DATE = "2026-12-24";
         (function () {
             function fill() {
